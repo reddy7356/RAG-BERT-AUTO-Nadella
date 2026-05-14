@@ -1,0 +1,28 @@
+{
+  "success": false,
+  "total_cycles": 3,
+  "final_mode": "technical_report",
+  "cycle_history": [
+    {
+      "cycle": 1,
+      "repair_applied": true,
+      "repair_description": "Fixed 8 files; score 0.0 \u2192 0.0; mode: technical_report",
+      "error": "",
+      "diagnosis_summary": "1 deficiency(ies) found. 0/0 conditions completed. Repairable: True."
+    },
+    {
+      "cycle": 2,
+      "repair_applied": true,
+      "repair_description": "Fixed 8 files; score 0.0 \u2192 0.0; mode: technical_report",
+      "error": "",
+      "diagnosis_summary": "3 deficiency(ies) found. 0/0 conditions completed. Repairable: True."
+    },
+    {
+      "cycle": 3,
+      "repair_applied": true,
+      "repair_description": "Fixed 8 files; score 0.0 \u2192 0.0; mode: technical_report",
+      "error": "",
+      "diagnosis_summary": "3 deficiency(ies) found. 0/0 conditions completed. Repairable: False."
+    }
+  ]
+}

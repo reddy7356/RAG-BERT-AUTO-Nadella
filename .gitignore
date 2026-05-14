@@ -1,0 +1,21 @@
+# Embedding cache (large binary .npy files)
+.embed_cache/
+
+# Runtime files
+processing_cache.sqlite
+server.log
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Symlinks to external project (local machine only)
+local_data
+local_tests
+
+# macOS
+.DS_Store
+
+# path placeholder folder
+path/

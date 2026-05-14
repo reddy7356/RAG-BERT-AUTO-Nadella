@@ -1,0 +1,53 @@
+{
+  "passed": false,
+  "errors": [
+    "MMLU num_classes mismatch: DATA_CONFIG specifies num_classes=4 (A/B/C/D multiple-choice), but get_baselines() defaults to num_classes=57 and the docstring says '57-class MMLU'. MMLU has 57 subjects but each question is 4-way multiple-choice. The classifier head should use 4 classes, not 57.",
+    "HellaSwag 'test' split has no ground-truth labels on the public HuggingFace dataset (labels are withheld). Attempting to use it as a labeled test set will produce incorrect evaluations. Only 'train' and 'validation' splits have valid labels.",
+    "Data loading code has a truncated get_datasets() function — the summary logging loop references variable 'v' which is undefined (line: 'v' appears to be a cut-off artifact). This will cause a NameError at runtime.",
+    "LLMClassifierWrapper calls backbone with output_hidden_states=True, but PEFT-wrapped models (LoRA/QLoRA via get_peft_model) may not reliably pass through output_hidden_states to the underlying model in all versions of peft, potentially causing AttributeError or returning None for hidden_states.",
+    "In build_qlora(), when device='cpu' the BitsAndBytesConfig is still created and passed to from_pretrained with device_map=None. bitsandbytes 4-bit quantization is not supported on CPU and will raise an error. The bnb_config should be conditionally skipped when device='cpu'.",
+    "The LoRA target_modules ['q_proj', 'v_proj'] are specific to LLaMA/OPT-style models. For the fallback 'gpt2' model, the attention projection layers are named 'c_attn' and 'c_proj', so LoRA injection will silently fail (no modules matched) or raise an error depending on peft version.",
+    "setup.py uses hardcoded path '/workspace/data/hf' instead of the HF_CACHE variable defined at the top of the file, making it inconsistent and harder to maintain.",
+    "In _load_hellaswag(), the split_names config specifies 'test' but the HellaSwag HuggingFace dataset does not include a 'test' split with labels — only 'train', 'validation', and an unlabeled 'test' split. The KeyError handler will trigger at runtime.",
+    "LLMClassifierWrapper.forward() uses seq_lengths = attention_mask.sum(dim=1) - 1 which can produce index -1 if a sequence has all-zero attention mask (fully padded), causing incorrect hidden state extraction without any bounds check."
+  ],
+  "warnings": [],
+  "severity": "error",
+  "llm_review": {
+    "passed": false,
+    "issues": [
+      "MMLU num_classes mismatch: DATA_CONFIG specifies num_classes=4 (A/B/C/D multiple-choice), but get_baselines() defaults to num_classes=57 and the docstring says '57-class MMLU'. MMLU has 57 subjects but each question is 4-way multiple-choice. The classifier head should use 4 classes, not 57.",
+      "HellaSwag 'test' split has no ground-truth labels on the public HuggingFace dataset (labels are withheld). Attempting to use it as a labeled test set will produce incorrect evaluations. Only 'train' and 'validation' splits have valid labels.",
+      "Data loading code has a truncated get_datasets() function — the summary logging loop references variable 'v' which is undefined (line: 'v' appears to be a cut-off artifact). This will cause a NameError at runtime.",
+      "LLMClassifierWrapper calls backbone with output_hidden_states=True, but PEFT-wrapped models (LoRA/QLoRA via get_peft_model) may not reliably pass through output_hidden_states to the underlying model in all versions of peft, potentially causing AttributeError or returning None for hidden_states.",
+      "In build_qlora(), when device='cpu' the BitsAndBytesConfig is still created and passed to from_pretrained with device_map=None. bitsandbytes 4-bit quantization is not supported on CPU and will raise an error. The bnb_config should be conditionally skipped when device='cpu'.",
+      "The LoRA target_modules ['q_proj', 'v_proj'] are specific to LLaMA/OPT-style models. For the fallback 'gpt2' model, the attention projection layers are named 'c_attn' and 'c_proj', so LoRA injection will silently fail (no modules matched) or raise an error depending on peft version.",
+      "setup.py uses hardcoded path '/workspace/data/hf' instead of the HF_CACHE variable defined at the top of the file, making it inconsistent and harder to maintain.",
+      "In _load_hellaswag(), the split_names config specifies 'test' but the HellaSwag HuggingFace dataset does not include a 'test' split with labels — only 'train', 'validation', and an unlabeled 'test' split. The KeyError handler will trigger at runtime.",
+      "LLMClassifierWrapper.forward() uses seq_lengths = attention_mask.sum(dim=1) - 1 which can produce index -1 if a sequence has all-zero attention mask (fully padded), causing incorrect hidden state extraction without any bounds check."
+    ],
+    "suggestions": [
+      "Fix num_classes to 4 throughout for MMLU multiple-choice evaluation, or clearly separate the 57-subject classification use case from the 4-way answer selection task and document which is intended.",
+      "Remove or clearly mark the HellaSwag test split as unavailable; use only 'validation' for evaluation since test labels are not publicly released.",
+      "Fix the truncated get_datasets() function — the summary loop appears cut off mid-line with an undefined variable 'v'. Complete the logging loop or remove it.",
+      "Add a guard in build_qlora() to skip BitsAndBytesConfig when running on CPU: only apply quantization_config when device != 'cpu'.",
+      "Add a fallback for LoRA target_modules: detect the model architecture and select appropriate module names (e.g., 'c_attn' for GPT-2, 'q_proj'/'v_proj' for OPT/LLaMA).",
+      "Replace hardcoded '/workspace/data/hf' in setup.py download calls with the HF_CACHE variable.",
+      "Add a clamp or max(0, ...) guard on seq_lengths in LLMClassifierWrapper.forward() to prevent negative indices from all-padding edge cases.",
+      "Consider using AutoModelForSequenceClassification instead of a custom LLMClassifierWrapper + CausalLM backbone, which would simplify the architecture and avoid hidden_states extraction issues.",
+      "Add explicit checks for peft version compatibility, as the API for prepare_model_for_kbit_training and get_peft_model has changed across versions."
+    ],
+    "severity": "error"
+  },
+  "suggestions": [
+    "Fix num_classes to 4 throughout for MMLU multiple-choice evaluation, or clearly separate the 57-subject classification use case from the 4-way answer selection task and document which is intended.",
+    "Remove or clearly mark the HellaSwag test split as unavailable; use only 'validation' for evaluation since test labels are not publicly released.",
+    "Fix the truncated get_datasets() function — the summary loop appears cut off mid-line with an undefined variable 'v'. Complete the logging loop or remove it.",
+    "Add a guard in build_qlora() to skip BitsAndBytesConfig when running on CPU: only apply quantization_config when device != 'cpu'.",
+    "Add a fallback for LoRA target_modules: detect the model architecture and select appropriate module names (e.g., 'c_attn' for GPT-2, 'q_proj'/'v_proj' for OPT/LLaMA).",
+    "Replace hardcoded '/workspace/data/hf' in setup.py download calls with the HF_CACHE variable.",
+    "Add a clamp or max(0, ...) guard on seq_lengths in LLMClassifierWrapper.forward() to prevent negative indices from all-padding edge cases.",
+    "Consider using AutoModelForSequenceClassification instead of a custom LLMClassifierWrapper + CausalLM backbone, which would simplify the architecture and avoid hidden_states extraction issues.",
+    "Add explicit checks for peft version compatibility, as the API for prepare_model_for_kbit_training and get_peft_model has changed across versions."
+  ]
+}

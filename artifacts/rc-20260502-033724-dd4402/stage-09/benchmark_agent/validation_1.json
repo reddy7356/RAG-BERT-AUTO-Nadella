@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "errors": [
+    "data_loader: SyntaxError at line 380: unterminated triple-quoted string literal (detected at line 381)"
+  ],
+  "warnings": [
+    "baseline: import 'importlib' not in Docker image or requirements"
+  ],
+  "severity": "error",
+  "llm_review": {},
+  "suggestions": []
+}

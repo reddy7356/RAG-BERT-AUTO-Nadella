@@ -1,0 +1,17 @@
+{
+  "topic": "clinical insight bot to retrieve preoperative comorbidity",
+  "hypotheses_checked": 19,
+  "search_queries": [
+    "clinical insight bot to retrieve preoperative comorbidity",
+    "synthesized proposal clinical insight bot"
+  ],
+  "similar_papers_found": 0,
+  "novelty_score": 1.0,
+  "assessment": "high",
+  "similar_papers": [],
+  "recommendation": "proceed",
+  "similarity_threshold": 0.25,
+  "search_coverage": "full",
+  "total_papers_retrieved": 51,
+  "generated": "2026-05-03T23:22:40+00:00"
+}

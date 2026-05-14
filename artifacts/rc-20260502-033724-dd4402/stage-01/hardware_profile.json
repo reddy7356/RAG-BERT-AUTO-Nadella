@@ -1,0 +1,8 @@
+{
+  "has_gpu": true,
+  "gpu_type": "mps",
+  "gpu_name": "Apple M1",
+  "vram_mb": null,
+  "tier": "limited",
+  "warning": "macOS GPU detected (Apple M1). PyTorch MPS backend is available but has limited performance compared to NVIDIA CUDA GPUs. For large-scale experiments, consider using a remote GPU server."
+}

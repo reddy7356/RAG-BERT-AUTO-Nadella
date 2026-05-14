@@ -1,0 +1,121 @@
+{
+  "decisions": [
+    {
+      "section": "Method",
+      "figure_type": "pipeline_overview",
+      "backend": "image",
+      "description": "End-to-end pipeline of the Clinical Insight Bot for preoperative comorbidity retrieval. Shows: (1) EHR document ingestion and chunking, (2) embedding and vector store indexing, (3) query formulation from preoperative assessment request, (4) RAG retrieval with configurable similarity threshold and chunk size, (5) LLM generation of comorbidity summary with temporal provenance tags, (6) clinician-facing output with flags for high-stakes comorbidities (malignant hyperthermia susceptibility, anticoagulation status, renal impairment, cardiac disease). Use a left-to-right flowchart with color-coded stages: blue for data ingestion, green for retrieval, orange for generation, red for safety-critical output flags.",
+      "priority": 1
+    },
+    {
+      "section": "Method",
+      "figure_type": "concept_illustration",
+      "backend": "image",
+      "description": "Illustration of the asymmetric error profiling framework applied to RAG configuration. Shows a clinical safety ROC-style curve with commission error rate on the x-axis and omission error rate on the y-axis. Annotates five RAG operating points (chunk sizes 128/256/512 tokens × cosine thresholds 0.60/0.70/0.80) as labeled dots on the curve. Highlights the Pareto-optimal safety configuration zone (omission < 10%, commission < 25%) as a shaded green region. Draws an analogy to aerospace fail-loud design with a small annotation box. Includes arrows showing the precision-optimized vs recall-optimized directions along the curve.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart showing commission-to-omission error ratios across 5 RAG configurations (chunk size × similarity threshold combinations: 128/0.60, 256/0.70, 512/0.80, 256/0.60, 512/0.70) for four high-stakes comorbidity categories: malignant hyperthermia susceptibility, anticoagulation status, renal impairment, and cardiac disease. X-axis: RAG configuration label. Y-axis: error ratio (commission errors / omission errors). Each comorbidity category is a differently colored bar within each configuration group. A horizontal dashed red line at ratio=3.0 marks the high-recall threshold and another at ratio=1.0 marks the precision-recall balance point. Error bars represent 95% confidence intervals across 75 synthetic EHR cases.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "heatmap",
+      "backend": "code",
+      "description": "2D heatmap of omission error rates for safety-critical comorbidities across the RAG hyperparameter space. X-axis: cosine similarity threshold (0.60, 0.70, 0.80). Y-axis: chunk size in tokens (128, 256, 512). Cell values show omission error rate (%) for the combined high-stakes comorbidity set, averaged across 75 adjudicated cases. Color scale: green (low omission, <10%) to red (high omission, >30%). Annotate the Pareto-optimal cell with a star symbol. Include a secondary annotation layer showing commission error rate as text inside each cell. Title: 'Omission Error Rate Heatmap Across RAG Configuration Space'.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Side-by-side bar chart comparing trust calibration accuracy (percentage of correct accept/reject decisions) between two explanation conditions — Temporal Evidence Chain vs. SHAP Feature Attribution — across two framing conditions (Standard Clinical vs. Liability-Salient). X-axis: four groups (Temporal/Standard, SHAP/Standard, Temporal/Liability, SHAP/Liability). Y-axis: calibration accuracy (%). Separate bars for commission-error vignettes and omission-error vignettes within each group. Error bars show 95% CI across 25 clinician participants. Annotate the expected ≥20 percentage point gap between temporal and SHAP under standard framing with a bracket and p-value label. Use blue for temporal chain bars and orange for SHAP bars, with hatching to distinguish framing conditions.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart showing ASA-PS agreement (Cohen's kappa) and commission error rate for two user groups (Attending Anesthesiologists vs. PGY-2/3 Residents) under two conditions (Bot-Assisted vs. Unassisted). Four bar groups on x-axis: Attending/No-Bot, Attending/Bot, Trainee/No-Bot, Trainee/Bot. Two y-axes: left axis for kappa (0 to 1.0), right axis for commission error rate (%). Kappa shown as solid bars, commission error rate as outlined bars with a different color. Annotate the interaction effect with a bracket and significance marker. Include a shaded region highlighting the 'automation bias zone' where trainees with bot exceed attendings without bot on commission errors. Title: 'Stratified Deployment Value: Experience × Bot Condition Interaction'.",
+      "priority": 1
+    },
+    {
+      "section": "Method",
+      "figure_type": "comparison_illustration",
+      "backend": "image",
+      "description": "Side-by-side comparison of two explanation modalities presented to clinicians in the trust calibration study. Left panel: Temporal Evidence Chain explanation showing a comorbidity flag (e.g., 'Renal Impairment — Stage 3 CKD') with source document name, document date, days since last update, and a color-coded recency decay score bar (green=recent, red=stale). Right panel: SHAP Feature Attribution explanation showing the same comorbidity flag with a horizontal bar chart of feature importance scores for terms like 'creatinine', 'eGFR', 'dialysis'. Both panels show the same underlying case. Below each panel, show a mock clinician decision interface with Accept/Reject buttons. Use clean medical UI styling with white background and subtle blue accents.",
+      "priority": 2
+    },
+    {
+      "section": "Method",
+      "figure_type": "method_flowchart",
+      "backend": "image",
+      "description": "Study design flowchart for Hypothesis 3 (Stratified Deployment Value). Shows the randomized crossover design: 30 participants split into Attendings (n=15) and Residents PGY-2/3 (n=15). Each group randomized to Bot-First or No-Bot-First order. Shows 20 preoperative cases per condition with a washout period between crossover arms. Outcome measurement boxes show: ASA-PS agreement (kappa vs. gold standard), commission error rate, and omission error rate. Arrows indicate counterbalancing. Include a small inset showing the mixed-effects model structure: outcome ~ experience × bot_condition + (1|participant). Use a clean clinical trial CONSORT-style layout.",
+      "priority": 2
+    }
+  ],
+  "code_figures": [
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart showing commission-to-omission error ratios across 5 RAG configurations (chunk size × similarity threshold combinations: 128/0.60, 256/0.70, 512/0.80, 256/0.60, 512/0.70) for four high-stakes comorbidity categories: malignant hyperthermia susceptibility, anticoagulation status, renal impairment, and cardiac disease. X-axis: RAG configuration label. Y-axis: error ratio (commission errors / omission errors). Each comorbidity category is a differently colored bar within each configuration group. A horizontal dashed red line at ratio=3.0 marks the high-recall threshold and another at ratio=1.0 marks the precision-recall balance point. Error bars represent 95% confidence intervals across 75 synthetic EHR cases.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "heatmap",
+      "backend": "code",
+      "description": "2D heatmap of omission error rates for safety-critical comorbidities across the RAG hyperparameter space. X-axis: cosine similarity threshold (0.60, 0.70, 0.80). Y-axis: chunk size in tokens (128, 256, 512). Cell values show omission error rate (%) for the combined high-stakes comorbidity set, averaged across 75 adjudicated cases. Color scale: green (low omission, <10%) to red (high omission, >30%). Annotate the Pareto-optimal cell with a star symbol. Include a secondary annotation layer showing commission error rate as text inside each cell. Title: 'Omission Error Rate Heatmap Across RAG Configuration Space'.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Side-by-side bar chart comparing trust calibration accuracy (percentage of correct accept/reject decisions) between two explanation conditions — Temporal Evidence Chain vs. SHAP Feature Attribution — across two framing conditions (Standard Clinical vs. Liability-Salient). X-axis: four groups (Temporal/Standard, SHAP/Standard, Temporal/Liability, SHAP/Liability). Y-axis: calibration accuracy (%). Separate bars for commission-error vignettes and omission-error vignettes within each group. Error bars show 95% CI across 25 clinician participants. Annotate the expected ≥20 percentage point gap between temporal and SHAP under standard framing with a bracket and p-value label. Use blue for temporal chain bars and orange for SHAP bars, with hatching to distinguish framing conditions.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart showing ASA-PS agreement (Cohen's kappa) and commission error rate for two user groups (Attending Anesthesiologists vs. PGY-2/3 Residents) under two conditions (Bot-Assisted vs. Unassisted). Four bar groups on x-axis: Attending/No-Bot, Attending/Bot, Trainee/No-Bot, Trainee/Bot. Two y-axes: left axis for kappa (0 to 1.0), right axis for commission error rate (%). Kappa shown as solid bars, commission error rate as outlined bars with a different color. Annotate the interaction effect with a bracket and significance marker. Include a shaded region highlighting the 'automation bias zone' where trainees with bot exceed attendings without bot on commission errors. Title: 'Stratified Deployment Value: Experience × Bot Condition Interaction'.",
+      "priority": 1
+    }
+  ],
+  "image_figures": [
+    {
+      "section": "Method",
+      "figure_type": "pipeline_overview",
+      "backend": "image",
+      "description": "End-to-end pipeline of the Clinical Insight Bot for preoperative comorbidity retrieval. Shows: (1) EHR document ingestion and chunking, (2) embedding and vector store indexing, (3) query formulation from preoperative assessment request, (4) RAG retrieval with configurable similarity threshold and chunk size, (5) LLM generation of comorbidity summary with temporal provenance tags, (6) clinician-facing output with flags for high-stakes comorbidities (malignant hyperthermia susceptibility, anticoagulation status, renal impairment, cardiac disease). Use a left-to-right flowchart with color-coded stages: blue for data ingestion, green for retrieval, orange for generation, red for safety-critical output flags.",
+      "priority": 1
+    },
+    {
+      "section": "Method",
+      "figure_type": "concept_illustration",
+      "backend": "image",
+      "description": "Illustration of the asymmetric error profiling framework applied to RAG configuration. Shows a clinical safety ROC-style curve with commission error rate on the x-axis and omission error rate on the y-axis. Annotates five RAG operating points (chunk sizes 128/256/512 tokens × cosine thresholds 0.60/0.70/0.80) as labeled dots on the curve. Highlights the Pareto-optimal safety configuration zone (omission < 10%, commission < 25%) as a shaded green region. Draws an analogy to aerospace fail-loud design with a small annotation box. Includes arrows showing the precision-optimized vs recall-optimized directions along the curve.",
+      "priority": 1
+    },
+    {
+      "section": "Method",
+      "figure_type": "comparison_illustration",
+      "backend": "image",
+      "description": "Side-by-side comparison of two explanation modalities presented to clinicians in the trust calibration study. Left panel: Temporal Evidence Chain explanation showing a comorbidity flag (e.g., 'Renal Impairment — Stage 3 CKD') with source document name, document date, days since last update, and a color-coded recency decay score bar (green=recent, red=stale). Right panel: SHAP Feature Attribution explanation showing the same comorbidity flag with a horizontal bar chart of feature importance scores for terms like 'creatinine', 'eGFR', 'dialysis'. Both panels show the same underlying case. Below each panel, show a mock clinician decision interface with Accept/Reject buttons. Use clean medical UI styling with white background and subtle blue accents.",
+      "priority": 2
+    },
+    {
+      "section": "Method",
+      "figure_type": "method_flowchart",
+      "backend": "image",
+      "description": "Study design flowchart for Hypothesis 3 (Stratified Deployment Value). Shows the randomized crossover design: 30 participants split into Attendings (n=15) and Residents PGY-2/3 (n=15). Each group randomized to Bot-First or No-Bot-First order. Shows 20 preoperative cases per condition with a washout period between crossover arms. Outcome measurement boxes show: ASA-PS agreement (kappa vs. gold standard), commission error rate, and omission error rate. Arrows indicate counterbalancing. Include a small inset showing the mixed-effects model structure: outcome ~ experience × bot_condition + (1|participant). Use a clean clinical trial CONSORT-style layout.",
+      "priority": 2
+    }
+  ],
+  "total": 8
+}

@@ -1,0 +1,57 @@
+{
+  "diagnosis": {
+    "deficiencies": [
+      {
+        "type": "missing_dep",
+        "severity": "critical",
+        "description": "Missing Python package: retrievers",
+        "affected_conditions": [],
+        "suggested_fix": "Add 'retrievers' to requirements.txt and re-run.",
+        "error_message": "ModuleNotFoundError: No module named 'retrievers'"
+      },
+      {
+        "type": "code_crash",
+        "severity": "major",
+        "description": "Runtime error: No module named 'retrievers'",
+        "affected_conditions": [],
+        "suggested_fix": "Fix the code error. See traceback for details.",
+        "error_message": "Error: No module named 'retrievers'"
+      },
+      {
+        "type": "bad_hyperparams",
+        "severity": "critical",
+        "description": "Best accuracy is 1.0% (Accuracy), near random chance. The model is not learning.",
+        "affected_conditions": [],
+        "suggested_fix": "Check: (1) Learning rate too high/low \u2014 try 0.001 for Adam, 0.1 for SGD. (2) Data preprocessing \u2014 normalize to [0,1] or ImageNet stats. (3) Forward pass \u2014 ensure loss backward reaches all parameters. (4) KD \u2014 ensure teacher is loaded with correct pretrained weights.",
+        "error_message": ""
+      },
+      {
+        "type": "no_conditions",
+        "severity": "critical",
+        "description": "No experimental conditions completed successfully.",
+        "affected_conditions": [],
+        "suggested_fix": "Fix the root cause errors above, then re-run.",
+        "error_message": ""
+      }
+    ],
+    "repairable": true,
+    "reason": "",
+    "summary": "4 deficiency(ies) found. 0/0 conditions completed. Repairable: True.",
+    "conditions_completed": [],
+    "conditions_failed": [],
+    "total_planned": 0,
+    "completion_rate": 0.0
+  },
+  "quality_assessment": {
+    "mode": "technical_report",
+    "sufficient": false,
+    "repair_possible": true,
+    "deficiency_types": [
+      "code_crash",
+      "bad_hyperparams",
+      "no_conditions"
+    ]
+  },
+  "repair_needed": true,
+  "generated": "2026-05-04T01:30:02+00:00"
+}

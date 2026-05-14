@@ -1,0 +1,20 @@
+[
+  {
+    "figure_id": "fig_precision_recall_tradeoff",
+    "chart_type": "scatter_plot",
+    "output_filename": "fig_precision_recall_tradeoff.png",
+    "title": "Precision-Recall Trade-off for Comorbidity Retrieval",
+    "caption": "Scatter plot illustrating the trade-off between Precision and Recall for the Clinical Insight Bot across different operating thresholds during preoperative comorbidity retrieval. Points closer to the top-right corner indicate superior retrieval performance.",
+    "section": "results",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_error_analysis_heatmap",
+    "chart_type": "heatmap",
+    "output_filename": "fig_error_analysis_heatmap.png",
+    "title": "Confusion Heatmap: Predicted vs. Actual Comorbidity Labels",
+    "caption": "Heatmap of the confusion matrix showing the distribution of predicted versus actual preoperative comorbidity labels produced by the Clinical Insight Bot. Diagonal dominance indicates high retrieval accuracy, while off-diagonal cells reveal systematic misclassification patterns.",
+    "section": "analysis",
+    "width": "double_column"
+  }
+]

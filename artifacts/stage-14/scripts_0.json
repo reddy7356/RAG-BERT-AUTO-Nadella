@@ -1,0 +1,65 @@
+[
+  {
+    "figure_id": "fig_main_results",
+    "chart_type": "bar_comparison",
+    "output_filename": "fig_main_results.png",
+    "title": "Overall Performance of Clinical Insight Bot on Preoperative Comorbidity Retrieval",
+    "caption": "Comparison of Accuracy, Precision, Recall, and F1 scores achieved by the Clinical Insight Bot for preoperative comorbidity retrieval. Higher values indicate better performance across all four evaluation metrics.",
+    "section": "results",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_precision_recall_tradeoff",
+    "chart_type": "scatter_plot",
+    "output_filename": "fig_precision_recall_tradeoff.png",
+    "title": "Precision-Recall Trade-off for Comorbidity Retrieval",
+    "caption": "Scatter plot illustrating the trade-off between Precision and Recall for the Clinical Insight Bot across different operating thresholds during preoperative comorbidity retrieval. Points closer to the top-right corner indicate superior retrieval performance.",
+    "section": "results",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_f1_accuracy_comparison",
+    "chart_type": "grouped_bar",
+    "output_filename": "fig_f1_accuracy_comparison.png",
+    "title": "F1 Score vs. Accuracy Breakdown for Comorbidity Categories",
+    "caption": "Grouped bar chart comparing F1 Score and Accuracy across distinct preoperative comorbidity categories retrieved by the Clinical Insight Bot. This visualization highlights per-category strengths and weaknesses of the retrieval system.",
+    "section": "results",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_metric_radar",
+    "chart_type": "radar_chart",
+    "output_filename": "fig_metric_radar.png",
+    "title": "Multi-Metric Performance Profile of Clinical Insight Bot",
+    "caption": "Radar chart providing a holistic view of the Clinical Insight Bot's performance profile across Accuracy, Precision, Recall, and F1 for preoperative comorbidity retrieval. The chart enables simultaneous assessment of all key evaluation dimensions.",
+    "section": "results",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_error_analysis_heatmap",
+    "chart_type": "heatmap",
+    "output_filename": "fig_error_analysis_heatmap.png",
+    "title": "Confusion Heatmap: Predicted vs. Actual Comorbidity Labels",
+    "caption": "Heatmap of the confusion matrix showing the distribution of predicted versus actual preoperative comorbidity labels produced by the Clinical Insight Bot. Diagonal dominance indicates high retrieval accuracy, while off-diagonal cells reveal systematic misclassification patterns.",
+    "section": "analysis",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_precision_recall_per_class",
+    "chart_type": "grouped_bar",
+    "output_filename": "fig_precision_recall_per_class.png",
+    "title": "Per-Class Precision and Recall Across Comorbidity Types",
+    "caption": "Grouped bar chart displaying per-class Precision and Recall values for each preoperative comorbidity type identified by the Clinical Insight Bot. Disparities between Precision and Recall within a class indicate retrieval bias toward false positives or false negatives.",
+    "section": "analysis",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_violin_metric_distribution",
+    "chart_type": "violin_box",
+    "output_filename": "fig_violin_metric_distribution.png",
+    "title": "Distribution of Retrieval Metrics Across Clinical Cases",
+    "caption": "Violin-box plot showing the distribution of Accuracy, Precision, Recall, and F1 scores computed at the individual clinical case level for preoperative comorbidity retrieval. The plot reveals score variability and potential outlier cases that challenge the bot's retrieval capability.",
+    "section": "analysis",
+    "width": "double_column"
+  }
+]

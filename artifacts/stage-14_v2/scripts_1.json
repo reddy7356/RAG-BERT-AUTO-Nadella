@@ -1,0 +1,38 @@
+[
+  {
+    "figure_id": "fig_main_results",
+    "chart_type": "bar_comparison",
+    "output_filename": "fig_main_results.png",
+    "title": "Comorbidity Retrieval Performance Across Metrics",
+    "caption": "Overall performance of the clinical insight bot on preoperative comorbidity retrieval, evaluated across Accuracy, Precision, Recall, and F1 score. Higher values indicate better retrieval quality for each metric.",
+    "section": "results",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_precision_recall_tradeoff",
+    "chart_type": "scatter_plot",
+    "output_filename": "fig_precision_recall_tradeoff.png",
+    "title": "Precision vs. Recall Trade-off for Comorbidity Detection",
+    "caption": "Scatter plot illustrating the trade-off between Precision and Recall for the clinical insight bot across different operating thresholds or comorbidity categories. Points closer to the top-right corner indicate superior retrieval performance.",
+    "section": "results",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_error_analysis_heatmap",
+    "chart_type": "heatmap",
+    "output_filename": "fig_error_analysis_heatmap.png",
+    "title": "Confusion Heatmap: Predicted vs. Actual Comorbidity Labels",
+    "caption": "Heatmap of predicted versus actual comorbidity labels produced by the clinical insight bot, revealing systematic misclassification patterns and categories where retrieval performance degrades. Darker diagonal cells indicate higher correct retrieval rates.",
+    "section": "analysis",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_metric_distribution",
+    "chart_type": "violin_box",
+    "output_filename": "fig_metric_distribution.png",
+    "title": "Distribution of Retrieval Scores Across Comorbidity Instances",
+    "caption": "Violin and box plots showing the distribution of Precision, Recall, and F1 scores across individual comorbidity retrieval instances, capturing variance and outlier behavior of the clinical insight bot. Wider violin regions indicate higher density of instances at that score level.",
+    "section": "analysis",
+    "width": "double_column"
+  }
+]

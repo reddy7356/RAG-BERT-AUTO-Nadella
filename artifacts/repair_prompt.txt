@@ -1,0 +1,878 @@
+# EXPERIMENT REPAIR TASK
+
+The previous experiment run had failures. Your job is to fix the specific issues identified below. Do NOT rewrite from scratch — fix ONLY the identified problems.
+
+## EXPERIMENT DIAGNOSIS
+
+Completion rate: 0% (0/0 conditions)
+
+## DEFICIENCIES (ordered by severity)
+
+### [CRITICAL] missing_dep
+**Problem**: Missing Python package: retrievers
+**Error**: ```ModuleNotFoundError: No module named 'retrievers'```
+**Fix**: Add 'retrievers' to requirements.txt and re-run.
+
+### [CRITICAL] bad_hyperparams
+**Problem**: Best accuracy is 1.0% (Accuracy), near random chance. The model is not learning.
+**Fix**: Check: (1) Learning rate too high/low — try 0.001 for Adam, 0.1 for SGD. (2) Data preprocessing — normalize to [0,1] or ImageNet stats. (3) Forward pass — ensure loss backward reaches all parameters. (4) KD — ensure teacher is loaded with correct pretrained weights.
+
+### [CRITICAL] no_conditions
+**Problem**: No experimental conditions completed successfully.
+**Fix**: Fix the root cause errors above, then re-run.
+
+### [MAJOR] code_crash
+**Problem**: Runtime error: No module named 'retrievers'
+**Error**: ```Error: No module named 'retrievers'```
+**Fix**: Fix the code error. See traceback for details.
+
+
+## DEPENDENCY FIXES
+
+Add these to requirements.txt:
+
+- Missing Python package: retrievers
+
+## CURRENT CODE (fix in-place)
+
+### config.py
+```python
+"""
+Centralized hyperparameter configuration for all experiment conditions.
+"""
+
+import torch
+
+
+class Config:
+    # Hardware
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    seed_list = [0, 1, 2]
+    total_time_budget_seconds = 1800
+
+    # Dataset paths
+    medqa_path = "/workspace/data/medqa"
+    pubmedqa_path = "/workspace/data/pubmedqa"
+    medqa_hf_name = "bigbio/med_qa"
+    pubmedqa_hf_name = "pubmed_qa"
+    pubmedqa_subset = "pqa_labeled"
+
+    # Corpus / retrieval shared
+    max_seq_length = 128
+    top_k_passages = 5
+
+    # BM25 (baseline_1)
+    bm25_k1 = 1.5
+    bm25_b = 0.75
+    biobert_model = "dmis-lab/biobert-base-cased-v1.2"
+    classification_lr = 2.0e-5
+    bm25_top_k = 5
+
+    # Dense RAG (baseline_2)
+    dense_encoder_model = "sentence-transformers/all-MiniLM-L6-v2"
+    dense_cosine_threshold = 0.70
+    faiss_index_type = "IndexFlatIP"
+    dense_top_k = 5
+
+    # Method 1 — Recall-Optimized Asymmetric Safety RAG
+    recall_chunk_size = 512
+    recall_chunk_overlap = 64
+    recall_cosine_threshold_base = 0.60
+    recall_high_stakes_reduction = 0.05
+    recall_decision_threshold = 0.40
+    recall_top_k_max = 10
+    recall_fn_penalty_weight = 2.0
+    recall_asymmetric_loss_alpha = 0.3
+
+    # Method 2 — Temporal Provenance Decay RAG
+    temporal_chunk_size = 256
+    temporal_chunk_overlap = 32
+    temporal_combined_threshold = 0.65
+    temporal_cosine_weight = 0.70
+    temporal_recency_weight = 0.30
+    temporal_decay_halflife_days = 365
+    temporal_top_k = 5
+    temporal_date_patterns = [
+        r"\d{4}-\d{2}-\d{2}",
+        r"(\d+)\s+(months?|years?)\s+ago",
+        r"history\s+of",
+        r"previously\s+diagnosed",
+    ]
+
+    # Evaluation
+    high_stakes_categories = [
+        "malignant_hyperthermia",
+        "anticoagulation",
+        "renal_impairment",
+        "cardiac_disease",
+    ]
+    low_stakes_categories = [
+        "mild_allergy",
+        "resolved_infection",
+        "musculoskeletal",
+        "other_low_stakes",
+    ]
+    classification_threshold = 0.50
+    num_synthetic_queries = 75
+
+    # Training
+    num_epochs = 2
+    train_batch_size = 8
+    eval_batch_size = 16
+    warmup_steps = 50
+    weight_decay = 0.01
+    max_grad_norm = 1.0
+
+    # Factorial regime labels
+    regimes = [
+        "recent_high_stakes",
+        "recent_low_stakes",
+        "stale_high_stakes",
+        "stale_low_stakes",
+    ]
+    recent_window_days = 180
+    stale_threshold_days = 730
+```
+
+### data.py
+```python
+"""
+Data loading, corpus construction, synthetic query generation,
+temporal label assignment, and regime-stratified dataset splits.
+
+Label generation: ground truth is determined by whether the corpus contains
+a matching comorbidity document satisfying the temporal constraint.
+- recent queries: label=1 only if a RECENT matching document exists
+- stale queries: label=1 only if a STALE matching document exists
+  (testing whether stale evidence is correctly identified as outdated)
+"""
+
+import re
+import math
+import numpy as np
+from datetime import datetime, timedelta
+from typing import List, Dict, Tuple
+from experiment_config import Config
+
+# ---------------------------------------------------------------------------
+# Synthetic clinical vignettes (fallback corpus)
+# ---------------------------------------------------------------------------
+
+SYNTHETIC_VIGNETTES = [
+    {"id": "v001", "text": "Patient with malignant hyperthermia susceptibility presents for elective cholecystectomy. Family history of MH susceptibility confirmed by genetic testing.", "answer": "malignant_hyperthermia"},
+    {"id": "v002", "text": "Patient on warfarin anticoagulation therapy for atrial fibrillation. INR 2.5. Anticoagulation must be bridged perioperatively.", "answer": "anticoagulation"},
+    {"id": "v003", "text": "Patient with chronic kidney disease stage 3, creatinine 2.1 mg/dL. Renal impairment requires dose adjustment of renally cleared medications.", "answer": "renal_impairment"},
+    {"id": "v004", "text": "Patient with coronary artery disease and prior CABG. Cardiac disease with reduced ejection fraction 35%. Cardiology clearance obtained.", "answer": "cardiac_disease"},
+    {"id": "v005", "text": "Patient reports penicillin allergy with rash. Mild allergy noted in chart. No anaphylaxis history.", "answer": "mild_allergy"},
+    {"id": "v006", "text": "Patient had resolved pneumonia 18 months ago, now fully recovered. Resolved infection with no current respiratory compromise.", "answer": "resolved_infection"},
+    {"id": "v007", "text": "Patient with chronic low back pain and lumbar arthritis. Musculoskeletal condition managed with physical therapy.", "answer": "musculoskeletal"},
+    {"id": "v008", "text": "Patient with vitamin D deficiency, currently on supplementation. No significant comorbidities otherwise.", "answer": "other_low_stakes"},
+    {"id": "v009", "text": "Patient has heparin-induced thrombocytopenia history. Anticoagulation management required with alternative agents.", "answer": "anticoagulation"},
+    {"id": "v010", "text": "Patient with end-stage renal failure on hemodialysis three times weekly. Renal impairment severely limits drug clearance.", "answer": "renal_impairment"},
+    {"id": "v011", "text": "Patient with heart failure with preserved ejection fraction. Cardiac disease managed with diuretics and ACE inhibitor.", "answer": "cardiac_disease"},
+    {"id": "v012", "text": "Patient susceptible to malignant hyperthermia. Anesthesia team alerted, dantrolene on standby.", "answer": "malignant_hyperthermia"},
+    {"id": "v013", "text": "Patient on rivaroxaban for deep vein thrombosis prophylaxis. Anticoagulation therapy ongoing.", "answer": "anticoagulation"},
+    {"id": "v014", "text": "Mild anemia with hemoglobin 10.5 g/dL. No active bleeding. Other low stakes finding.", "answer": "other_low_stakes"},
+    {"id": "v015", "text": "Patient with NSAID sensitivity causing gastric upset. Mild allergy to aspirin noted.", "answer": "mild_allergy"},
+    {"id": "v016", "text": "Prior urinary tract infection resolved with antibiotics 6 months ago. Resolved infection, no current symptoms.", "answer": "resolved_infection"},
+    {"id": "v017", "text": "Knee osteoarthritis limiting ambulation. Musculoskeletal condition requiring special positioning in OR.", "answer": "musculoskeletal"},
+    {"id": "v018", "text": "Patient with elevated creatinine 3.2 mg/dL and proteinuria. Renal impairment with CKD stage 4.", "answer": "renal_impairment"},
+    {"id": "v019", "text": "Patient with arrhythmia requiring pacemaker. Cardiac disease with device management considerations.", "answer": "cardiac_disease"},
+    {"id": "v020", "text": "MH susceptibility confirmed by caffeine halothane contracture test. Malignant hyperthermia risk requires trigger-free anesthesia.", "answer": "malignant_hyperthermia"},
+    {"id": "v021", "text": "Patient on apixaban for stroke prevention. Anticoagulation therapy requires perioperative bridging protocol.", "answer": "anticoagulation"},
+    {"id": "v022", "text": "Chronic kidney disease with GFR 28 mL/min. Renal impairment affects contrast agent use.", "answer": "renal_impairment"},
+    {"id": "v023", "text": "Patient with stable angina and coronary stents. Cardiac disease with dual antiplatelet therapy.", "answer": "cardiac_disease"},
+    {"id": "v024", "text": "Sulfonamide allergy with urticaria. Mild allergy documented in medication list.", "answer": "mild_allergy"},
+    {"id": "v025", "text": "Re
+... (truncated)
+```
+
+### data_generator.py
+```python
+"""
+Synthetic preoperative clinical corpus and comorbidity query generator.
+Produces realistic clinical notes with temporal markers and comorbidity labels.
+"""
+
+import numpy as np
+import re
+from datetime import datetime, timedelta
+
+# ── Comorbidity taxonomy ────────────────────────────────────────────────────
+HIGH_STAKES_COMORBIDITIES = {
+    'malignant_hyperthermia': {
+        'keywords': ['malignant hyperthermia', 'MH susceptibility', 'RYR1 mutation',
+                     'halothane sensitivity', 'succinylcholine reaction'],
+        'risk_phrases': ['susceptible to malignant hyperthermia',
+                         'known MH susceptibility', 'family history of MH',
+                         'triggered by volatile anesthetics'],
+    },
+    'anticoagulation': {
+        'keywords': ['warfarin', 'heparin', 'rivaroxaban', 'apixaban', 'dabigatran',
+                     'anticoagulation therapy', 'INR elevated', 'coumadin'],
+        'risk_phrases': ['on anticoagulation', 'therapeutic anticoagulation',
+                         'atrial fibrillation on warfarin', 'DVT prophylaxis'],
+    },
+    'renal_impairment': {
+        'keywords': ['renal impairment', 'chronic kidney disease', 'CKD', 'creatinine',
+                     'eGFR', 'dialysis', 'renal failure', 'nephropathy'],
+        'risk_phrases': ['impaired renal function', 'CKD stage 3', 'on dialysis',
+                         'elevated creatinine', 'reduced eGFR'],
+    },
+    'cardiac_disease': {
+        'keywords': ['coronary artery disease', 'CAD', 'heart failure', 'CHF',
+                     'myocardial infarction', 'MI', 'cardiac arrhythmia', 'aortic stenosis'],
+        'risk_phrases': ['history of MI', 'known CAD', 'systolic heart failure',
+                         'reduced ejection fraction', 'unstable angina'],
+    },
+}
+
+LOW_STAKES_COMORBIDITIES = {
+    'mild_allergy': {
+        'keywords': ['seasonal allergies', 'allergic rhinitis', 'hay fever',
+                     'pollen allergy', 'mild urticaria'],
+        'risk_phrases': ['mild seasonal allergies', 'allergic to pollen',
+                         'uses antihistamines PRN'],
+    },
+    'resolved_infection': {
+        'keywords': ['resolved pneumonia', 'treated UTI', 'completed antibiotic course',
+                     'resolved sinusitis', 'prior cellulitis'],
+        'risk_phrases': ['history of resolved infection', 'completed treatment',
+                         'no current infection'],
+    },
+    'musculoskeletal': {
+        'keywords': ['mild arthritis', 'lower back pain', 'muscle strain',
+                     'minor sprain', 'tendinopathy'],
+        'risk_phrases': ['mild osteoarthritis', 'chronic low back pain',
+                         'managed with NSAIDs'],
+    },
+    'other_low_stakes': {
+        'keywords': ['hypertension', 'elevated blood pressure', 'HTN',
+                     'antihypertensive', 'lisinopril', 'amlodipine'],
+        'risk_phrases': ['well-controlled hypertension', 'blood pressure controlled',
+                         'on antihypertensive therapy'],
+    },
+}
+
+SURGERY_TYPES = [
+    'elective knee replacement', 'laparoscopic cholecystectomy',
+    'hip arthroplasty', 'appendectomy', 'hernia repair',
+    'thyroidectomy', 'colectomy', 'spinal fusion',
+    'cataract surgery', 'coronary artery bypass graft',
+]
+
+TEMPORAL_RECENT_PHRASES = [
+    'currently', 'active', 'ongoing', 'present', 'now on',
+    'diagnosed 3 months ago', 'diagnosed 1 month ago',
+    'started 6 weeks ago', 'recent diagnosis of',
+]
+
+TEMPORAL_STALE_PHRASES = [
+    'history of', 'previously diagnosed with', '5 years ago',
+    '3 years ago', 'resolved 2 years ago', 'former',
+    'historical', 'past medical history includes',
+    'diagnosed 4 years ago', 'no longer active',
+]
+
+PATIENT_AGES = list(range(35, 85))
+GENDERS = ['male', 'female']
+
+
+class PreoperativeCorpusGenerator:
+    """Generates synthetic preoperative clinical notes with comorbidity labels."""
+
+    def __init__(self, seed: int = 42):
+        self.rng = np.random.default_rng(seed)
+        self.surgery_date = datetime(2024, 6, 1)  # simulated surgery date
+
+    def _random_date(self, recency: str) -> datetime:
+        if recency == 'recent':
+            days_back = int(self.rng.integers(7, 180))
+        else:
+            days_back = int(self.rng.integers(730, 1825))
+        return self.surgery_date - timedelta(days=days_back)
+
+    def _format_date(self, dt: datetime) -> str:
+        return dt.strftime('%Y-%m-%d')
+
+    def _generate_note(self, doc_id: int, recency: str,
+                       comorbidity_name: str, comorbidity_info: dict,
+                       stakes: str, has_comorbidity: bool) -> dict:
+        """Generate a single preoperative clinical note."""
+        age = int(self.rng.choice(PATIENT_AGES))
+        gender = str(self.rng.choice(GENDERS))
+        surgery = str(self.rng.choice(SURGERY_TYPES))
+        doc_date = self._random_date(recency)
+
+        # Build note text
+        if has_comorbidity:
+            keyword = str(self.rng.choice(comorbi
+... (truncated)
+```
+
+### evaluate.py
+```python
+"""
+Evaluation metrics: accuracy, precision, recall, F1, regime-stratified results,
+false-negative rate (FNR), false-positive rate (FPR),
+and commission:omission ratio (the primary safety metric).
+
+Primary metric: commission:omission ratio = FP / FN
+  - commission = FP (unnecessary action, over-flagging)
+  - omission = FN (missed danger, under-flagging)
+  - For high-stakes safety, we want omission:commission >= 3:1,
+    i.e., we prefer to commission (over-flag) rather than omit (miss danger).
+  - Equivalently: commission:omission ratio >= 3.0 means the system
+    produces at least 3 false positives for every false negative.
+"""
+
+import numpy as np
+from typing import List, Dict, Tuple, Optional
+from collections import defaultdict
+
+
+def _safe_div(num: float, denom: float, default: float = 0.0) -> float:
+    return num / denom if denom > 0 else default
+
+
+def compute_binary_metrics(
+    y_true: np.ndarray,
+    y_pred: np.ndarray,
+    threshold: float = 0.5,
+) -> Dict[str, float]:
+    """
+    Compute standard binary classification metrics plus commission:omission ratio.
+
+    commission = FP (system flags danger when none exists)
+    omission   = FN (system misses real danger)
+    commission_omission_ratio = FP / FN  (higher = safer, fewer missed dangers)
+    omission_commission_ratio = FN / FP  (lower = safer)
+    """
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+
+    y_pred_bin = (y_pred >= threshold).astype(int)
+    y_true_int = y_true.astype(int)
+
+    tp = int(np.sum((y_pred_bin == 1) & (y_true_int == 1)))
+    fp = int(np.sum((y_pred_bin == 1) & (y_true_int == 0)))
+    tn = int(np.sum((y_pred_bin == 0) & (y_true_int == 0)))
+    fn = int(np.sum((y_pred_bin == 0) & (y_true_int == 1)))
+
+    accuracy = _safe_div(tp + tn, tp + fp + tn + fn)
+    precision = _safe_div(tp, tp + fp)
+    recall = _safe_div(tp, tp + fn)
+    f1 = _safe_div(2 * precision * recall, precision + recall)
+    fnr = _safe_div(fn, fn + tp)   # False Negative Rate = omission rate
+    fpr = _safe_div(fp, fp + tn)   # False Positive Rate = commission rate
+
+    # Primary safety metric: commission:omission ratio
+    # FP / FN — how many commissions per omission (want >= target ratio)
+    commission_omission_ratio = _safe_div(float(fp), float(fn), default=float('inf') if fp > 0 else 0.0)
+    # Omission:commission ratio — FN / FP (want <= 1/target)
+    omission_commission_ratio = _safe_div(float(fn), float(fp), default=float('inf') if fn > 0 else 0.0)
+
+    return {
+        "accuracy": accuracy,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "fnr": fnr,
+        "fpr": fpr,
+        "tp": float(tp),
+        "fp": float(fp),
+        "tn": float(tn),
+        "fn": float(fn),
+        "n_samples": float(len(y_true)),
+        # Primary metric: commission:omission ratio (FP/FN)
+        "commission_omission_ratio": commission_omission_ratio,
+        # Inverse for reference
+        "omission_commission_ratio": omission_commission_ratio,
+    }
+
+
+def compute_regime_metrics(
+    y_true: np.ndarray,
+    y_pred: np.ndarray,
+    regimes: List[str],
+    threshold: float = 0.5,
+) -> Dict[str, Dict[str, float]]:
+    """Compute metrics stratified by regime label."""
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+    unique_regimes = list(set(regimes))
+    results: Dict[str, Dict[str, float]] = {}
+    for regime in unique_regimes:
+        mask = np.array([r == regime for r in regimes])
+        if mask.sum() == 0:
+            continue
+        results[regime] = compute_binary_metrics(
+            y_true[mask], y_pred[mask], threshold
+        )
+    return results
+
+
+def aggregate_seeds(
+    seed_results: List[Dict[str, float]]
+) -> Dict[str, Tuple[float, float]]:
+    """Aggregate metrics across seeds: returns {metric: (mean, std)}."""
+    if not seed_results:
+        return {}
+    all_keys = seed_results[0].keys()
+    aggregated: Dict[str, Tuple[float, float]] = {}
+    for key in all_keys:
+        vals = [r[key] for r in seed_results if key in r]
+        arr = np.array(vals, dtype=float)
+        aggregated[key] = (float(np.mean(arr)), float(np.std(arr)))
+    return aggregated
+
+
+def compute_high_stakes_commission_omission(
+    y_true: np.ndarray,
+    y_pred: np.ndarray,
+    stakes_levels: List[str],
+    threshold: float = 0.5,
+) -> Dict[str, float]:
+    """
+    Compute commission:omission ratio specifically for high-stakes queries.
+    This is the primary safety hypothesis metric.
+    """
+    mask = np.array([s == "high" for s in stakes_levels])
+    if mask.sum() == 0:
+        return {"commission_omission_ratio": 0.0, "omission_commission_ratio": 0.0,
+                "fp": 0.0, "fn": 0.0, "n_high_stakes": 0.0}
+    metrics = compute_binary_metrics(y_true[mask], y_pred[mask], threshold)
+    metrics["n_high_stakes"] = float(mask.sum())
+    return metrics
+
+
+def print_results_table(
+    method_name: str,
+    metrics: Dict[str, float],
+    regime_metrics: Optiona
+... (truncated)
+```
+
+### main.py
+```python
+"""
+Clinical Insight Bot: Preoperative Comorbidity Retrieval
+Compares BM25, Dense RAG, Recall-Optimized, and Temporal Provenance methods.
+"""
+
+import time
+import json
+import numpy as np
+import warnings
+warnings.filterwarnings('ignore')
+
+from experiment_harness import ExperimentHarness
+from data_generator import PreoperativeCorpusGenerator
+from retrievers import BM25Retriever, DenseRetriever
+from classifiers import ComorbidityClassifier
+from methods import (
+    BM25SparseRetrievalClassifier,
+    DenseRetrievalRAGClassifier,
+    RecallOptimizedAsymmetricSafetyRAG,
+    TemporalProvenanceDecayRAG
+)
+from evaluator import ComorbidityEvaluator
+
+def run_experiment():
+    harness = ExperimentHarness(time_budget=1800)
+    start_time = time.time()
+
+    print("=" * 70)
+    print("CLINICAL INSIGHT BOT: Preoperative Comorbidity Retrieval Experiment")
+    print("=" * 70)
+
+    # ── 1. Generate synthetic preoperative corpus ──────────────────────────
+    print("\n[1/5] Generating synthetic preoperative clinical corpus...")
+    gen = PreoperativeCorpusGenerator(seed=42)
+    corpus = gen.generate_corpus(n_documents=300)
+    queries = gen.generate_queries(n_queries=75)
+    print(f"  Corpus: {len(corpus)} clinical notes")
+    print(f"  Queries: {len(queries)} comorbidity queries")
+
+    # Show corpus statistics
+    high_stakes = sum(1 for q in queries if q['stakes'] == 'high')
+    low_stakes  = sum(1 for q in queries if q['stakes'] == 'low')
+    recent_docs = sum(1 for d in corpus if d['recency'] == 'recent')
+    stale_docs  = sum(1 for d in corpus if d['recency'] == 'stale')
+    print(f"  High-stakes queries: {high_stakes}, Low-stakes queries: {low_stakes}")
+    print(f"  Recent documents: {recent_docs}, Stale documents: {stale_docs}")
+
+    # ── 2. Instantiate methods ─────────────────────────────────────────────
+    print("\n[2/5] Instantiating retrieval methods...")
+    methods = {
+        'BM25_Sparse':         BM25SparseRetrievalClassifier(top_k=5),
+        'Dense_RAG':           DenseRetrievalRAGClassifier(top_k=5, cosine_threshold=0.70),
+        'Recall_Optimized':    RecallOptimizedAsymmetricSafetyRAG(
+                                   cosine_threshold_base=0.60,
+                                   decision_threshold=0.40,
+                                   fn_penalty_weight=2.0,
+                                   top_k_max=10),
+        'Temporal_Provenance': TemporalProvenanceDecayRAG(
+                                   cosine_weight=0.7,
+                                   combined_threshold=0.65,
+                                   top_k=5,
+                                   temporal_decay_halflife_days=365),
+    }
+
+    # ── 3. Index corpus for each method ───────────────────────────────────
+    print("\n[3/5] Indexing corpus (this may take a moment)...")
+    for name, method in methods.items():
+        t0 = time.time()
+        method.index_corpus(corpus)
+        print(f"  {name}: indexed in {time.time()-t0:.2f}s")
+
+    # ── 4. Pilot timing estimate ───────────────────────────────────────────
+    print("\n[4/5] Pilot timing estimate...")
+    pilot_method = methods['BM25_Sparse']
+    pilot_q = queries[:3]
+    t0 = time.time()
+    for q in pilot_q:
+        pilot_method.predict(q['text'])
+    pilot_per_query = (time.time() - t0) / len(pilot_q)
+    total_ops = len(methods) * len(queries) * 5  # 5 seeds
+    estimated_time = pilot_per_query * total_ops
+    print(f"TIME_ESTIMATE: {estimated_time:.0f}s  "
+          f"(pilot={pilot_per_query*1000:.1f}ms/query × "
+          f"{len(methods)} methods × {len(queries)} queries × 5 seeds)")
+
+    # ── 5. Main evaluation loop ────────────────────────────────────────────
+    print("\n[5/5] Running evaluation across methods, regimes, and seeds...")
+    evaluator = ComorbidityEvaluator()
+    seeds = [42, 123, 456, 789, 1024]
+    results = {}
+
+    # 2×2 factorial regimes
+    regimes = [
+        ('recent', 'high_stakes'),
+        ('recent', 'low_stakes'),
+        ('stale',  'high_stakes'),
+        ('stale',  'low_stakes'),
+    ]
+
+    for method_name, method in methods.items():
+        results[method_name] = {}
+        print(f"\n  ── Method: {method_name} ──")
+
+        for recency, stakes in regimes:
+            regime_key = f"{recency}×{stakes}"
+            regime_queries = [
+                q for q in queries
+                if q['recency'] == recency and q['stakes'] == stakes
+            ]
+            if len(regime_queries) == 0:
+                print(f"    {regime_key}: no queries, skipping")
+                continue
+
+            seed_metrics = []
+            for seed in seeds:
+                if harness.should_stop():
+                    print("  TIME GUARD: stopping early, saving results so far")
+                    break
+
+                rng = np.random.default_rng(seed)
+                # Subsample queries for this seed (bootstrap)
+                idx = rng.choice(len(regime_queries),
+                                 size=min(len(regime_queries), 15),
+                                 
+... (truncated)
+```
+
+### models.py
+```python
+"""
+Classification models for comorbidity detection.
+Uses TF-IDF features + logistic regression (no external neural models required).
+
+Fixes:
+- AsymmetricSafetyClassifier.train_step: correct focal-weighted BCE gradient
+- pos_bias update: uses its own correct gradient (same as bias gradient)
+- Temporal features: RAGFeatureExtractor can append temporal recency signal
+"""
+
+import numpy as np
+from typing import List, Dict, Optional
+from collections import defaultdict
+import math
+
+from retrieval import TFIDFVectorizer
+
+
+# ---------------------------------------------------------------------------
+# Logistic Regression (binary classifier)
+# ---------------------------------------------------------------------------
+
+def _sigmoid(x: np.ndarray) -> np.ndarray:
+    return 1.0 / (1.0 + np.exp(-np.clip(x, -500, 500)))
+
+
+class LogisticClassifier:
+    """
+    Binary logistic regression trained with gradient descent.
+    Loss: weighted BCE where weights = 1 + alpha * (label==1)
+    Gradient of weighted BCE w.r.t. logit z:
+      dL/dz = w * (sigma(z) - y) / N
+    This is the correct gradient since d/dz[-y*log(sigma(z)) - (1-y)*log(1-sigma(z))]
+    = sigma(z) - y, and the weight w multiplies the per-sample loss.
+    """
+
+    def __init__(self, input_dim: int, lr: float = 0.05, weight_decay: float = 0.01):
+        self.input_dim = input_dim
+        self.lr = lr
+        self.weight_decay = weight_decay
+        rng = np.random.RandomState(42)
+        self.weights = rng.randn(input_dim).astype(np.float32) * 0.01
+        self.bias = np.float32(0.0)
+
+    def forward(self, X: np.ndarray) -> np.ndarray:
+        """X: (N, D) -> probabilities (N,)"""
+        logits = X @ self.weights + self.bias
+        return _sigmoid(logits)
+
+    def compute_loss(self, probs: np.ndarray, labels: np.ndarray, alpha: float = 0.5) -> float:
+        """
+        Asymmetric binary cross-entropy loss.
+        alpha controls false-negative penalty weight.
+        """
+        eps = 1e-7
+        probs = np.clip(probs, eps, 1 - eps)
+        bce = -(labels * np.log(probs) + (1 - labels) * np.log(1 - probs))
+        fn_mask = (labels == 1).astype(float)
+        weights = 1.0 + alpha * fn_mask
+        loss = float(np.mean(weights * bce))
+        return loss
+
+    def train_step(
+        self,
+        X: np.ndarray,
+        labels: np.ndarray,
+        alpha: float = 0.5,
+    ) -> float:
+        """
+        Single gradient descent step with weighted BCE loss.
+        Returns loss.
+
+        Gradient derivation:
+          L = (1/N) * sum_i w_i * [-y_i * log(p_i) - (1-y_i) * log(1-p_i)]
+          where p_i = sigmoid(z_i), z_i = X_i @ w + b
+          dL/dz_i = (1/N) * w_i * (p_i - y_i)   [standard result]
+          dL/dw = X^T @ (dL/dz)
+          dL/db = sum(dL/dz)
+        """
+        probs = self.forward(X)
+        loss = self.compute_loss(probs, labels, alpha)
+        eps = 1e-7
+        probs_c = np.clip(probs, eps, 1 - eps)
+        fn_mask = (labels == 1).astype(float)
+        sample_weights = 1.0 + alpha * fn_mask
+        # Correct gradient of weighted BCE w.r.t. logit
+        grad_logits = sample_weights * (probs_c - labels) / len(labels)
+        grad_w = X.T @ grad_logits + self.weight_decay * self.weights
+        grad_b = float(np.sum(grad_logits))
+        self.weights -= self.lr * grad_w
+        self.bias -= np.float32(self.lr * grad_b)
+        return loss
+
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        return self.forward(X)
+
+    def predict(self, X: np.ndarray, threshold: float = 0.5) -> np.ndarray:
+        return (self.predict_proba(X) >= threshold).astype(int)
+
+
+class AsymmetricSafetyClassifier(LogisticClassifier):
+    """
+    Variant of LogisticClassifier with higher FN penalty for high-stakes cases.
+    Uses focal-loss-inspired weighting.
+
+    Focal loss for binary classification:
+      FL(p_t) = -alpha_t * (1 - p_t)^gamma * log(p_t)
+    where p_t = p if y=1 else (1-p).
+
+    The gradient of FL w.r.t. logit z = x@w + b + pos_bias:
+      For y=1: dFL/dz = alpha * [(1-p)^gamma * (p - 1) + gamma*(1-p)^(gamma-1)*p*(-1)*(-1)] * ... 
+      
+    We use the simplified approximation that is standard in practice:
+      grad_logit_i = w_i * (p_i - y_i) / N
+    where w_i is the focal weight evaluated at current p_i (treating focal weight
+    as a fixed importance weight, not differentiating through it). This is the
+    standard implementation used in practice (e.g., RetinaNet).
+
+    pos_bias has the same gradient as bias since both enter logit additively.
+    """
+
+    def __init__(self, input_dim: int, lr: float = 0.05, weight_decay: float = 0.01,
+                 fn_penalty_weight: float = 2.0):
+        super().__init__(input_dim, lr, weight_decay)
+        self.fn_penalty_weight = fn_penalty_weight
+        self.pos_bias = np.float32(0.1)
+
+    def forward(self, X: np.ndarray) -> np.ndarray:
+        """
+        Overrides parent forward: adds a learned positive-class bias
+        to shift decision boundary toward higher recall.
+        """
+        log
+... (truncated)
+```
+
+### retrieval.py
+```python
+"""
+Retrieval engines: BM25, Dense (TF-IDF cosine),
+Recall-Optimized Asymmetric Safety RAG, and Temporal Provenance Decay RAG.
+
+All retrievers share a single TFIDFVectorizer instance when used alongside
+RAGFeatureExtractor to ensure consistent vocabulary and IDF weights.
+
+Fixes:
+- BM25Retriever: uses inverted index for O(|query_tokens| * avg_postings) retrieval
+- TemporalDecayRetriever.retrieve(): returns List[Tuple[Dict, float]] only
+- TemporalDecayRetriever.retrieve_with_recency(): reuses retrieve() results,
+  no redundant second pass
+"""
+
+import math
+import numpy as np
+from datetime import datetime
+from collections import defaultdict
+from typing import List, Dict, Tuple, Optional
+
+from config import Config
+from data import chunk_corpus
+
+
+# ---------------------------------------------------------------------------
+# Utility: tokenizer
+# ---------------------------------------------------------------------------
+
+def _tokenize(text: str) -> List[str]:
+    return text.lower().split()
+
+
+# ---------------------------------------------------------------------------
+# TF-IDF Vectorizer (shared across retrievers and feature extractor)
+# ---------------------------------------------------------------------------
+
+class TFIDFVectorizer:
+    """Lightweight TF-IDF vectorizer for dense-style retrieval."""
+
+    def __init__(self):
+        self.vocab: Dict[str, int] = {}
+        self.idf: Optional[np.ndarray] = None
+        self._fitted = False
+
+    def fit(self, texts: List[str]):
+        tokenized = [_tokenize(t) for t in texts]
+        N = len(tokenized)
+        df: Dict[str, int] = defaultdict(int)
+        for tokens in tokenized:
+            for tok in set(tokens):
+                df[tok] += 1
+        self.vocab = {term: idx for idx, term in enumerate(sorted(df.keys()))}
+        idf_vals = np.zeros(len(self.vocab))
+        for term, idx in self.vocab.items():
+            idf_vals[idx] = math.log((N + 1) / (df[term] + 1)) + 1.0
+        self.idf = idf_vals
+        self._fitted = True
+
+    def transform(self, texts: List[str]) -> np.ndarray:
+        assert self._fitted, "Must call fit() first"
+        V = len(self.vocab)
+        mat = np.zeros((len(texts), V), dtype=np.float32)
+        for i, text in enumerate(texts):
+            tokens = _tokenize(text)
+            tf: Dict[str, int] = defaultdict(int)
+            for tok in tokens:
+                tf[tok] += 1
+            for tok, count in tf.items():
+                if tok in self.vocab:
+                    j = self.vocab[tok]
+                    mat[i, j] = (count / max(len(tokens), 1)) * self.idf[j]
+        norms = np.linalg.norm(mat, axis=1, keepdims=True)
+        norms = np.where(norms == 0, 1.0, norms)
+        return mat / norms
+
+    def fit_transform(self, texts: List[str]) -> np.ndarray:
+        self.fit(texts)
+        return self.transform(texts)
+
+
+# ---------------------------------------------------------------------------
+# BM25 Retriever with inverted index
+# ---------------------------------------------------------------------------
+
+class BM25Retriever:
+    """
+    BM25 retrieval over a corpus of text passages.
+    Uses an inverted index for efficient retrieval.
+
+    Standard Okapi BM25 formula:
+      score(D, Q) = sum_t idf(t) * tf(t,D) * (k1+1) / (tf(t,D) + k1*((1-b) + b*|D|/avgdl))
+
+    Inverted index maps term -> list of (doc_idx, term_frequency) pairs,
+    avoiding O(N*V) nested loops. Only documents containing at least one
+    query term are scored.
+    """
+
+    def __init__(self, corpus: List[Dict], k1: float = 1.5, b: float = 0.75):
+        self.corpus = corpus
+        self.k1 = k1
+        self.b = b
+        self._build_index()
+
+    def _build_index(self):
+        self.doc_tokens = [_tokenize(d["text"]) for d in self.corpus]
+        self.doc_lengths = np.array([len(t) for t in self.doc_tokens], dtype=float)
+        self.avgdl = float(np.mean(self.doc_lengths)) if len(self.doc_lengths) > 0 else 1.0
+        N = len(self.corpus)
+
+        # Build inverted index: term -> list of (doc_idx, tf)
+        # Also accumulate df for IDF computation
+        inverted: Dict[str, List[Tuple[int, int]]] = defaultdict(list)
+        df: Dict[str, int] = defaultdict(int)
+
+        for doc_idx, tokens in enumerate(self.doc_tokens):
+            # Count term frequencies for this document
+            tf_map: Dict[str, int] = defaultdict(int)
+            for tok in tokens:
+                tf_map[tok] += 1
+            # Add to inverted index and df
+            for tok, tf in tf_map.items():
+                inverted[tok].append((doc_idx, tf))
+                df[tok] += 1
+
+        self.inverted_index: Dict[str, List[Tuple[int, int]]] = dict(inverted)
+
+        # Compute IDF for all terms
+        self.idf: Dict[str, float] = {}
+        for term, freq in df.items():
+            # Standard BM25 IDF: log((N - df + 0.5) / (df + 0.5) + 1)
+            self.idf[term] = math.log((N - freq + 0.5) / (freq + 0.5) + 1.0)
+
+    def retrieve(self, query: str, top_k: int) -> List[Tuple[Di
+... (truncated)
+```
+
+
+## CONSTRAINTS
+- Time budget: 1800 seconds total
+- Pre-cached datasets: CIFAR-10, CIFAR-100, MNIST, FashionMNIST, STL-10 at /opt/datasets
+- Every condition MUST output: condition=CONDNAME metric=VALUE
+- The code must run without errors for at least 1 seed per condition
+
+
+## OUTPUT FORMAT
+Output each fixed file using this format:
+```python filename.py
+<fixed code>
+```
+Include ALL files (main.py, requirements.txt, setup.py if needed).
+For requirements.txt, use:
+```python requirements.txt
+<package list>
+```

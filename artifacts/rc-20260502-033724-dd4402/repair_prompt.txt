@@ -1,0 +1,333 @@
+# EXPERIMENT REPAIR TASK
+
+The previous experiment run had failures. Your job is to fix the specific issues identified below. Do NOT rewrite from scratch — fix ONLY the identified problems.
+
+## EXPERIMENT DIAGNOSIS
+
+Completion rate: 0% (0/0 conditions)
+
+## DEFICIENCIES (ordered by severity)
+
+### [CRITICAL] no_conditions
+**Problem**: No experimental conditions completed successfully.
+**Fix**: Fix the root cause errors above, then re-run.
+
+
+## CURRENT CODE (fix in-place)
+
+### main.py
+```python
+"""
+Synthetic preoperative clinical notes with labeled comorbidities.
+Simulates realistic EHR data for experimentation.
+"""
+
+import numpy as np
+
+# ICD-10 based comorbidity categories
+COMORBIDITY_CATEGORIES = [
+    "hypertension",
+    "diabetes_mellitus",
+    "coronary_artery_disease",
+    "heart_failure",
+    "atrial_fibrillation",
+    "chronic_kidney_disease",
+    "copd",
+    "asthma",
+    "obesity",
+    "sleep_apnea",
+    "hypothyroidism",
+    "hyperthyroidism",
+    "anemia",
+    "coagulopathy",
+    "liver_disease",
+    "stroke_tia",
+    "peripheral_vascular_disease",
+    "depression",
+    "anxiety",
+    "osteoarthritis",
+]
+
+# ICD-10 codes for each comorbidity
+ICD10_CODES = {
+    "hypertension": ["I10", "I11", "I12", "I13"],
+    "diabetes_mellitus": ["E11", "E10", "E13", "E11.9"],
+    "coronary_artery_disease": ["I25", "I25.1", "I25.10"],
+    "heart_failure": ["I50", "I50.9", "I50.1"],
+    "atrial_fibrillation": ["I48", "I48.0", "I48.1", "I48.91"],
+    "chronic_kidney_disease": ["N18", "N18.3", "N18.4", "N18.5"],
+    "copd": ["J44", "J44.1", "J44.0"],
+    "asthma": ["J45", "J45.9", "J45.20"],
+    "obesity": ["E66", "E66.0", "E66.9"],
+    "sleep_apnea": ["G47.33", "G47.3"],
+    "hypothyroidism": ["E03", "E03.9"],
+    "hyperthyroidism": ["E05", "E05.9"],
+    "anemia": ["D64", "D50", "D64.9"],
+    "coagulopathy": ["D68", "D65", "D68.9"],
+    "liver_disease": ["K70", "K74", "K76.0"],
+    "stroke_tia": ["I63", "G45", "I69"],
+    "peripheral_vascular_disease": ["I73", "I70", "I73.9"],
+    "depression": ["F32", "F33", "F32.9"],
+    "anxiety": ["F41", "F41.1", "F41.9"],
+    "osteoarthritis": ["M19", "M15", "M19.90"],
+}
+
+# Clinical synonyms and variations for each comorbidity
+COMORBIDITY_SYNONYMS = {
+    "hypertension": [
+        "hypertension", "HTN", "high blood pressure", "elevated BP",
+        "hypertensive", "blood pressure poorly controlled", "essential hypertension"
+    ],
+    "diabetes_mellitus": [
+        "diabetes", "DM", "diabetes mellitus", "type 2 diabetes", "T2DM",
+        "type 1 diabetes", "T1DM", "diabetic", "hyperglycemia", "insulin-dependent"
+    ],
+    "coronary_artery_disease": [
+        "coronary artery disease", "CAD", "ischemic heart disease", "IHD",
+        "angina", "myocardial infarction", "MI", "CABG", "stent placement",
+        "coronary stents", "prior MI"
+    ],
+    "heart_failure": [
+        "heart failure", "CHF", "congestive heart failure", "systolic dysfunction",
+        "diastolic dysfunction", "reduced ejection fraction", "HFrEF", "HFpEF",
+        "cardiomyopathy"
+    ],
+    "atrial_fibrillation": [
+        "atrial fibrillation", "AFib", "AF", "a-fib", "paroxysmal atrial fibrillation",
+        "persistent atrial fibrillation", "chronic atrial fibrillation"
+    ],
+    "chronic_kidney_disease": [
+        "chronic kidney disease", "CKD", "renal insufficiency", "renal failure",
+        "ESRD", "end-stage renal disease", "dialysis", "nephropathy",
+        "elevated creatinine", "GFR"
+    ],
+    "copd": [
+        "COPD", "chronic obstructive pulmonary disease", "emphysema",
+        "chronic bronchitis", "obstructive lung disease"
+    ],
+    "asthma": [
+        "asthma", "reactive airway disease", "bronchospasm", "asthmatic",
+        "inhaler use", "bronchodilator"
+    ],
+    "obesity": [
+        "obesity", "obese", "BMI", "morbid obesity", "overweight",
+        "body mass index", "bariatric"
+    ],
+    "sleep_apnea": [
+        "sleep apnea", "OSA", "obstructive sleep apnea", "CPAP", "BiPAP",
+        "sleep disordered breathing", "snoring"
+    ],
+    "hypothyroidism": [
+        "hypothyroidism", "hypothyroid", "underactive thyroid", "levothyroxine",
+        "synthroid", "thyroid replacement"
+    ],
+    "hyperthyroidism": [
+        "hyperthyroidism", "hyperthyroid", "overactive thyroid", "Graves disease",
+        "thyrotoxicosis"
+    ],
+    "anemia": [
+        "anemia", "anaemia", "low hemoglobin", "low hgb", "iron deficiency",
+        "hemoglobin", "hematocrit"
+    ],
+    "coagulopathy": [
+        "coagulopathy", "bleeding disorder", "anticoagulation", "warfarin",
+        "coumadin", "INR", "thrombocytopenia", "platelet disorder"
+    ],
+    "liver_disease": [
+        "liver disease", "cirrhosis", "hepatitis", "liver failure",
+        "elevated LFTs", "hepatic", "NAFLD", "alcoholic liver disease"
+    ],
+    "stroke_tia": [
+        "stroke", "TIA", "transient ischemic attack", "CVA", "cerebrovascular accident",
+        "prior stroke", "history of stroke"
+    ],
+    "peripheral_vascular_disease": [
+        "peripheral vascular disease", "PVD", "PAD", "peripheral arterial disease",
+        "claudication", "peripheral ischemia"
+    ],
+    "depression": [
+        "depression", "major depressive disorder", "MDD", "depressive",
+        "antidepressant", "SSRI", "mood disorder"
+    ],
+    "anxiety": [
+        "anxiety", "anxiety disorder", "GAD", "generalized anxiety",
+        "panic disorder", "anxiolytic", "benzodiazepine"
+    ],
+    "osteoarthritis": [
+        "osteoarthritis", "OA", "degen
+... (truncated)
+```
+
+### retrieval_engine.py
+```python
+"""
+Retrieval engine implementing multiple strategies for comorbidity extraction:
+1. Keyword/BM25 sparse retrieval
+2. TF-IDF dense retrieval (semantic proxy)
+3. Hybrid BM25 + TF-IDF
+4. Rule-based extraction (baseline)
+"""
+
+import numpy as np
+from collections import defaultdict
+import math
+import re
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+from clinical_data import COMORBIDITY_SYNONYMS, COMORBIDITY_CATEGORIES, ICD10_CODES
+
+class BM25Retriever:
+    """
+    BM25 sparse retrieval for comorbidity-relevant text segments.
+    Implements Okapi BM25 scoring.
+    """
+    
+    def __init__(self, k1=1.5, b=0.75):
+        self.k1 = k1
+        self.b = b
+        self.corpus = []
+        self.doc_freqs = []
+        self.idf = {}
+        self.avgdl = 0
+        self.N = 0
+    
+    def _tokenize(self, text):
+        """Simple tokenization: lowercase, split on non-alphanumeric."""
+        text = text.lower()
+        tokens = re.findall(r'[a-z0-9]+', text)
+        return tokens
+    
+    def fit(self, corpus):
+        """Build BM25 index from corpus of documents."""
+        self.corpus = corpus
+        self.N = len(corpus)
+        
+        # Compute document frequencies
+        tokenized_corpus = [self._tokenize(doc) for doc in corpus]
+        self.tokenized_corpus = tokenized_corpus
+        
+        # Average document length
+        doc_lengths = [len(tokens) for tokens in tokenized_corpus]
+        self.avgdl = np.mean(doc_lengths) if doc_lengths else 1.0
+        self.doc_lengths = doc_lengths
+        
+        # Document frequency for each term
+        df = defaultdict(int)
+        for tokens in tokenized_corpus:
+            unique_tokens = set(tokens)
+            for token in unique_tokens:
+                df[token] += 1
+        
+        # IDF scores
+        self.idf = {}
+        for term, freq in df.items():
+            self.idf[term] = math.log((self.N - freq + 0.5) / (freq + 0.5) + 1)
+        
+        return self
+    
+    def score(self, query, doc_idx):
+        """BM25 score for a query against a document."""
+        query_tokens = self._tokenize(query)
+        doc_tokens = self.tokenized_corpus[doc_idx]
+        doc_len = self.doc_lengths[doc_idx]
+        
+        # Term frequencies in document
+        tf = defaultdict(int)
+        for token in doc_tokens:
+            tf[token] += 1
+        
+        score = 0.0
+        for term in query_tokens:
+            if term not in self.idf:
+                continue
+            idf_val = self.idf[term]
+            tf_val = tf.get(term, 0)
+            numerator = tf_val * (self.k1 + 1)
+            denominator = tf_val + self.k1 * (1 - self.b + self.b * doc_len / self.avgdl)
+            score += idf_val * (numerator / denominator)
+        
+        return score
+    
+    def retrieve(self, query, top_k=5):
+        """Retrieve top-k documents for a query."""
+        scores = [self.score(query, i) for i in range(self.N)]
+        top_indices = np.argsort(scores)[::-1][:top_k]
+        return [(i, scores[i]) for i in top_indices]
+
+class TFIDFDenseRetriever:
+    """
+    TF-IDF based dense retrieval as a semantic search proxy.
+    Uses cosine similarity between query and document vectors.
+    """
+    
+    def __init__(self, max_features=5000, ngram_range=(1, 2)):
+        self.vectorizer = TfidfVectorizer(
+            max_features=max_features,
+            ngram_range=ngram_range,
+            stop_words='english',
+            lowercase=True,
+            sublinear_tf=True
+        )
+        self.doc_matrix = None
+        self.corpus = []
+    
+    def fit(self, corpus):
+        """Build TF-IDF index."""
+        self.corpus = corpus
+        self.doc_matrix = self.vectorizer.fit_transform(corpus)
+        return self
+    
+    def retrieve(self, query, top_k=5):
+        """Retrieve top-k documents by cosine similarity."""
+        query_vec = self.vectorizer.transform([query])
+        similarities = cosine_similarity(query_vec, self.doc_matrix).flatten()
+        top_indices = np.argsort(similarities)[::-1][:top_k]
+        return [(i, similarities[i]) for i in top_indices]
+
+class HybridRetriever:
+    """
+    Hybrid retrieval combining BM25 and TF-IDF scores.
+    Uses Reciprocal Rank Fusion (RRF) for score combination.
+    """
+    
+    def __init__(self, bm25_weight=0.5, tfidf_weight=0.5, rrf_k=60):
+        self.bm25 = BM25Retriever()
+        self.tfidf = TFIDFDenseRetriever()
+        self.bm25_weight = bm25_weight
+        self.tfidf_weight = tfidf_weight
+        self.rrf_k = rrf_k
+    
+    def fit(self, corpus):
+        self.bm25.fit(corpus)
+        self.tfidf.fit(corpus)
+        self.N = len(corpus)
+        return self
+    
+    def retrieve(self, query, top_k=5):
+        """Hybrid retrieval using RRF score fusion."""
+        bm25_results = self.bm25.retrieve(query, top_k=self.N)
+        tfidf_results = self.tfidf.retrieve(query, top_k=self.N)
+        
+        # Build rank dictionaries
+        bm25_ranks = {doc_id: rank + 1 for ra
+... (truncated)
+```
+
+
+## CONSTRAINTS
+- Time budget: 300 seconds total
+- Pre-cached datasets: CIFAR-10, CIFAR-100, MNIST, FashionMNIST, STL-10 at /opt/datasets
+- Every condition MUST output: condition=CONDNAME metric=VALUE
+- The code must run without errors for at least 1 seed per condition
+
+
+## OUTPUT FORMAT
+Output each fixed file using this format:
+```python filename.py
+<fixed code>
+```
+Include ALL files (main.py, requirements.txt, setup.py if needed).
+For requirements.txt, use:
+```python requirements.txt
+<package list>
+```

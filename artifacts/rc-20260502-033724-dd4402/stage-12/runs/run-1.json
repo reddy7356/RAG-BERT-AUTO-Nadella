@@ -1,0 +1,11 @@
+{
+  "run_id": "run-1",
+  "task_id": "sandbox-main",
+  "status": "completed",
+  "metrics": {},
+  "elapsed_sec": 0.06598904199927347,
+  "stdout": "",
+  "stderr": "",
+  "timed_out": false,
+  "completed_at": "2026-05-02T04:25:01+00:00"
+}

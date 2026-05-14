@@ -1,0 +1,401 @@
+{
+  "hyperparameters": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_corpus_chunks": 500,
+    "n_gold_records_train": 160,
+    "n_gold_records_test": 40,
+    "chunk_size_words": 60,
+    "top_k_dense": 5,
+    "top_k_sparse": 5,
+    "top_k_hybrid": 5,
+    "rrf_k": 60,
+    "tfidf_max_features": 2000,
+    "lr_C": 1.0,
+    "lr_max_iter": 200,
+    "time_budget_seconds": 270,
+    "noise_level_standard": 0.0,
+    "noise_level_noisy": 0.4,
+    "n_comorbidity_categories": 10,
+    "lora_rank_proxy": 16,
+    "full_ft_features": 2000,
+    "lora_ft_features": 320
+  },
+  "metrics": {
+    "RAG_Hybrid_standard": {
+      "f1_macro_mean": 0.4256439005453491,
+      "f1_macro_std": 0.0017338840774862418,
+      "precision_mean": 0.3508487108447577,
+      "recall_mean": 0.6624240574240575,
+      "exact_match_mean": 0.008333333333333333,
+      "hallucination_rate_mean": 0.6891005291005291,
+      "map_mean": 0.39373925264550264,
+      "success_rate": "3/3"
+    },
+    "Generation_Only_standard": {
+      "f1_macro_mean": 0.6537010346865896,
+      "f1_macro_std": 0.012781396547537061,
+      "precision_mean": 0.943153717627402,
+      "recall_mean": 0.5800800125800126,
+      "exact_match_mean": 0.25,
+      "hallucination_rate_mean": 0.18680555555555556,
+      "map_mean": 0.5402199074074074,
+      "success_rate": "3/3"
+    },
+    "BM25_Sparse_Only_standard": {
+      "f1_macro_mean": 0.40156379932997194,
+      "f1_macro_std": 0.007265546643151482,
+      "precision_mean": 0.3366790270630713,
+      "recall_mean": 0.6151629851629852,
+      "exact_match_mean": 0.008333333333333333,
+      "hallucination_rate_mean": 0.7072619047619049,
+      "map_mean": 0.37129133597883596,
+      "success_rate": "3/3"
+    },
+    "LoRA_FineTuned_standard": {
+      "f1_macro_mean": 0.0,
+      "f1_macro_std": 0.0,
+      "precision_mean": 0.0,
+      "recall_mean": 0.0,
+      "exact_match_mean": 0.0,
+      "hallucination_rate_mean": 0.0,
+      "map_mean": 0.0,
+      "success_rate": "3/3"
+    },
+    "Full_FineTuning_standard": {
+      "f1_macro_mean": 0.07584249084249084,
+      "f1_macro_std": 0.02651005531874298,
+      "precision_mean": 0.26666666666666666,
+      "recall_mean": 0.04631072631072631,
+      "exact_match_mean": 0.0,
+      "hallucination_rate_mean": 0.0,
+      "map_mean": 0.03263888888888889,
+      "success_rate": "3/3"
+    },
+    "RAG_Hybrid_noisy": {
+      "f1_macro_mean": 0.36865692807108,
+      "f1_macro_std": 0.050172766579638955,
+      "precision_mean": 0.3297629785673264,
+      "recall_mean": 0.4977212602212602,
+      "exact_match_mean": 0.016666666666666666,
+      "hallucination_rate_mean": 0.6966765873015873,
+      "map_mean": 0.30630125661375657,
+      "success_rate": "3/3"
+    },
+    "Generation_Only_noisy": {
+      "f1_macro_mean": 0.49223551690146566,
+      "f1_macro_std": 0.02404360059412207,
+      "precision_mean": 0.9071693121693122,
+      "recall_mean": 0.393581141081141,
+      "exact_match_mean": 0.15833333333333333,
+      "hallucination_rate_mean": 0.23124999999999998,
+      "map_mean": 0.40896990740740735,
+      "success_rate": "3/3"
+    },
+    "BM25_Sparse_Only_noisy": {
+      "f1_macro_mean": 0.3457691328198458,
+      "f1_macro_std": 0.0314830330881512,
+      "precision_mean": 0.3019380323664211,
+      "recall_mean": 0.48262987012987013,
+      "exact_match_mean": 0.016666666666666666,
+      "hallucination_rate_mean": 0.7137500000000001,
+      "map_mean": 0.2987648809523809,
+      "success_rate": "3/3"
+    },
+    "LoRA_FineTuned_noisy": {
+      "f1_macro_mean": 0.0,
+      "f1_macro_std": 0.0,
+      "precision_mean": 0.0,
+      "recall_mean": 0.0,
+      "exact_match_mean": 0.0,
+      "hallucination_rate_mean": 0.0,
+      "map_mean": 0.0,
+      "success_rate": "3/3"
+    },
+    "Full_FineTuning_noisy": {
+      "f1_macro_mean": 0.030285270285270283,
+      "f1_macro_std": 0.01065126619506008,
+      "precision_mean": 0.13333333333333333,
+      "recall_mean": 0.01733044733044733,
+      "exact_match_mean": 0.0,
+      "hallucination_rate_mean": 0.0,
+      "map_mean": 0.016666666666666666,
+      "success_rate": "3/3"
+    }
+  },
+  "conditions": {
+    "RAG_Hybrid": {
+      "standard": {
+        "0": {
+          "f1_macro": 0.42771428571428577,
+          "precision_macro": 0.3489430504136387,
+          "recall_macro": 0.6661904761904762,
+          "exact_match": 0.025,
+          "hallucination_rate": 0.6575992063492063,
+          "map": 0.4610416666666667
+        },
+        "1": {
+          "f1_macro": 0.42347087672101,
+          "precision_macro": 0.3411365998012108,
+          "recall_macro": 0.6553457653457654,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.683125,
+          "map": 0.32963789682539685
+        },
+        "2": {
+          "f1_macro": 0.4257465392007515,
+          "precision_macro": 0.3624664823194235,
+          "recall_macro": 0.6657359307359307,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.7265773809523809,
+          "map": 0.3905381944444445
+        }
+      },
+      "noisy": {
+        "0": {
+          "f1_macro": 0.43414168209395737,
+          "precision_macro": 0.3752849927849928,
+          "recall_macro": 0.5673953823953823,
+          "exact_match": 0.025,
+          "hallucination_rate": 0.6390476190476191,
+          "map": 0.36850694444444443
+        },
+        "1": {
+          "f1_macro": 0.312255092014582,
+          "precision_macro": 0.3127954292084727,
+          "recall_macro": 0.4268939393939394,
+          "exact_match": 0.025,
+          "hallucination_rate": 0.7268154761904763,
+          "map": 0.26944444444444443
+        },
+        "2": {
+          "f1_macro": 0.3595740101047007,
+          "precision_macro": 0.3012085137085137,
+          "recall_macro": 0.49887445887445886,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.7241666666666666,
+          "map": 0.28095238095238095
+        }
+      }
+    },
+    "Generation_Only": {
+      "standard": {
+        "0": {
+          "f1_macro": 0.6680226225387516,
+          "precision_macro": 0.9476190476190476,
+          "recall_macro": 0.5917460317460317,
+          "exact_match": 0.225,
+          "hallucination_rate": 0.175,
+          "map": 0.570138888888889
+        },
+        "1": {
+          "f1_macro": 0.6560909076274187,
+          "precision_macro": 0.945,
+          "recall_macro": 0.5822494172494173,
+          "exact_match": 0.25,
+          "hallucination_rate": 0.15625,
+          "map": 0.5546875
+        },
+        "2": {
+          "f1_macro": 0.6369895738935986,
+          "precision_macro": 0.9368421052631579,
+          "recall_macro": 0.5662445887445887,
+          "exact_match": 0.275,
+          "hallucination_rate": 0.22916666666666669,
+          "map": 0.4958333333333333
+        }
+      },
+      "noisy": {
+        "0": {
+          "f1_macro": 0.5162910256836089,
+          "precision_macro": 0.9476190476190476,
+          "recall_macro": 0.4106207681207681,
+          "exact_match": 0.15,
+          "hallucination_rate": 0.2375,
+          "map": 0.4458333333333333
+        },
+        "1": {
+          "f1_macro": 0.4593957115009747,
+          "precision_macro": 0.8388888888888889,
+          "recall_macro": 0.3785894660894661,
+          "exact_match": 0.15,
+          "hallucination_rate": 0.18125,
+          "map": 0.39774305555555556
+        },
+        "2": {
+          "f1_macro": 0.5010198135198135,
+          "precision_macro": 0.9349999999999999,
+          "recall_macro": 0.391533189033189,
+          "exact_match": 0.175,
+          "hallucination_rate": 0.275,
+          "map": 0.3833333333333333
+        }
+      }
+    },
+    "BM25_Sparse_Only": {
+      "standard": {
+        "0": {
+          "f1_macro": 0.39313598637949315,
+          "precision_macro": 0.33566350316350313,
+          "recall_macro": 0.5995238095238095,
+          "exact_match": 0.025,
+          "hallucination_rate": 0.6839186507936509,
+          "map": 0.4188690476190476
+        },
+        "1": {
+          "f1_macro": 0.41086801313282145,
+          "precision_macro": 0.330810266337399,
+          "recall_macro": 0.6410625485625486,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.6932837301587302,
+          "map": 0.3278323412698413
+        },
+        "2": {
+          "f1_macro": 0.4006873984776013,
+          "precision_macro": 0.34356331168831167,
+          "recall_macro": 0.6049025974025973,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.7445833333333333,
+          "map": 0.36717261904761905
+        }
+      },
+      "noisy": {
+        "0": {
+          "f1_macro": 0.3885025121325368,
+          "precision_macro": 0.32875,
+          "recall_macro": 0.5281529581529582,
+          "exact_match": 0.025,
+          "hallucination_rate": 0.6881547619047619,
+          "map": 0.35593253968253963
+        },
+        "1": {
+          "f1_macro": 0.3352267573696145,
+          "precision_macro": 0.3266634150873281,
+          "recall_macro": 0.45308441558441553,
+          "exact_match": 0.025,
+          "hallucination_rate": 0.7023511904761904,
+          "map": 0.28711805555555553
+        },
+        "2": {
+          "f1_macro": 0.31357812895738596,
+          "precision_macro": 0.2504006820119352,
+          "recall_macro": 0.46665223665223665,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.7507440476190477,
+          "map": 0.2532440476190476
+        }
+      }
+    },
+    "LoRA_FineTuned": {
+      "standard": {
+        "0": {
+          "f1_macro": 0.0,
+          "precision_macro": 0.0,
+          "recall_macro": 0.0,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.0
+        },
+        "1": {
+          "f1_macro": 0.0,
+          "precision_macro": 0.0,
+          "recall_macro": 0.0,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.0
+        },
+        "2": {
+          "f1_macro": 0.0,
+          "precision_macro": 0.0,
+          "recall_macro": 0.0,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.0
+        }
+      },
+      "noisy": {
+        "0": {
+          "f1_macro": 0.0,
+          "precision_macro": 0.0,
+          "recall_macro": 0.0,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.0
+        },
+        "1": {
+          "f1_macro": 0.0,
+          "precision_macro": 0.0,
+          "recall_macro": 0.0,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.0
+        },
+        "2": {
+          "f1_macro": 0.0,
+          "precision_macro": 0.0,
+          "recall_macro": 0.0,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.0
+        }
+      }
+    },
+    "Full_FineTuning": {
+      "standard": {
+        "0": {
+          "f1_macro": 0.05714285714285715,
+          "precision_macro": 0.1,
+          "recall_macro": 0.04,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.03333333333333333
+        },
+        "1": {
+          "f1_macro": 0.11333333333333333,
+          "precision_macro": 0.4,
+          "recall_macro": 0.06722222222222222,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.04583333333333333
+        },
+        "2": {
+          "f1_macro": 0.05705128205128205,
+          "precision_macro": 0.3,
+          "recall_macro": 0.03170995670995671,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.01875
+        }
+      },
+      "noisy": {
+        "0": {
+          "f1_macro": 0.02857142857142857,
+          "precision_macro": 0.1,
+          "recall_macro": 0.016666666666666666,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.00625
+        },
+        "1": {
+          "f1_macro": 0.0441025641025641,
+          "precision_macro": 0.2,
+          "recall_macro": 0.025324675324675326,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.03125
+        },
+        "2": {
+          "f1_macro": 0.01818181818181818,
+          "precision_macro": 0.1,
+          "recall_macro": 0.01,
+          "exact_match": 0.0,
+          "hallucination_rate": 0.0,
+          "map": 0.0125
+        }
+      }
+    }
+  }
+}

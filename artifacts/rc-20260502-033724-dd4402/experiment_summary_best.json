@@ -1,0 +1,56 @@
+{
+  "metrics_summary": {
+    "rule_based_precision": {"min": 0.8939, "max": 0.8939, "mean": 0.8939, "count": 1},
+    "rule_based_recall":    {"min": 1.0,    "max": 1.0,    "mean": 1.0,    "count": 1},
+    "rule_based_f1":        {"min": 0.9396, "max": 0.9396, "mean": 0.9396, "count": 1},
+    "bm25_precision":       {"min": 0.8939, "max": 0.8939, "mean": 0.8939, "count": 1},
+    "bm25_recall":          {"min": 1.0,    "max": 1.0,    "mean": 1.0,    "count": 1},
+    "bm25_f1":              {"min": 0.9396, "max": 0.9396, "mean": 0.9396, "count": 1},
+    "tfidf_precision":      {"min": 0.8939, "max": 0.8939, "mean": 0.8939, "count": 1},
+    "tfidf_recall":         {"min": 1.0,    "max": 1.0,    "mean": 1.0,    "count": 1},
+    "tfidf_f1":             {"min": 0.9396, "max": 0.9396, "mean": 0.9396, "count": 1},
+    "hybrid_precision":     {"min": 0.8939, "max": 0.8939, "mean": 0.8939, "count": 1},
+    "hybrid_recall":        {"min": 1.0,    "max": 1.0,    "mean": 1.0,    "count": 1},
+    "hybrid_f1":            {"min": 0.9396, "max": 0.9396, "mean": 0.9396, "count": 1},
+    "primary_metric":       {"min": 0.9396, "max": 0.9396, "mean": 0.9396, "count": 1},
+    "best_f1":              {"min": 0.9396, "max": 0.9396, "mean": 0.9396, "count": 1}
+  },
+  "total_runs": 4,
+  "best_run": {
+    "condition": "hybrid",
+    "primary_metric": 0.9396,
+    "precision": 0.8939,
+    "recall": 1.0,
+    "f1": 0.9396
+  },
+  "condition_summaries": {
+    "rule_based": {
+      "primary_metric": {"mean": 0.9396, "min": 0.9396, "max": 0.9396},
+      "metrics": {
+        "precision": {"mean": 0.8939}, "recall": {"mean": 1.0}, "f1": {"mean": 0.9396}
+      }
+    },
+    "bm25": {
+      "primary_metric": {"mean": 0.9396, "min": 0.9396, "max": 0.9396},
+      "metrics": {
+        "precision": {"mean": 0.8939}, "recall": {"mean": 1.0}, "f1": {"mean": 0.9396}
+      }
+    },
+    "tfidf": {
+      "primary_metric": {"mean": 0.9396, "min": 0.9396, "max": 0.9396},
+      "metrics": {
+        "precision": {"mean": 0.8939}, "recall": {"mean": 1.0}, "f1": {"mean": 0.9396}
+      }
+    },
+    "hybrid": {
+      "primary_metric": {"mean": 0.9396, "min": 0.9396, "max": 0.9396},
+      "metrics": {
+        "precision": {"mean": 0.8939}, "recall": {"mean": 1.0}, "f1": {"mean": 0.9396}
+      }
+    }
+  },
+  "condition_metrics": {},
+  "total_conditions": 4,
+  "total_metric_keys": 14,
+  "generated": "2026-05-02T14:00:00+00:00"
+}

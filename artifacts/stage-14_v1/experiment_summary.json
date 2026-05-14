@@ -1,0 +1,17 @@
+{
+  "metrics_summary": {},
+  "total_runs": 1,
+  "best_run": {
+    "run_id": "run-1",
+    "task_id": "sandbox-main",
+    "status": "failed",
+    "metrics": {},
+    "elapsed_sec": 0.0669574579987966,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-12/runs/sandbox/_project_1/main.py\", line 14, in <module>\n    from retrievers import BM25Retriever, DenseRetriever\nModuleNotFoundError: No module named 'retrievers'\n",
+    "timed_out": false,
+    "completed_at": "2026-05-03T23:53:47+00:00"
+  },
+  "latex_table": "\\begin{table}[h]\n\\centering\n\\caption{Experiment Results}\n\\begin{tabular}{l}\nNo experiment data available \\\\\n\\end{tabular}\n\\end{table}",
+  "generated": "2026-05-03T23:59:59+00:00"
+}

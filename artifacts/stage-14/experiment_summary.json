@@ -1,0 +1,48 @@
+{
+  "metrics_summary": {
+    "Accuracy": {
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "count": 1
+    },
+    "Precision": {
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "count": 1
+    },
+    "Recall": {
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "count": 1
+    },
+    "F1": {
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "count": 1
+    }
+  },
+  "total_runs": 1,
+  "best_run": {
+    "run_id": "iterative-refine-best",
+    "task_id": "sandbox-main",
+    "status": "completed",
+    "metrics": {
+      "Accuracy": 1.0,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1": 1.0
+    },
+    "elapsed_sec": 1.770840875000431,
+    "stdout": "",
+    "stderr": "",
+    "timed_out": false,
+    "condition_count": 4
+  },
+  "latex_table": "\\begin{table}[h]\n\\centering\n\\caption{Experiment Results (Best Refinement Iteration)}\n\\begin{tabular}{lrrrr}\n\\hline\nMetric & Min & Max & Mean & N \\\\\n\\hline\nAccuracy & 1.0000 & 1.0000 & 1.0000 & 1 \\\\\nF1 & 1.0000 & 1.0000 & 1.0000 & 1 \\\\\nPrecision & 1.0000 & 1.0000 & 1.0000 & 1 \\\\\nRecall & 1.0000 & 1.0000 & 1.0000 & 1 \\\\\n\\hline\n\\end{tabular}\n\\end{table}",
+  "generated": "2026-05-04T01:19:32+00:00",
+  "total_metric_keys": 4
+}

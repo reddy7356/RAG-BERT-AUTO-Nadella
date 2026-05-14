@@ -1,0 +1,190 @@
+[
+  {
+    "figure_id": "fig_precision_recall_tradeoff",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "The script is truncated — it ends mid-comment after the AUC-PR calculation line. The AUC-PR value is never annotated/displayed on the figure, axis labels, title, and plt.savefig/plt.show are all missing. The figure cannot be rendered as-is."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "No ax.set_xlabel() or ax.set_ylabel() calls are present in the provided code. Precision and Recall axes must be explicitly labeled for a publication-ready figure."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No ax.set_title() call is present. The chart title described in the caption ('Precision-Recall Trade-off for Comorbidity Retrieval') is never applied to the axes."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "No plt.savefig() or plt.show() call exists. The figure is never output, making the script non-functional."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "ax.legend() is never called despite two labeled artists ('Operating threshold' scatter and 'Ideal point'). The legend will not appear on the rendered figure."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Axis limits are not explicitly set. The 'Ideal point' at (1.0, 1.0) may be clipped or sit exactly on the border; setting ax.set_xlim and ax.set_ylim to e.g. [0, 1.05] would ensure it is fully visible."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Tick label sizes are set to 9pt, which is slightly below the recommended 10pt minimum for comfortable reading when printed at column width (3.5 inches)."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Colorbar label and tick font sizes (9pt and 8pt respectively) are below the 10pt recommended minimum, potentially reducing legibility in print."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "AUC-PR is computed but never added to the figure (e.g., via ax.text or the title). Including it would add important quantitative context consistent with the caption."
+      }
+    ],
+    "issue_count": 9
+  },
+  {
+    "figure_id": "fig_metric_radar",
+    "passed": true,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The caption and title describe a 'radar chart' but the script renders a horizontal bar chart. This inconsistency between the stated visualization type and the actual implementation could confuse readers and reviewers."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Base font size is set to 8pt and title is 11pt (below the recommended 12pt minimum for publication titles). While individual elements are adjusted, the global font size of 8pt is borderline small for print."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend font size is 7pt, which may be difficult to read when printed at column width (3.5 inches). Recommended minimum is 8pt."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "With only 4 metrics and values clustered between 0.82–0.87, a horizontal bar chart compresses meaningful differences. The x-axis starts at 0.0, making the bars visually similar and differences hard to perceive. Consider starting the x-axis at 0.75 or using a dot/lollipop plot to better highlight the variation."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "All bars use a single color (#4477AA) with no differentiation between metrics. While colorblind-safe, using distinct colors per metric or a gradient would improve readability and visual distinction, especially if the chart is reproduced in grayscale."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The shaded 'good performance' region (axvspan 0.80–1.0) with alpha=0.06 is nearly invisible and adds minimal informational value. Either increase the alpha to ~0.12–0.15 or remove it to reduce visual clutter."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The figure width of 3.5 inches is appropriate for a single-column IEEE layout, but the value annotations (e.g., '0.87') placed at val+0.003 may be clipped near the right edge of the plot area since xlim is set to 1.0 and values reach 0.87. Verify no annotation is cut off."
+      }
+    ],
+    "issue_count": 7
+  },
+  {
+    "figure_id": "fig_error_analysis_heatmap",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "The script is truncated and incomplete — tick labels, axis labels, and title are never set. The figure cannot be rendered as-is, making it unpublishable."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Cell annotation font size is 8.5pt, which may be too small when printed at column width. Recommend ≥9pt for readability in print."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "axes.titlesize is set to 11pt, which is below the recommended ≥12pt for publication-quality figure titles."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Text contrast logic uses fixed thresholds (0.30 and 0.70) against viridis, but viridis mid-range (yellow-green) can have poor contrast with both black and white text. Consider using luminance-based contrast selection instead."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Viridis is perceptually uniform but not ideal for confusion matrices where diagonal dominance should be immediately obvious. A diverging or sequential colormap with stronger contrast (e.g., Blues, YlOrRd) would better highlight off-diagonal misclassifications."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Due to script truncation, axis tick labels (comorbidity class names), x-axis label ('Predicted Label'), and y-axis label ('Actual Label') are never applied. These are essential for interpreting a confusion matrix."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "The figure title is never set in the script. The chart title described in the caption is absent from the rendered figure."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "constrained_layout is used (good), but without tick labels and title being set, layout optimization is incomplete and may not behave correctly once those elements are added."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Displaying both normalized value and raw count in each cell (two lines of text at 8.5pt) in a 7×7 grid creates visual clutter. Consider showing only one value type, or using a tooltip/supplementary table for raw counts."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No tick label rotation is applied. With 7 class labels on the x-axis, labels are likely to overlap unless rotated (e.g., 45°). This is unresolved due to script truncation."
+      }
+    ],
+    "issue_count": 10
+  },
+  {
+    "figure_id": "fig_violin_metric_distribution",
+    "passed": true,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No legend is present. While metric names appear on the x-axis, a legend mapping colors to metrics would improve clarity, especially if the figure is reproduced in grayscale or at small size."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Flier (outlier) marker edge color is not explicitly set, which may cause inconsistent rendering across backends. Consider adding markeredgecolor to flierprops for consistent styling."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No axis labels are set for the y-axis (e.g., 'Score' or 'Metric Value'). Without a y-axis label, the scale is ambiguous to readers unfamiliar with the context."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No chart title is set programmatically within the script (ax.set_title or fig.suptitle). The title exists only in the caption metadata, which may not render in all output contexts."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The fallback style chain may silently fall through to the default matplotlib style if both 'science'/'ieee' and 'seaborn-v0_8-whitegrid' are unavailable, potentially producing a non-publication-quality appearance without any warning to the user."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Y-axis range is not explicitly set. Since scores are bounded [0, 1], setting ax.set_ylim(-0.05, 1.05) would prevent violin tails from being clipped and make the scale immediately clear."
+      }
+    ],
+    "issue_count": 6
+  }
+]

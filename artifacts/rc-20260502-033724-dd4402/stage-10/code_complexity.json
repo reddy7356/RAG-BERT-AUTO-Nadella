@@ -1,0 +1,5 @@
+{
+  "code_complexity_warnings": [
+    "[main.py] Code has only 4 effective lines (excluding blanks/comments/imports) \u2014 likely too simple for a research experiment"
+  ]
+}

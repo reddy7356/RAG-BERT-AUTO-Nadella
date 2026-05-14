@@ -1,0 +1,15 @@
+{
+  "score": 0.0688,
+  "signals": {
+    "component_count": 0.2,
+    "file_count_hint": 0.0,
+    "domain_complexity": 0.0,
+    "condition_count": 0.125,
+    "historical_failure": 0.0,
+    "dependency_depth": 0.0
+  },
+  "recommendation": "code_agent",
+  "reason": "Complexity 0.07 < threshold 0.20",
+  "threshold": 0.2,
+  "historical_failures": 0
+}

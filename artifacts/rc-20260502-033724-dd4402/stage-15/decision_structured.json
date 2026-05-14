@@ -1,0 +1,6 @@
+{
+  "decision": "refine",
+  "raw_text_excerpt": "## Decision\nREFINE\n\n## Justification\nThe experiment produced zero empirical results \u2014 a 66ms scaffolding run with empty metrics, no model inference, and no conditions evaluated. None of the five minimum quality criteria for PROCEED are met. The research hypotheses themselves are intellectually sound (the completeness ceiling framing is genuinely novel), which rules out PIVOT. However, two blocking validity flaws \u2014 gold standard circularity and data split leakage \u2014 mean that even a fully executed",
+  "quality_warnings": [],
+  "generated": "2026-05-02T11:43:24+00:00"
+}

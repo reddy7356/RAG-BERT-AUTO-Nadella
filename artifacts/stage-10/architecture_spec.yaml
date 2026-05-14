@@ -1,0 +1,598 @@
+```yaml
+files:
+  - name: config.py
+    generation_order: 1
+    dependencies: []
+    purpose: >
+      Centralized hyperparameter configuration for all experiment conditions,
+      dataset paths, hardware settings, and evaluation parameters.
+    classes:
+      - name: Config
+        fields:
+          # Hardware
+          - device: "cuda"
+          - seed_list: [0, 1, 2, 3, 4]
+          - total_time_budget_seconds: 1800
+
+          # Dataset paths
+          - medqa_path: "/workspace/data/medqa"
+          - pubmedqa_path: "/workspace/data/pubmedqa"
+          - medqa_hf_name: "bigbio/med_qa"
+          - pubmedqa_hf_name: "pubmed_qa"
+          - pubmedqa_subset: "pqa_labeled"
+
+          # Corpus / retrieval shared
+          - max_seq_length: 512
+          - top_k_passages: 5
+
+          # BM25 (baseline_1)
+          - bm25_k1: 1.5
+          - bm25_b: 0.75
+          - biobert_model: "dmis-lab/biobert-base-cased-v1.2"
+          - classification_lr: 2.0e-5
+          - bm25_top_k: 5
+
+          # Dense RAG (baseline_2)
+          - dense_encoder_model: "sentence-transformers/all-MiniLM-L6-v2"
+          - dense_cosine_threshold: 0.70
+          - faiss_index_type: "IndexFlatIP"
+          - dense_top_k: 5
+
+          # Method 1 — Recall-Optimized Asymmetric Safety RAG
+          - recall_chunk_size: 512
+          - recall_chunk_overlap: 64
+          - recall_cosine_threshold_base: 0.60
+          - recall_high_stakes_reduction: 0.05
+          - recall_decision_threshold: 0.40
+          - recall_top_k_max: 10
+          - recall_fn_penalty_weight: 2.0
+          - recall_asymmetric_loss_alpha: 0.3
+
+          # Method 2 — Temporal Provenance Decay RAG
+          - temporal_chunk_size: 256
+          - temporal_chunk_overlap: 32
+          - temporal_combined_threshold: 0.65
+          - temporal_cosine_weight: 0.70
+          - temporal_recency_weight: 0.30
+          - temporal_decay_halflife_days: 365
+          - temporal_top_k: 5
+          - temporal_date_patterns:
+              - "\\d{4}-\\d{2}-\\d{2}"
+              - "(\\d+)\\s+(months?|years?)\\s+ago"
+              - "history\\s+of"
+              - "previously\\s+diagnosed"
+
+          # Evaluation
+          - high_stakes_categories:
+              - "malignant_hyperthermia"
+              - "anticoagulation"
+              - "renal_impairment"
+              - "cardiac_disease"
+          - low_stakes_categories:
+              - "mild_allergy"
+              - "resolved_infection"
+              - "musculoskeletal"
+              - "other_low_stakes"
+          - classification_threshold: 0.50
+          - num_synthetic_queries: 75
+
+          # Training
+          - num_epochs: 2
+          - train_batch_size: 8
+          - eval_batch_size: 16
+          - warmup_steps: 50
+          - weight_decay: 0.01
+          - max_grad_norm: 1.0
+
+          # Factorial regime labels
+          - regimes:
+              - "recent_high_stakes"
+              - "recent_low_stakes"
+              - "stale_high_stakes"
+              - "stale_low_stakes"
+          - recent_window_days: 180
+          - stale_threshold_days: 730
+
+  - name: data.py
+    generation_order: 2
+    dependencies: [config.py]
+    purpose: >
+      Data loading, corpus construction, synthetic query generation,
+      temporal label assignment, and regime-stratified dataset splits.
+      Provides unified interface for all experiment conditions.
+    functions:
+      - name: load_medqa_corpus
+        signature: "(config: Config) -> List[Dict]"
+        pseudocode: |
+          1. Try: from datasets import load_dataset
+             ds = load_dataset(config.medqa_hf_name, split="train", trust_remote_code=True)
+          2. Except (connection/auth errors):
+             fallback: generate 200 synthetic clinical vignette dicts with keys
+             {id, question, answer, options, context}
+          3. For each example in ds:
+             passage_dict = {
+               "id": example["id"] or str(idx),
+               "text": example.get("question","") + " " + example.get("answer",""),
+               "context": example.get("context", ""),
+               "split": "train"
+             }
+          4. Assign simulated_doc_date to each passage:
+             - 60% recent (within 180 days of reference_date=2024-01-01)
+             - 40% stale (730+ days before reference_date)
+             - Use deterministic hash of passage id for reproducibility
+          5. Assign comorbidity_category using keyword matching:
+             - "malignant hyperthermia" / "MH susceptibility" → "malignant_hyperthermia"
+             - "anticoagul" / "warfarin" / "heparin" → "anticoagulation"
+             - "renal" / "kidney" / "creatinine" → "renal_impairment"
+             - "cardiac" / "heart" / "coronary" → "cardiac_disease"
+             - "allerg" → "mild_allergy"
+             - "infection" / "resolved" → "resolved_infection"
+             - else → "other_low_stakes"
+          6. Assign stakes_level: "high" if category in high_stakes_categories else "low"
+          7. Return List[Dict] of passage records
+
+      - name: load_medqa_queries
+        signature: "(config: Config) -> List[Dict]"
+        pseudocode: |
+          1. Try: ds = load_dataset(config.medqa_hf_name, split="test", trust_remote_code=True)
+          2. Except: generate 75 synthetic query dicts
+          3. For each example (up to config.num_synthetic_queries):
+             query = "Does this patient have [comorbidity] that is currently active?"
+             Extract comorbidity_mention from question text via keyword scan
+             Assign ground_truth_label: 1 if answer mentions comorbidity else 0
+             Assign regime: one of [recent_high_stakes, recent_low_stakes,
+                                    stale_high_stakes, stale_low_stakes]
+               - temporal regime: based on simulated_query_date proximity to doc dates
+               - stakes regime: based on comorbidity_category
+             query_dict = {
+               "id": str(idx),
+               "query_text": query,
+               "comorbidity_category": comorbidity_mention,
+               "stakes_level": stakes_level,
+               "regime": regime,
+               "ground_truth_label": label,  # int 0 or 1
+               "simulated_surgery_date": "2024-01-01"
+             }
+          4. Return List[Dict]
+
+      - name: load_pubmedqa
+        signature: "(config: Config) -> List[Dict]"
+        pseudocode: |
+          1. Try: ds = load_dataset("pubmed_qa", config.pubmedqa_subset,
+                                    split="test", trust_remote_code=True)
+          2. Except: generate 100 synthetic pubmedqa-style dicts
+          3. For each example:
+             record = {
+               "id": example.get("pubid", str(idx)),
+               "question": example.get("question", ""),
+               "context": " ".join(example.get("context", {}).get("contexts", [])),
+               "long_answer": example.get("long_answer", ""),
+               "final_decision": example.get("final_decision", "yes"),  # yes/no/maybe
+               "label": 1 if final_decision == "yes" else 0
+             }
+          4. Return List[Dict] (up to 500 records)
+
+      - name: generate_synthetic_comorbidity_queries
+        signature: "(corpus: List[Dict], config: Config, seed: int) -> List[Dict]"
+        pseudocode: |
+          1. rng = np.random.RandomState(seed)
+          2. templates = [
+               "Does this patient have {cond} that is currently active?",
+               "Is {cond} a current preoperative concern for this patient?",
+               "Has {cond} been recently documented for this patient?"
+             ]
+          3. comorbidity_keywords = {
+               "malignant_hyperthermia": ["malignant hyperthermia", "MH susceptibility"],
+               "anticoagulation": ["anticoagulation", "warfarin", "heparin"],
+               "renal_impairment": ["renal failure", "CKD", "creatinine elevation"],
+               "cardiac_disease": ["coronary artery disease", "heart failure", "arrhythmia"],
+               "mild_allergy": ["penicillin allergy", "NSAID sensitivity"],
+               "resolved_infection": ["resolved pneumonia", "prior UTI"],
+               "musculoskeletal": ["arthritis", "back pain"],
+               "other_low_stakes": ["vitamin D deficiency", "mild anemia"]
+             }
+          4. queries = []
+          5. For i in range(config.num_synthetic_queries):
+               cat = rng.choice(list(comorbidity_keywords.keys()))
+               kw = rng.choice(comorbidity_keywords[cat])
+               template = rng.choice(templates)
+               query_text = template.format(cond=kw)
+               # Assign temporal regime
+               is_recent = rng.rand() > 0.5
+               is_high = cat in config.high_stakes_categories
+               regime = f"{'recent' if is_recent else 'stale'}_{'high' if is_high else 'low'}_stakes"
+               # Ground truth: 1 if any corpus passage with matching category + recent
+               relevant = [p for p in corpus if p["comorbidity_category"] == cat
+                           and (p["stakes_level"] == "high") == is_high]
+               label = 1 if len(relevant) > 0 and rng.rand() > 0.3 else 0
+               queries.append({
+                 "id": f"synth_{i}",
+                 "query_text": query_text,
+                 "comorbidity_category": cat,
+                 "stakes_level": "high" if is_high else "low",
+                 "regime": regime,
+                 "ground_truth_label": label,
+                 "simulated_surgery_date": "2024-01-01"
+               })
+          6. Return queries
+
+      - name: chunk_corpus
+        signature: "(corpus: List[Dict], chunk_size: int, overlap: int) -> List[Dict]"
+        pseudocode: |
+          1. chunks = []
+          2. For each passage in corpus:
+               tokens = passage["text"].split()  # whitespace tokenization for chunking
+               start = 0
+               chunk_idx = 0
+               while start < len(tokens):
+                 end = min(start + chunk_size, len(tokens))
+                 chunk_text = " ".join(tokens[start:end])
+                 chunks.append({
+                   "chunk_id": f"{passage['id']}_chunk{chunk_idx}",
+                   "passage_id": passage["id"],
+                   "text": chunk_text,
+                   "simulated_doc_date": passage["simulated_doc_date"],
+                   "comorbidity_category": passage["comorbidity_category"],
+                   "stakes_level": passage["stakes_level"]
+                 })
+                 start += (chunk_size - overlap)
+                 chunk_idx += 1
+          3. Return chunks
+
+      - name: assign_temporal_dates
+        signature: "(records: List[Dict], reference_date_str: str, seed: int) -> List[Dict]"
+        pseudocode: |
+          1. from datetime import datetime, timedelta
+          2. rng = np.random.RandomState(seed)
+          3. reference_date = datetime.strptime(reference_date_str, "%Y-%m-%d")
+          4. For each record:
+               h = hash(record["id"]) % 100
+               if h < 60:  # recent
+                 delta = rng.randint(0, 180)
+                 record["simulated_doc_date"] = (reference_date - timedelta(days=delta)).strftime("%Y-%m-%d")
+                 record["temporal_regime"] = "recent"
+               else:  # stale
+                 delta = rng.randint(730, 1460)
+                 record["simulated_doc_date"] = (reference_date - timedelta(days=delta)).strftime("%Y-%m-%d")
+                 record["temporal_regime"] = "stale"
+          5. Return records
+
+  - name: methods.py
+    generation_order: 3
+    dependencies: [config.py, data.py]
+    purpose: >
+      All four retrieval+classification method implementations as distinct
+      strategy classes. Each class encapsulates a complete RAG pipeline
+      (retrieval + classification) with unique algorithmic logic.
+      Uses BioBERT for classification, FAISS for dense retrieval, and
+      rank_bm25 for sparse retrieval.
+    classes:
+      - name: BaseRAGClassifier
+        purpose: >
+          Abstract base class defining the shared interface and common
+          BioBERT classification head used by all four method variants.
+          Contains shared encode_query, load_biobert, and evaluate_predictions
+          logic. Child classes MUST override retrieve() and predict().
+        fields:
+          - config: Config
+          - biobert_tokenizer: AutoTokenizer
+          - biobert_model: AutoModel
+          - classifier_head: nn.Linear(768, 1)
+          - optimizer: AdamW
+          - device: torch.device
+        methods:
+          - name: __init__
+            pseudocode: |
+              1. self.config = config
+              2. self.device = torch.device(config.device if torch.cuda.is_available() else "cpu")
+              3. Try: from transformers import AutoTokenizer, AutoModel
+                 self.tokenizer = AutoTokenizer.from_pretrained(config.biobert_model)
+                 self.biobert = AutoModel.from_pretrained(config.biobert_model)
+                 self.biobert.to(self.device)
+              4. Except (download/auth error):
+                 self.tokenizer = None
+                 self.biobert = self._build_mock_biobert()  # lightweight 2-layer transformer
+              5. self.classifier = nn.Linear(768, 1).to(self.device)
+              6. params = list(self.biobert.parameters()) + list(self.classifier.parameters())
+              7. self.optimizer = AdamW(params, lr=config.classification_lr,
+                                        weight_decay=config.weight_decay)
+              8. self.corpus_chunks = []  # populated by index_corpus()
+              9. self.results_log = []    # per-prediction log dicts
+
+          - name: _build_mock_biobert
+            pseudocode: |
+              # Fallback when pretrained weights unavailable
+              1. import torch.nn as nn
+              2. class MockBioBERT(nn.Module):
+                   def __init__(self):
+                     super().__init__()
+                     self.embedding = nn.Embedding(30522, 768)  # BERT vocab size
+                     self.encoder = nn.TransformerEncoder(
+                       nn.TransformerEncoderLayer(d_model=768, nhead=8, batch_first=True),
+                       num_layers=2
+                     )
+                   def forward(self, input_ids, attention_mask=None, **kwargs):
+                     # input_ids: [B, seq_len]
+                     x = self.embedding(input_ids)  # [B, seq_len, 768]
+                     x = self.encoder(x)             # [B, seq_len, 768]
+                     # Simulate BaseModelOutput with last_hidden_state
+                     class Out: pass
+                     o = Out()
+                     o.last_hidden_state = x         # [B, seq_len, 768]
+                     return o
+              3. return MockBioBERT().to(self.device)
+
+          - name: encode_text_for_classification
+            pseudocode: |
+              # Tokenize query + retrieved passages for BioBERT input
+              # Input: query_text (str), passages (List[str])
+              # Output: input_ids [1, seq_len], attention_mask [1, seq_len]
+              1. combined = query_text
+              2. For p in passages:
+                   combined += " [SEP] " + p[:200]  # truncate each passage
+              3. If self.tokenizer is not None:
+                   enc = self.tokenizer(
+                     combined,
+                     max_length=config.max_seq_length,
+                     truncation=True,
+                     padding="max_length",
+                     return_tensors="pt"
+                   )
+                   return enc["input_ids"].to(self.device), enc["attention_mask"].to(self.device)
+              4. Else (mock path):
+                   # Simple char-to-id mapping for mock tokenizer
+                   tokens = combined.split()[:config.max_seq_length]
+                   ids = [hash(t) % 30522 for t in tokens]
+                   ids += [0] * (config.max_seq_length - len(ids))
+                   mask = [1]*len(tokens) + [0]*(config.max_seq_length - len(tokens))
+                   return (torch.tensor([ids], device=self.device),
+                           torch.tensor([mask], device=self.device))
+
+          - name: get_cls_embedding
+            pseudocode: |
+              # Extract [CLS] token representation
+              # Input: input_ids [1, seq_len], attention_mask [1, seq_len]
+              # Output: cls_emb [1, 768]
+              1. outputs = self.biobert(input_ids=input_ids, attention_mask=attention_mask)
+              2. last_hidden = outputs.last_hidden_state  # [1, seq_len, 768]
+              3. cls_emb = last_hidden[:, 0, :]           # [1, 768]
+              4. return cls_emb
+
+          - name: retrieve
+            pseudocode: |
+              # ABSTRACT — must be overridden by each subclass
+              # Input: query_text (str), query_meta (dict)
+              # Output: List[str] of retrieved passage texts
+              raise NotImplementedError("Subclasses must implement retrieve()")
+
+          - name: compute_loss
+            pseudocode: |
+              # Default BCE loss — may be overridden (Method 1 overrides this)
+              # Input: logit [1,1], label (int)
+              # Output: scalar tensor
+              1. y = torch.tensor([[float(label)]], device=self.device)  # [1,1]
+              2. loss = F.binary_cross_entropy_with_logits(logit, y)
+              3. return loss
+
+          - name: train_step
+            pseudocode: |
+              # Single gradient update on one (query, label) pair
+              # Input: query_text (str), passages (List[str]), label (int)
+              # Output: float loss value
+              1. self.biobert.train(); self.classifier.train()
+              2. self.optimizer.zero_grad()
+              3. input_ids, attn_mask = self.encode_text_for_classification(query_text, passages)
+                 # input_ids: [1, 512], attn_mask: [1, 512]
+              4. cls_emb = self.get_cls_embedding(input_ids, attn_mask)  # [1, 768]
+              5. logit = self.classifier(cls_emb)  # [1, 1]
+              6. loss = self.compute_loss(logit, label)
+              7. loss.backward()
+              8. nn.utils.clip_grad_norm_(
+                   list(self.biobert.parameters()) + list(self.classifier.parameters()),
+                   self.config.max_grad_norm
+                 )
+              9. self.optimizer.step()
+              10. return loss.item()
+
+          - name: predict
+            pseudocode: |
+              # ABSTRACT — subclasses override with different threshold/scoring logic
+              # Input: query_dict (dict)
+              # Output: dict with keys {predicted_label, confidence, retrieved_passages, ...}
+              raise NotImplementedError("Subclasses must implement predict()")
+
+          - name: log_prediction
+            pseudocode: |
+              # Append structured prediction record to self.results_log
+              # Input: query_dict, predicted_label, confidence, retrieved_count,
+              #        max_similarity, true_label
+              1. record = {
+                   "query_id": query_dict["id"],
+                   "predicted_label": predicted_label,
+                   "true_label": true_label,
+                   "confidence": float(confidence),
+                   "retrieved_count": retrieved_count,
+                   "max_similarity": float(max_similarity),
+                   "comorbidity_category": query_dict.get("comorbidity_category", "unknown"),
+                   "stakes_level": query_dict.get("stakes_level", "unknown"),
+                   "regime": query_dict.get("regime", "unknown")
+                 }
+              2. self.results_log.append(record)
+
+      - name: BM25SparseRetrievalClassifier(BaseRAGClassifier)
+        purpose: >
+          Baseline 1: Pure BM25 sparse retrieval with no dense embeddings,
+          no temporal scoring, no threshold tuning. Uses rank_bm25 library.
+          Represents the pre-neural clinical IR standard.
+          STRATEGY DIFFERENCE: Uses inverted index BM25 scoring instead of
+          vector similarity; retrieval is purely lexical.
+        fields:
+          - bm25_index: BM25Okapi  # from rank_bm25
+          - tokenized_corpus: List[List[str]]
+          - corpus_texts: List[str]
+          - stopwords: Set[str]
+        methods:
+          - name: __init__
+            pseudocode: |
+              1. super().__init__(config)
+              2. self.stopwords = {
+                   "the","a","an","is","are","was","were","be","been","being",
+                   "have","has","had","do","does","did","will","would","could",
+                   "should","may","might","shall","can","of","in","on","at","to",
+                   "for","with","by","from","up","about","into","through","during"
+                 }
+              3. self.bm25_index = None
+              4. self.tokenized_corpus = []
+              5. self.corpus_texts = []
+              6. self.corpus_meta = []  # List[Dict] of chunk metadata
+
+          - name: _clinical_tokenize
+            pseudocode: |
+              # BM25-specific clinical stopword-filtered tokenizer
+              # Input: text (str)
+              # Output: List[str] tokens
+              1. tokens = text.lower().split()
+              2. tokens = [re.sub(r'[^a-z0-9]', '', t) for t in tokens]
+              3. tokens = [t for t in tokens if t and t not in self.stopwords and len(t) > 2]
+              4. return tokens
+
+          - name: index_corpus
+            pseudocode: |
+              # Build BM25 inverted index over corpus chunks
+              # Input: chunks (List[Dict])
+              # STRATEGY: BM25 inverted index — NOT FAISS/cosine
+              1. from rank_bm25 import BM25Okapi
+                 (if unavailable: implement simple TF-IDF fallback)
+              2. self.corpus_texts = [c["text"] for c in chunks]
+              3. self.corpus_meta = chunks
+              4. self.tokenized_corpus = [self._clinical_tokenize(t) for t in self.corpus_texts]
+              5. self.bm25_index = BM25Okapi(
+                   self.tokenized_corpus,
+                   k1=self.config.bm25_k1,
+                   b=self.config.bm25_b
+                 )
+              6. print(f"[BM25] Indexed {len(self.corpus_texts)} chunks")
+
+          - name: retrieve
+            pseudocode: |
+              # OVERRIDE: BM25 lexical retrieval — KEY STRATEGY DIFFERENCE
+              # Input: query_text (str), query_meta (dict, unused here)
+              # Output: List[str] top-K passage texts
+              # DIFFERENT FROM dense methods: no embeddings, no cosine similarity
+              1. query_tokens = self._clinical_tokenize(query_text)
+              2. if len(query_tokens) == 0:
+                   return [self.corpus_texts[0]] if self.corpus_texts else []
+              3. scores = self.bm25_index.get_scores(query_tokens)
+                 # scores: np.ndarray shape [num_chunks]
+              4. top_k_idx = np.argsort(scores)[::-1][:self.config.bm25_top_k]
+                 # top_k_idx: [K] integer indices
+              5. retrieved = [self.corpus_texts[i] for i in top_k_idx if scores[i] > 0]
+              6. if len(retrieved) == 0:
+                   retrieved = [self.corpus_texts[top_k_idx[0]]]  # fallback
+              7. self._last_scores = scores[top_k_idx]  # store for logging
+              8. return retrieved
+
+          - name: predict
+            pseudocode: |
+              # OVERRIDE: BM25 retrieve → BioBERT classify at fixed 0.5 threshold
+              # Input: query_dict (dict with query_text, ground_truth_label, etc.)
+              # Output: dict {predicted_label, confidence, retrieved_count, ...}
+              # DIFFERENT FROM Method 1: no asymmetric threshold, no penalty weighting
+              1. self.biobert.eval(); self.classifier.eval()
+              2. query_text = query_dict["query_text"]
+              3. passages = self.retrieve(query_text, query_dict)
+              4. with torch.no_grad():
+                   input_ids, attn_mask = self.encode_text_for_classification(query_text, passages)
+                   # input_ids: [1, 512], attn_mask: [1, 512]
+                   cls_emb = self.get_cls_embedding(input_ids, attn_mask)  # [1, 768]
+                   logit = self.classifier(cls_emb)  # [1, 1]
+                   prob = torch.sigmoid(logit).item()  # scalar
+              5. predicted_label = 1 if prob >= self.config.classification_threshold else 0
+              6. max_sim = float(np.max(self._last_scores)) if hasattr(self, '_last_scores') else 0.0
+              7. self.log_prediction(query_dict, predicted_label, prob,
+                                     len(passages), max_sim,
+                                     query_dict.get("ground_truth_label", -1))
+              8. return {
+                   "predicted_label": predicted_label,
+                   "confidence": prob,
+                   "retrieved_count": len(passages),
+                   "max_similarity": max_sim,
+                   "method": "BM25SparseRetrieval"
+                 }
+
+          - name: classify
+            pseudocode: |
+              # Expose classification for external use (wraps predict internals)
+              # Input: query_text (str), passages (List[str])
+              # Output: (predicted_label: int, prob: float)
+              1. self.biobert.eval(); self.classifier.eval()
+              2. with torch.no_grad():
+                   input_ids, attn_mask = self.encode_text_for_classification(query_text, passages)
+                   cls_emb = self.get_cls_embedding(input_ids, attn_mask)  # [1, 768]
+                   logit = self.classifier(cls_emb)  # [1, 1]
+                   prob = torch.sigmoid(logit).item()
+              3. return (1 if prob >= self.config.classification_threshold else 0, prob)
+
+      - name: DenseRetrievalRAGClassifier(BaseRAGClassifier)
+        purpose: >
+          Baseline 2: Dense passage retrieval using sentence-transformers with
+          FAISS flat index and fixed cosine threshold 0.70. No temporal scoring.
+          STRATEGY DIFFERENCE: Uses vector embeddings + cosine similarity for
+          retrieval vs. BM25 lexical matching. Fixed threshold with no asymmetry.
+        fields:
+          - sentence_encoder: SentenceTransformer
+          - faiss_index: faiss.IndexFlatIP
+          - chunk_embeddings: np.ndarray  # [N, embed_dim]
+          - corpus_chunks: List[Dict]
+          - embed_dim: int  # 384 for MiniLM-L6
+        methods:
+          - name: __init__
+            pseudocode: |
+              1. super().__init__(config)
+              2. Try: from sentence_transformers import SentenceTransformer
+                 self.sentence_encoder = SentenceTransformer(config.dense_encoder_model)
+              3. Except: self.sentence_encoder = self._build_mock_sentence_encoder()
+              4. self.embed_dim = 384  # MiniLM-L6-v2 output dim
+              5. self.faiss_index = None
+              6. self.chunk_embeddings = None
+              7. self.corpus_chunks = []
+
+          - name: _build_mock_sentence_encoder
+            pseudocode: |
+              # Lightweight fallback when sentence-transformers unavailable
+              1. class MockSentenceEncoder:
+                   def __init__(self):
+                     self.dim = 384
+                   def encode(self, texts, batch_size=32, show_progress_bar=False):
+                     # texts: List[str], returns: np.ndarray [N, 384]
+                     N = len(texts) if isinstance(texts, list) else 1
+                     # Deterministic hash-based embeddings for reproducibility
+                     embs = []
+                     for t in (texts if isinstance(texts, list) else [texts]):
+                       seed = hash(t[:50]) % (2**31)
+                       rng = np.random.RandomState(seed)
+                       emb = rng.randn(384).astype(np.float32)
+                       emb = emb / (np.linalg.norm(emb) + 1e-8)
+                       embs.append(emb)
+                     return np.array(embs, dtype=np.float32)
+              2. return MockSentenceEncoder()
+
+          - name: encode_corpus
+            pseudocode: |
+              # STRATEGY: Dense encoding — NOT BM25 tokenization
+              # Input: chunks (List[Dict])
+              # Side effect: builds FAISS IndexFlatIP
+              1. import faiss (if unavailable: use numpy dot-product fallback)
+              2. self.corpus_chunks = chunks
+              3. texts = [c["text"] for c in chunks]
+              4. print(f"[DenseRAG] Encoding {len(texts)} chunks...")
+              5. self.chunk_embeddings = self.sentence_encoder.encode(
+                   texts, batch_size=32, show_progress_bar=False
+                 )  # [N, 384] float32
+              6. # L2-normalize for cosine similarity via inner product
+              7. norms = np.linalg.norm(self.chunk_embeddings, axis=1, keepdims=True) + 1e-8
+              8. self.chunk_embeddings = self.chunk_embeddings / norms  # [N, 384] normalized
+              9. Try:
+                   self.faiss_index = faiss.IndexFlatIP(self.embed_dim)
+                   self.faiss_index.add(self.chunk_embeddings)
+                 Except

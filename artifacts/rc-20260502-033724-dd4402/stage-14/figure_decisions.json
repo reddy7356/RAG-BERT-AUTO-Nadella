@@ -1,0 +1,121 @@
+{
+  "decisions": [
+    {
+      "section": "Method",
+      "figure_type": "pipeline_overview",
+      "backend": "image",
+      "description": "End-to-end pipeline of the Clinical Insight Bot showing: (1) EHR data ingestion from multiple sources (structured ICD codes, clinical notes, medication records), (2) structural feature extraction and entropy scoring, (3) RAG-augmented LLM retrieval engine with FAISS vector store, (4) dual-mode output: comorbidity presence extraction AND documentation gap detection, (5) confidence-tiered output formatting with three format variants (A: simple tiers, B: source-attributed, C: discordance-surfacing), and (6) dual gold standard evaluation against both EHR-adjudicated and structured patient interview ground truths. Use color-coded boxes and arrows to distinguish retrieval path from gap-detection path.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart showing F1 scores for RAG-augmented LLM comorbidity retrieval evaluated against two gold standards: (A) clinician-adjudicated EHR review and (B) structured patient interview. X-axis shows comorbidity domains: ICD-coded conditions, medication-linked conditions, specialist-documented conditions, functional status, substance use, and medication adherence. Two bars per domain (gold standard A in blue, gold standard B in orange). Horizontal dashed lines at F1=0.78 and F1=0.55 mark the predicted completeness ceiling thresholds. Demonstrates the systematic completeness gap concentrated in functional/behavioral domains.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Side-by-side bar chart comparing sensitivity for CFS >= 5 (high-risk frailty) between two prompt strategies: presence-extraction baseline vs. gap-detection with subpopulation-calibrated checklist. X-axis shows three patient age subgroups: age < 60, age 60-69, age >= 70. Each group has two bars. Error bars show 95% confidence intervals. A bracket annotation highlights the >= 15 percentage point improvement in the age >= 70 group. A secondary panel shows the confound test results: sensitivity improvement in clinically-motivated gap condition vs. random-removal condition, demonstrating signal specificity.",
+      "priority": 1
+    },
+    {
+      "section": "Method",
+      "figure_type": "concept_illustration",
+      "backend": "image",
+      "description": "Conceptual illustration contrasting two failure modes the bot must address. Left panel labeled 'Retrieval Failure': a complete EHR record with a retrieval bot missing a documented comorbidity (information exists but is not found). Right panel labeled 'Documentation Failure': a sparse EHR record where a clinically significant comorbidity (e.g., functional decline) was never documented because it was never elicited from the patient. A third center panel shows the bot's gap-detection mechanism flagging the absent documentation with a warning icon. Use a Venn diagram overlay showing overlap between 'what EHR contains' and 'what patient actually has', with the gap region highlighted in red.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "line_chart",
+      "backend": "code",
+      "description": "Line chart showing the ROC curves for the logistic classifier predicting whether a patient's EHR-retrieved comorbidity profile achieves concordance >= 0.80 with structured interview findings. Three curves shown: all patients (AUC annotated), patients with continuous single-institution EHR (AUC annotated), and patients with fragmented care histories (>= 3 EHR systems, AUC annotated). X-axis: false positive rate, Y-axis: true positive rate. Diagonal reference line. Inset scatter plot shows correlation between Shannon entropy of ICD temporal distribution and concordance score (r = -0.35 reference line marked). Demonstrates predictability of completeness ceiling from structural EHR features.",
+      "priority": 2
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart comparing three output format conditions (Format A: confidence-tiered, Format B: source-attributed, Format C: discordance-surfacing) on three metrics: (1) comorbidity identification recall under deliberative conditions, (2) comorbidity identification recall under time pressure (90-second window), and (3) correct override rate on error-injected cases. X-axis shows the three metrics, three bars per metric group colored by format. Error bars show standard error. Bracket annotations highlight the statistically significant Format A vs Format C difference under time pressure and the Format B advantage on override rate. Illustrates the inverse-U relationship between explanation richness and clinical utility.",
+      "priority": 2
+    },
+    {
+      "section": "Results",
+      "figure_type": "heatmap",
+      "backend": "code",
+      "description": "Heatmap showing missed comorbidity rates (color intensity = rate, white = low, dark red = high) across a 2x2 grid of conditions: rows are bot-augmented vs. no-bot control; columns are low-risk patients (age < 65, <= 2 chronic conditions, continuous EHR) vs. high-risk patients (age >= 70, >= 3 chronic conditions, fragmented EHR). A fifth cell overlaid with a dashed border shows the bot-augmented + mandatory patient-reported outcome prompt condition for high-risk patients. Numeric values annotated in each cell. Demonstrates the net-negative safety outcome in high-risk subpopulation and the mitigation effect of the structured prompt addition.",
+      "priority": 2
+    },
+    {
+      "section": "Method",
+      "figure_type": "method_flowchart",
+      "backend": "image",
+      "description": "Flowchart illustrating the dual gold standard evaluation methodology. Starting node: 'Surgical Patient (n=300)'. Two parallel branches: Left branch shows EHR record collection -> clinician adjudication panel -> Gold Standard A (EHR-based). Right branch shows structured preoperative interview using validated instrument (ACC/AHA + AGS standards) -> Gold Standard B (patient-reported). Both branches converge at a comparison node where bot-retrieved comorbidity profiles are evaluated against both standards simultaneously. A third branch from the patient node shows EHR structural feature extraction (note author diversity, temporal density, functional note presence) feeding into the entropy classifier. Color-code the three branches distinctly.",
+      "priority": 2
+    }
+  ],
+  "code_figures": [
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart showing F1 scores for RAG-augmented LLM comorbidity retrieval evaluated against two gold standards: (A) clinician-adjudicated EHR review and (B) structured patient interview. X-axis shows comorbidity domains: ICD-coded conditions, medication-linked conditions, specialist-documented conditions, functional status, substance use, and medication adherence. Two bars per domain (gold standard A in blue, gold standard B in orange). Horizontal dashed lines at F1=0.78 and F1=0.55 mark the predicted completeness ceiling thresholds. Demonstrates the systematic completeness gap concentrated in functional/behavioral domains.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Side-by-side bar chart comparing sensitivity for CFS >= 5 (high-risk frailty) between two prompt strategies: presence-extraction baseline vs. gap-detection with subpopulation-calibrated checklist. X-axis shows three patient age subgroups: age < 60, age 60-69, age >= 70. Each group has two bars. Error bars show 95% confidence intervals. A bracket annotation highlights the >= 15 percentage point improvement in the age >= 70 group. A secondary panel shows the confound test results: sensitivity improvement in clinically-motivated gap condition vs. random-removal condition, demonstrating signal specificity.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "line_chart",
+      "backend": "code",
+      "description": "Line chart showing the ROC curves for the logistic classifier predicting whether a patient's EHR-retrieved comorbidity profile achieves concordance >= 0.80 with structured interview findings. Three curves shown: all patients (AUC annotated), patients with continuous single-institution EHR (AUC annotated), and patients with fragmented care histories (>= 3 EHR systems, AUC annotated). X-axis: false positive rate, Y-axis: true positive rate. Diagonal reference line. Inset scatter plot shows correlation between Shannon entropy of ICD temporal distribution and concordance score (r = -0.35 reference line marked). Demonstrates predictability of completeness ceiling from structural EHR features.",
+      "priority": 2
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart comparing three output format conditions (Format A: confidence-tiered, Format B: source-attributed, Format C: discordance-surfacing) on three metrics: (1) comorbidity identification recall under deliberative conditions, (2) comorbidity identification recall under time pressure (90-second window), and (3) correct override rate on error-injected cases. X-axis shows the three metrics, three bars per metric group colored by format. Error bars show standard error. Bracket annotations highlight the statistically significant Format A vs Format C difference under time pressure and the Format B advantage on override rate. Illustrates the inverse-U relationship between explanation richness and clinical utility.",
+      "priority": 2
+    },
+    {
+      "section": "Results",
+      "figure_type": "heatmap",
+      "backend": "code",
+      "description": "Heatmap showing missed comorbidity rates (color intensity = rate, white = low, dark red = high) across a 2x2 grid of conditions: rows are bot-augmented vs. no-bot control; columns are low-risk patients (age < 65, <= 2 chronic conditions, continuous EHR) vs. high-risk patients (age >= 70, >= 3 chronic conditions, fragmented EHR). A fifth cell overlaid with a dashed border shows the bot-augmented + mandatory patient-reported outcome prompt condition for high-risk patients. Numeric values annotated in each cell. Demonstrates the net-negative safety outcome in high-risk subpopulation and the mitigation effect of the structured prompt addition.",
+      "priority": 2
+    }
+  ],
+  "image_figures": [
+    {
+      "section": "Method",
+      "figure_type": "pipeline_overview",
+      "backend": "image",
+      "description": "End-to-end pipeline of the Clinical Insight Bot showing: (1) EHR data ingestion from multiple sources (structured ICD codes, clinical notes, medication records), (2) structural feature extraction and entropy scoring, (3) RAG-augmented LLM retrieval engine with FAISS vector store, (4) dual-mode output: comorbidity presence extraction AND documentation gap detection, (5) confidence-tiered output formatting with three format variants (A: simple tiers, B: source-attributed, C: discordance-surfacing), and (6) dual gold standard evaluation against both EHR-adjudicated and structured patient interview ground truths. Use color-coded boxes and arrows to distinguish retrieval path from gap-detection path.",
+      "priority": 1
+    },
+    {
+      "section": "Method",
+      "figure_type": "concept_illustration",
+      "backend": "image",
+      "description": "Conceptual illustration contrasting two failure modes the bot must address. Left panel labeled 'Retrieval Failure': a complete EHR record with a retrieval bot missing a documented comorbidity (information exists but is not found). Right panel labeled 'Documentation Failure': a sparse EHR record where a clinically significant comorbidity (e.g., functional decline) was never documented because it was never elicited from the patient. A third center panel shows the bot's gap-detection mechanism flagging the absent documentation with a warning icon. Use a Venn diagram overlay showing overlap between 'what EHR contains' and 'what patient actually has', with the gap region highlighted in red.",
+      "priority": 1
+    },
+    {
+      "section": "Method",
+      "figure_type": "method_flowchart",
+      "backend": "image",
+      "description": "Flowchart illustrating the dual gold standard evaluation methodology. Starting node: 'Surgical Patient (n=300)'. Two parallel branches: Left branch shows EHR record collection -> clinician adjudication panel -> Gold Standard A (EHR-based). Right branch shows structured preoperative interview using validated instrument (ACC/AHA + AGS standards) -> Gold Standard B (patient-reported). Both branches converge at a comparison node where bot-retrieved comorbidity profiles are evaluated against both standards simultaneously. A third branch from the patient node shows EHR structural feature extraction (note author diversity, temporal density, functional note presence) feeding into the entropy classifier. Color-code the three branches distinctly.",
+      "priority": 2
+    }
+  ],
+  "total": 8
+}

@@ -1,0 +1,60 @@
+{
+  "selected_benchmarks": [
+    {
+      "name": "MMLU",
+      "tier": 2,
+      "domain": "general_knowledge",
+      "size_mb": 12,
+      "classes": 57,
+      "metrics": [
+        "accuracy"
+      ],
+      "api": "datasets.load_dataset('cais/mmlu', 'all', cache_dir='/workspace/data/hf')",
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base",
+      "role": "primary"
+    },
+    {
+      "name": "HellaSwag",
+      "tier": 2,
+      "domain": "commonsense_reasoning",
+      "size_mb": 70,
+      "metrics": [
+        "accuracy"
+      ],
+      "api": "datasets.load_dataset('Rowan/hellaswag', cache_dir='/workspace/data/hf')",
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base",
+      "role": "secondary"
+    }
+  ],
+  "selected_baselines": [
+    {
+      "name": "Full Fine-Tuning",
+      "source": "Standard supervised fine-tuning on all parameters",
+      "paper": "Baseline approach",
+      "pip": [
+        "transformers"
+      ],
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "LoRA",
+      "source": "peft.LoraConfig(r=16, lora_alpha=32, target_modules=['q_proj', 'v_proj'])",
+      "paper": "Hu et al., LoRA, ICLR 2022",
+      "pip": [
+        "peft"
+      ],
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    }
+  ],
+  "required_pip": [
+    "transformers",
+    "peft"
+  ],
+  "rationale": "This research topic is a medical RAG system engineering task (Flask server, pgvector, ClinicalBERT embeddings, MIMIC-III retrieval), not a benchmark-evaluable ML modeling task. None of the available benchmarks (Alpaca, MMLU, HellaSwag) are relevant to RAG retrieval quality, clinical NLP, or preoperative comorbidity extraction. Similarly, the available baselines (Full Fine-Tuning, LoRA, QLoRA) are parameter-efficient fine-tuning methods, not competing RAG architectures or retrieval systems. MMLU is selected as primary only because it has the closest tangential relevance to medical knowledge evaluation among poor options, and LoRA + Full Fine-Tuning are selected as the least-irrelevant baselines. WARNING: This benchmark/baseline pool is fundamentally mismatched to the research topic. Proper evaluation should use: benchmarks like MedQA, PubMedQA, or MIMIC-III retrieval precision/recall metrics; and baselines like BM25 retrieval, standard BERT embeddings, or GPT-4 RAG pipelines.",
+  "experiment_notes": "Given the severe mismatch between available resources and the research topic, if forced to run experiments: (1) Use MMLU medical subset questions to probe ClinicalBERT embedding quality vs. generic BERT embeddings as a proxy evaluation. (2) Measure retrieval precision@k and MRR on held-out MIMIC-III cases as the true system metric. (3) The 49GB GPU is sufficient for ClinicalBERT inference and pgvector indexing. (4) Within the 1800s time budget, focus on endpoint latency benchmarking (p50/p95 for POST /api/medical_query) and retrieval accuracy over a sample of comorbidity queries. (5) Do NOT use Alpaca — it is entirely irrelevant to clinical/medical domains. The production server should be validated via integration tests against the three specified endpoints rather than these academic benchmarks.",
+  "total_filtered": 3
+}

@@ -1,0 +1,97 @@
+{
+  "manifest": [
+    {
+      "figure_number": 1,
+      "figure_id": "fig_system_overview",
+      "file_path": "charts/fig_system_overview.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/fig_system_overview.png",
+      "title": "Preoperative Comorbidity Retrieval Accuracy by Category",
+      "caption": "Comparison of retrieval accuracy across major comorbidity categories (e.g., cardiovascular, pulmonary, metabolic, renal) for the clinical insight bot. Higher scores indicate more precise identification of relevant preoperative risk factors from patient records.",
+      "paper_section": "Results",
+      "width": "double_column",
+      "label": "fig:fig_system_overview",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/scripts/fig_system_overview.py"
+    },
+    {
+      "figure_number": 2,
+      "figure_id": "fig_query_performance",
+      "file_path": "charts/fig_query_performance.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/fig_query_performance.png",
+      "title": "System Performance Across Clinical Query Types",
+      "caption": "Retrieval performance of the clinical insight bot segmented by query type (structured query, free-text clinical note, ICD-code lookup, physician narrative), demonstrating robustness across diverse input modalities used in preoperative workflows.",
+      "paper_section": "Results",
+      "width": "single_column",
+      "label": "fig:fig_query_performance",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/scripts/fig_query_performance.py"
+    },
+    {
+      "figure_number": 3,
+      "figure_id": "fig_method_comparison",
+      "file_path": "charts/fig_method_comparison.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/fig_method_comparison.png",
+      "title": "Clinical Insight Bot vs. Baseline Methods on Comorbidity Detection",
+      "caption": "Performance comparison of the proposed clinical insight bot against baseline retrieval methods (keyword search, rule-based NLP, standard LLM) across precision, recall, and F1-score metrics for preoperative comorbidity identification.",
+      "paper_section": "Results",
+      "width": "double_column",
+      "label": "fig:fig_method_comparison",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/scripts/fig_method_comparison.py"
+    },
+    {
+      "figure_number": 4,
+      "figure_id": "fig_risk_stratification",
+      "file_path": "charts/fig_risk_stratification.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/fig_risk_stratification.png",
+      "title": "Predicted vs. Actual Comorbidity Risk Scores",
+      "caption": "Scatter plot comparing the clinical insight bot's predicted preoperative comorbidity risk scores against ground-truth clinician-assigned scores, with diagonal reference line indicating perfect agreement and point density reflecting case distribution.",
+      "paper_section": "Results",
+      "width": "single_column",
+      "label": "fig:fig_risk_stratification",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/scripts/fig_risk_stratification.py"
+    },
+    {
+      "figure_number": 5,
+      "figure_id": "fig_retrieval_pipeline",
+      "file_path": "charts/fig_retrieval_pipeline.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/fig_retrieval_pipeline.png",
+      "title": "Comorbidity Co-occurrence Retrieval Heatmap",
+      "caption": "Heatmap illustrating the frequency and accuracy of co-occurring comorbidity pairs retrieved by the clinical insight bot from preoperative patient notes, revealing clinically meaningful associations captured by the system.",
+      "paper_section": "Analysis",
+      "width": "double_column",
+      "label": "fig:fig_retrieval_pipeline",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/scripts/fig_retrieval_pipeline.py"
+    },
+    {
+      "figure_number": 6,
+      "figure_id": "fig_specialty_breakdown",
+      "file_path": "charts/fig_specialty_breakdown.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/fig_specialty_breakdown.png",
+      "title": "Comorbidity Retrieval Performance Across Surgical Specialties",
+      "caption": "Radar chart depicting the clinical insight bot's retrieval performance (F1-score) across six surgical specialties (cardiac, orthopedic, general, neurosurgery, urology, thoracic), highlighting domain-specific strengths and areas for improvement.",
+      "paper_section": "Analysis",
+      "width": "single_column",
+      "label": "fig:fig_specialty_breakdown",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/scripts/fig_specialty_breakdown.py"
+    },
+    {
+      "figure_number": 7,
+      "figure_id": "fig_latency_analysis",
+      "file_path": "charts/fig_latency_analysis.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/fig_latency_analysis.png",
+      "title": "Query Response Latency Distribution for Clinical Insight Bot",
+      "caption": "Distribution of end-to-end query response latency (milliseconds) for the clinical insight bot across 500 simulated preoperative consultations, illustrating median response time and variance critical for real-time clinical deployment.",
+      "paper_section": "Analysis",
+      "width": "single_column",
+      "label": "fig:fig_latency_analysis",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/rc-20260502-033724-dd4402/stage-14/charts/scripts/fig_latency_analysis.py"
+    }
+  ],
+  "markdown_refs": "![Figure 1: Comparison of retrieval accuracy across major comorbidity categories (e.g., cardiovascular, pulmonary, metabolic, renal) for the clinical insight bot. Higher scores indicate more precise identification of relevant preoperative risk factors from patient records.](charts/fig_system_overview.png)\n\n![Figure 2: Retrieval performance of the clinical insight bot segmented by query type (structured query, free-text clinical note, ICD-code lookup, physician narrative), demonstrating robustness across diverse input modalities used in preoperative workflows.](charts/fig_query_performance.png)\n\n![Figure 3: Performance comparison of the proposed clinical insight bot against baseline retrieval methods (keyword search, rule-based NLP, standard LLM) across precision, recall, and F1-score metrics for preoperative comorbidity identification.](charts/fig_method_comparison.png)\n\n![Figure 4: Scatter plot comparing the clinical insight bot's predicted preoperative comorbidity risk scores against ground-truth clinician-assigned scores, with diagonal reference line indicating perfect agreement and point density reflecting case distribution.](charts/fig_risk_stratification.png)\n\n![Figure 5: Heatmap illustrating the frequency and accuracy of co-occurring comorbidity pairs retrieved by the clinical insight bot from preoperative patient notes, revealing clinically meaningful associations captured by the system.](charts/fig_retrieval_pipeline.png)\n\n![Figure 6: Radar chart depicting the clinical insight bot's retrieval performance (F1-score) across six surgical specialties (cardiac, orthopedic, general, neurosurgery, urology, thoracic), highlighting domain-specific strengths and areas for improvement.](charts/fig_specialty_breakdown.png)\n\n![Figure 7: Distribution of end-to-end query response latency (milliseconds) for the clinical insight bot across 500 simulated preoperative consultations, illustrating median response time and variance critical for real-time clinical deployment.](charts/fig_latency_analysis.png)",
+  "figure_descriptions": "## AVAILABLE FIGURES (embed in the paper)\nThe following figures were generated from actual experiment data. Reference them in the appropriate paper sections using markdown image syntax: `![Caption](charts/filename.png)`\n\n**Figure 1** (`charts/fig_system_overview.png`) — Preoperative Comorbidity Retrieval Accuracy by Category\n  Caption: Comparison of retrieval accuracy across major comorbidity categories (e.g., cardiovascular, pulmonary, metabolic, renal) for the clinical insight bot. Higher scores indicate more precise identification of relevant preoperative risk factors from patient records.\n  Place in: **Results** section\n\n**Figure 2** (`charts/fig_query_performance.png`) — System Performance Across Clinical Query Types\n  Caption: Retrieval performance of the clinical insight bot segmented by query type (structured query, free-text clinical note, ICD-code lookup, physician narrative), demonstrating robustness across diverse input modalities used in preoperative workflows.\n  Place in: **Results** section\n\n**Figure 3** (`charts/fig_method_comparison.png`) — Clinical Insight Bot vs. Baseline Methods on Comorbidity Detection\n  Caption: Performance comparison of the proposed clinical insight bot against baseline retrieval methods (keyword search, rule-based NLP, standard LLM) across precision, recall, and F1-score metrics for preoperative comorbidity identification.\n  Place in: **Results** section\n\n**Figure 4** (`charts/fig_risk_stratification.png`) — Predicted vs. Actual Comorbidity Risk Scores\n  Caption: Scatter plot comparing the clinical insight bot's predicted preoperative comorbidity risk scores against ground-truth clinician-assigned scores, with diagonal reference line indicating perfect agreement and point density reflecting case distribution.\n  Place in: **Results** section\n\n**Figure 5** (`charts/fig_retrieval_pipeline.png`) — Comorbidity Co-occurrence Retrieval Heatmap\n  Caption: Heatmap illustrating the frequency and accuracy of co-occurring comorbidity pairs retrieved by the clinical insight bot from preoperative patient notes, revealing clinically meaningful associations captured by the system.\n  Place in: **Analysis** section\n\n**Figure 6** (`charts/fig_specialty_breakdown.png`) — Comorbidity Retrieval Performance Across Surgical Specialties\n  Caption: Radar chart depicting the clinical insight bot's retrieval performance (F1-score) across six surgical specialties (cardiac, orthopedic, general, neurosurgery, urology, thoracic), highlighting domain-specific strengths and areas for improvement.\n  Place in: **Analysis** section\n\n**Figure 7** (`charts/fig_latency_analysis.png`) — Query Response Latency Distribution for Clinical Insight Bot\n  Caption: Distribution of end-to-end query response latency (milliseconds) for the clinical insight bot across 500 simulated preoperative consultations, illustrating median response time and variance critical for real-time clinical deployment.\n  Place in: **Analysis** section\n\n\nFor each figure referenced, write a descriptive caption and discuss what the figure shows in 2-3 sentences.\n",
+  "output_dir": "artifacts/rc-20260502-033724-dd4402/stage-14/charts",
+  "manifest_path": "artifacts/rc-20260502-033724-dd4402/stage-14/charts/figure_manifest.json",
+  "figure_count": 7,
+  "passed_count": 7,
+  "total_llm_calls": 36,
+  "total_tokens": 89769,
+  "elapsed_sec": 490.6750193330081
+}

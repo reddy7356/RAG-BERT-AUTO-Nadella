@@ -1,0 +1,55 @@
+{
+  "passed": false,
+  "errors": [
+    "MMLU num_classes mismatch: DATA_CONFIG sets 'num_classes': 4 (number of answer choices), but get_baselines() defaults to num_classes=57 (number of MMLU subjects/tasks). These are fundamentally different things. For classification over answer choices (A/B/C/D), num_classes should be 4; for subject classification it should be 57. The code conflates these two interpretations, and the classifier head will be wrong for one of them.",
+    "HellaSwag HF path 'Rowan/hellaswag' is incorrect. The correct HuggingFace dataset identifier is 'Rowan/hellaswag' — actually this was recently moved and the canonical path is 'hellaswag' (no namespace) or 'Rowan/hellaswag'. However, the HellaSwag test split on HuggingFace has hidden labels (all labels are empty string ''), so using it for evaluation will silently produce label=0 for all test samples due to the fallback in _parse_label, corrupting test metrics without any warning.",
+    "HellaSwag test split label issue: The _parse_label method returns 0 when label is empty string (''), but the test split of HellaSwag has all labels hidden as empty strings. This will silently assign label=0 to all test examples, making test accuracy meaningless. There is no warning emitted when this fallback is triggered during test set loading.",
+    "The data loading code file is truncated — the HellaSwag test split handling block is cut off mid-function, meaning the load_hellaswag_dataset function is incomplete and will cause a SyntaxError at import time.",
+    "ClinicalBERTClassifier uses outputs.last_hidden_state[:, 0, :] (manual CLS extraction) instead of outputs.pooler_output. While functionally similar, some BERT variants do not include a pooler, which would cause an AttributeError. More importantly, if the loaded model is not a BERT-family model, last_hidden_state may not exist either.",
+    "The BASELINES_CONFIG metadata for 'full_fine_tuning' mentions '57-class classification' and 'ClinicalBERT backbone fine-tuned for MMLU 57-class classification' but MMLU answer prediction is a 4-class problem (A/B/C/D). Using 57 classes would be incorrect for the actual benchmark task.",
+    "LoRAClinicalBERTClassifier._manual_lora applies dropout to the input x before the LoRA computation (self.drop(x) @ self.lora_A.T @ self.lora_B.T), but standard LoRA applies dropout to the activations after the A projection, not to the input. This is an incorrect LoRA implementation.",
+    "In LoRAClinicalBERTClassifier, when peft is available, target_modules=['query', 'value'] is passed to LoraConfig, but the BASELINES_CONFIG specifies target_modules=['q_proj', 'v_proj']. These are inconsistent — BERT uses 'query'/'value' naming while GPT-style models use 'q_proj'/'v_proj'. The config metadata is misleading.",
+    "The setup.py hardcodes '/workspace/data/hf' as the cache_dir instead of using the DATA_ROOT and HF_CACHE variables already defined at the top of the file.",
+    "Missing trust_remote_code=True in setup.py download calls for MMLU (cais/mmlu), while the data loading code uses it. This inconsistency may cause the setup download to fail or behave differently from the actual data loading."
+  ],
+  "warnings": [],
+  "severity": "error",
+  "llm_review": {
+    "passed": false,
+    "issues": [
+      "MMLU num_classes mismatch: DATA_CONFIG sets 'num_classes': 4 (number of answer choices), but get_baselines() defaults to num_classes=57 (number of MMLU subjects/tasks). These are fundamentally different things. For classification over answer choices (A/B/C/D), num_classes should be 4; for subject classification it should be 57. The code conflates these two interpretations, and the classifier head will be wrong for one of them.",
+      "HellaSwag HF path 'Rowan/hellaswag' is incorrect. The correct HuggingFace dataset identifier is 'Rowan/hellaswag' — actually this was recently moved and the canonical path is 'hellaswag' (no namespace) or 'Rowan/hellaswag'. However, the HellaSwag test split on HuggingFace has hidden labels (all labels are empty string ''), so using it for evaluation will silently produce label=0 for all test samples due to the fallback in _parse_label, corrupting test metrics without any warning.",
+      "HellaSwag test split label issue: The _parse_label method returns 0 when label is empty string (''), but the test split of HellaSwag has all labels hidden as empty strings. This will silently assign label=0 to all test examples, making test accuracy meaningless. There is no warning emitted when this fallback is triggered during test set loading.",
+      "The data loading code file is truncated — the HellaSwag test split handling block is cut off mid-function, meaning the load_hellaswag_dataset function is incomplete and will cause a SyntaxError at import time.",
+      "ClinicalBERTClassifier uses outputs.last_hidden_state[:, 0, :] (manual CLS extraction) instead of outputs.pooler_output. While functionally similar, some BERT variants do not include a pooler, which would cause an AttributeError. More importantly, if the loaded model is not a BERT-family model, last_hidden_state may not exist either.",
+      "The BASELINES_CONFIG metadata for 'full_fine_tuning' mentions '57-class classification' and 'ClinicalBERT backbone fine-tuned for MMLU 57-class classification' but MMLU answer prediction is a 4-class problem (A/B/C/D). Using 57 classes would be incorrect for the actual benchmark task.",
+      "LoRAClinicalBERTClassifier._manual_lora applies dropout to the input x before the LoRA computation (self.drop(x) @ self.lora_A.T @ self.lora_B.T), but standard LoRA applies dropout to the activations after the A projection, not to the input. This is an incorrect LoRA implementation.",
+      "In LoRAClinicalBERTClassifier, when peft is available, target_modules=['query', 'value'] is passed to LoraConfig, but the BASELINES_CONFIG specifies target_modules=['q_proj', 'v_proj']. These are inconsistent — BERT uses 'query'/'value' naming while GPT-style models use 'q_proj'/'v_proj'. The config metadata is misleading.",
+      "The setup.py hardcodes '/workspace/data/hf' as the cache_dir instead of using the DATA_ROOT and HF_CACHE variables already defined at the top of the file.",
+      "Missing trust_remote_code=True in setup.py download calls for MMLU (cais/mmlu), while the data loading code uses it. This inconsistency may cause the setup download to fail or behave differently from the actual data loading."
+    ],
+    "suggestions": [
+      "Clarify and unify num_classes: for MMLU answer-choice prediction use num_classes=4 throughout; if subject classification is intended, document it explicitly and ensure data labels match.",
+      "Add an explicit warning in _parse_label when an empty string label is encountered, and skip or flag those samples rather than silently assigning label=0, especially for the HellaSwag test split.",
+      "Complete the truncated load_hellaswag_dataset function — add the missing test split handling and return statement.",
+      "Use outputs.pooler_output instead of outputs.last_hidden_state[:, 0, :] for more standard BERT classification, or add a try/except to handle models without a pooler.",
+      "Fix the LoRA dropout placement in _manual_lora to apply dropout after the A projection: delta = (self.drop(x @ self.lora_A.T)) @ self.lora_B.T",
+      "Use the HF_CACHE variable in setup.py instead of the hardcoded '/workspace/data/hf' string.",
+      "Add trust_remote_code=True to the MMLU download call in setup.py to match the data loading code.",
+      "Consider using the standard 'hellaswag' dataset identifier and verify the correct HuggingFace path before deployment.",
+      "For HellaSwag test evaluation, explicitly use the validation split as proxy and document this clearly, rather than attempting to load the test split with hidden labels."
+    ],
+    "severity": "error"
+  },
+  "suggestions": [
+    "Clarify and unify num_classes: for MMLU answer-choice prediction use num_classes=4 throughout; if subject classification is intended, document it explicitly and ensure data labels match.",
+    "Add an explicit warning in _parse_label when an empty string label is encountered, and skip or flag those samples rather than silently assigning label=0, especially for the HellaSwag test split.",
+    "Complete the truncated load_hellaswag_dataset function — add the missing test split handling and return statement.",
+    "Use outputs.pooler_output instead of outputs.last_hidden_state[:, 0, :] for more standard BERT classification, or add a try/except to handle models without a pooler.",
+    "Fix the LoRA dropout placement in _manual_lora to apply dropout after the A projection: delta = (self.drop(x @ self.lora_A.T)) @ self.lora_B.T",
+    "Use the HF_CACHE variable in setup.py instead of the hardcoded '/workspace/data/hf' string.",
+    "Add trust_remote_code=True to the MMLU download call in setup.py to match the data loading code.",
+    "Consider using the standard 'hellaswag' dataset identifier and verify the correct HuggingFace path before deployment.",
+    "For HellaSwag test evaluation, explicitly use the validation split as proxy and document this clearly, rather than attempting to load the test split with hidden labels."
+  ]
+}

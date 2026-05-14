@@ -1,0 +1,96 @@
+[
+  {
+    "figure_id": "fig_precision_recall_tradeoff",
+    "passed": true,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No ax.set_title() call is present in the script. The chart title exists only as metadata/caption but is not rendered on the figure itself, which is expected for publication figures but reduces standalone clarity."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No explicit legend call (ax.legend()) is present. Despite labels being assigned to scatter points, the legend will not be rendered, leaving the figure without a visible key for the 7 comorbidity categories and their F1 scores."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure size of 3.5x3.0 inches is very small for a scatter plot with 7 labeled points plus annotations. At 300 DPI this may cause crowding of labels and the legend if added, especially for the annotation text at fontsize=8."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Fixed offset annotations (xytext=(4,4)) for all points risk overlapping each other and the data markers given the compressed axis range (Recall: 0.60–1.05, Precision: 0.70–1.05) and small figure size. No collision avoidance is implemented."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Tick label sizes are set to 9pt, which is below the recommended 10pt minimum for printed publication figures, particularly given the small 3.5x3.0 inch canvas."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No plt.savefig() call is present in the script. The figure is never written to disk, making the DPI and bbox settings in rcParams non-functional in practice."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The ideal point at (1.0, 1.0) sits exactly on the axis boundary (xlim and ylim both end at 1.05), making it partially clipped and visually ambiguous. Extending limits slightly or repositioning would improve clarity."
+      }
+    ],
+    "issue_count": 7
+  },
+  {
+    "figure_id": "fig_metric_distribution",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Script has a syntax error on the last line: 'ax.set_axisbelow(T' is incomplete — missing closing parenthesis and boolean argument (should be 'ax.set_axisbelow(True)'). The script will not execute as-is."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No legend is defined to map colors to Precision, Recall, and F1 metrics. While x-tick labels provide some context, a legend with colored patches would improve clarity, especially for the mean marker symbol."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Title font size is set to 11pt, which is at the lower boundary for publication readiness. Recommended minimum is 12pt for titles to ensure legibility when printed at column width."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Tick label font sizes (xtick and ytick) are set to 9pt, which may be too small when the figure is reduced to single-column width in a publication (typically ~3.5 inches)."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Mean markers use white fill with a colored edge, which may be difficult to distinguish from the white box interior of the overlaid boxplot. Consider using a more distinct marker style or solid fill."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure height of 3.5 inches is relatively compact for a violin+box plot combination. With the title included, vertical space for the plot area may be tight, potentially compressing the distribution visualization."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No annotation or legend entry explains the meaning of the diamond marker (mean value). Readers unfamiliar with the convention may not understand what the white diamond represents without a legend or caption note."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The script uses synthetically generated random normal data rather than real evaluation results. While acceptable for a template, this should be replaced with actual per-instance scores before publication submission."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Overall quality score too low: 3/10"
+      }
+    ],
+    "issue_count": 9
+  }
+]

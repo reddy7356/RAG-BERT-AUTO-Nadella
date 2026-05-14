@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "errors": [
+    "data_loader: SyntaxError at line 402: unterminated triple-quoted string literal (detected at line 415)",
+    "baseline: SyntaxError at line 376: unterminated string literal (detected at line 376)"
+  ],
+  "warnings": [
+    "baseline: import 'types' not in Docker image or requirements"
+  ],
+  "severity": "error",
+  "llm_review": {},
+  "suggestions": []
+}

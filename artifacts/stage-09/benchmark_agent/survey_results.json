@@ -1,0 +1,284 @@
+{
+  "matched_domains": [
+    "neural_architecture_search",
+    "llm_finetuning"
+  ],
+  "benchmarks": [
+    {
+      "name": "CIFAR-10",
+      "tier": 1,
+      "domain": "image_classification",
+      "size_mb": 170,
+      "classes": 10,
+      "metrics": [
+        "accuracy",
+        "params",
+        "flops"
+      ],
+      "api": "torchvision.datasets.CIFAR10(root='/workspace/data', download=False)",
+      "source_domain": "neural_architecture_search",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "NAS-Bench-201",
+      "tier": 2,
+      "domain": "nas_benchmark",
+      "size_mb": 2100,
+      "metrics": [
+        "accuracy",
+        "latency"
+      ],
+      "api": "Custom: nats_bench.create('/workspace/data/NATS-tss-v1_0-3ffb9-simple', 'tss', fast_mode=True)",
+      "pip": [
+        "nats_bench"
+      ],
+      "source_domain": "neural_architecture_search",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "Alpaca",
+      "tier": 2,
+      "domain": "instruction_following",
+      "size_mb": 25,
+      "samples": 52000,
+      "metrics": [
+        "loss",
+        "perplexity"
+      ],
+      "api": "datasets.load_dataset('tatsu-lab/alpaca', cache_dir='/workspace/data/hf')",
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "MMLU",
+      "tier": 2,
+      "domain": "general_knowledge",
+      "size_mb": 12,
+      "classes": 57,
+      "metrics": [
+        "accuracy"
+      ],
+      "api": "datasets.load_dataset('cais/mmlu', 'all', cache_dir='/workspace/data/hf')",
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "HellaSwag",
+      "tier": 2,
+      "domain": "commonsense_reasoning",
+      "size_mb": 70,
+      "metrics": [
+        "accuracy"
+      ],
+      "api": "datasets.load_dataset('Rowan/hellaswag', cache_dir='/workspace/data/hf')",
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "Salesforce/wikitext",
+      "downloads": 1288015,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('Salesforce/wikitext', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "LLM360/TxT360",
+      "downloads": 1070517,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('LLM360/TxT360', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "openai/gsm8k",
+      "downloads": 878005,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('openai/gsm8k', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "allenai/c4",
+      "downloads": 761810,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('allenai/c4', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "NTU-NLP-sg/xCodeEval",
+      "downloads": 665024,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('NTU-NLP-sg/xCodeEval', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "HuggingFaceFW/fineweb",
+      "downloads": 643166,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('HuggingFaceFW/fineweb', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "HuggingFaceFW/finephrase",
+      "downloads": 474259,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('HuggingFaceFW/finephrase', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "m-a-p/FineFineWeb",
+      "downloads": 459057,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('m-a-p/FineFineWeb', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "HuggingFaceFW/fineweb-edu",
+      "downloads": 414812,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('HuggingFaceFW/fineweb-edu', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "jat-project/jat-dataset",
+      "downloads": 391137,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('jat-project/jat-dataset', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "french-datasets/rntc_clinical-insights",
+      "downloads": 11,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('french-datasets/rntc_clinical-insights', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "rntc/clinical-insights",
+      "downloads": 10,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('rntc/clinical-insights', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "DermaVLM/PMC-Clinical-VQA",
+      "downloads": 3112,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('DermaVLM/PMC-Clinical-VQA', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "AGBonnet/augmented-clinical-notes",
+      "downloads": 2079,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('AGBonnet/augmented-clinical-notes', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "Technoculture/synthetic-clinical-notes-embedded",
+      "downloads": 860,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('Technoculture/synthetic-clinical-notes-embedded', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "Parexel/clinical-trials-protocols",
+      "downloads": 847,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('Parexel/clinical-trials-protocols', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "starmpcc/Asclepius-Synthetic-Clinical-Notes",
+      "downloads": 842,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('starmpcc/Asclepius-Synthetic-Clinical-Notes', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "domenicrosati/clinical_trial_texts",
+      "downloads": 835,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('domenicrosati/clinical_trial_texts', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "Maitreyajayaraj/clinical_math_diagnostic_reasoning_v1.json",
+      "downloads": 640,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('Maitreyajayaraj/clinical_math_diagnostic_reasoning_v1.json', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "BlueZeros/ClinicalAgentBench",
+      "downloads": 586,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('BlueZeros/ClinicalAgentBench', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "Dattito/clinical-trials-data",
+      "downloads": 509,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('Dattito/clinical-trials-data', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    },
+    {
+      "name": "har1/MTS_Dialogue-Clinical_Note",
+      "downloads": 425,
+      "origin": "huggingface_hub",
+      "api": "datasets.load_dataset('har1/MTS_Dialogue-Clinical_Note', cache_dir='/workspace/data/hf')",
+      "tier": 2
+    }
+  ],
+  "baselines": [
+    {
+      "name": "DARTS",
+      "source": "Custom: Differentiable Architecture Search",
+      "paper": "Liu et al., DARTS, ICLR 2019",
+      "pip": [],
+      "source_domain": "neural_architecture_search",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "Random Search",
+      "source": "Custom: Random architecture sampling + training",
+      "paper": "Li & Talwalkar, Random Search and Reproducibility, UAI 2020",
+      "pip": [],
+      "source_domain": "neural_architecture_search",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "Full Fine-Tuning",
+      "source": "Standard supervised fine-tuning on all parameters",
+      "paper": "Baseline approach",
+      "pip": [
+        "transformers"
+      ],
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "LoRA",
+      "source": "peft.LoraConfig(r=16, lora_alpha=32, target_modules=['q_proj', 'v_proj'])",
+      "paper": "Hu et al., LoRA, ICLR 2022",
+      "pip": [
+        "peft"
+      ],
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "QLoRA",
+      "source": "BitsAndBytesConfig(load_in_4bit=True) + LoRA",
+      "paper": "Dettmers et al., QLoRA, NeurIPS 2023",
+      "pip": [
+        "peft",
+        "bitsandbytes"
+      ],
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    }
+  ],
+  "hf_datasets_found": 22,
+  "llm_fallback_used": false,
+  "rationale": ""
+}

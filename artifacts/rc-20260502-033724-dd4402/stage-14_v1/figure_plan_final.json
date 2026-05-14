@@ -1,0 +1,12 @@
+{
+  "manifest": [],
+  "markdown_refs": "",
+  "figure_descriptions": "",
+  "output_dir": "artifacts/rc-20260502-033724-dd4402/stage-14/charts",
+  "manifest_path": "",
+  "figure_count": 0,
+  "passed_count": 0,
+  "total_llm_calls": 23,
+  "total_tokens": 53072,
+  "elapsed_sec": 341.3492845830042
+}

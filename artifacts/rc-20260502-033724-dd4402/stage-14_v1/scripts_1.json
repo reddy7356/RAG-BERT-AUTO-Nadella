@@ -1,0 +1,65 @@
+[
+  {
+    "figure_id": "fig_system_overview",
+    "chart_type": "bar_comparison",
+    "output_filename": "fig_system_overview.png",
+    "title": "Preoperative Comorbidity Retrieval Accuracy by Category",
+    "caption": "Comparison of retrieval accuracy across major comorbidity categories (e.g., cardiovascular, pulmonary, metabolic, renal) for the clinical insight bot versus baseline keyword-search and rule-based approaches. Higher scores indicate more complete and accurate identification of relevant preoperative comorbidities from clinical notes.",
+    "section": "results",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_precision_recall",
+    "chart_type": "scatter_plot",
+    "output_filename": "fig_precision_recall.png",
+    "title": "Precision vs. Recall Trade-off for Comorbidity Extraction",
+    "caption": "Precision-recall scatter plot comparing the clinical insight bot against baseline NLP methods (TF-IDF, rule-based extraction, and standard LLM prompting) on the preoperative comorbidity retrieval task. Points closer to the top-right corner indicate superior overall performance.",
+    "section": "results",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_f1_by_severity",
+    "chart_type": "grouped_bar",
+    "output_filename": "fig_f1_by_severity.png",
+    "title": "F1 Score by Comorbidity Severity and Documentation Style",
+    "caption": "Grouped bar chart showing F1 scores broken down by comorbidity severity level (mild, moderate, severe) and clinical note documentation style (structured vs. free-text), illustrating the bot's robustness across heterogeneous clinical documentation formats.",
+    "section": "results",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_retrieval_pipeline",
+    "chart_type": "heatmap",
+    "output_filename": "fig_retrieval_pipeline.png",
+    "title": "Comorbidity Co-occurrence Retrieval Heatmap",
+    "caption": "Heatmap depicting the bot's ability to correctly identify co-occurring comorbidity pairs in preoperative assessments, with cell intensity representing retrieval success rate. This highlights the system's capacity to capture clinically relevant multi-condition interactions.",
+    "section": "analysis",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_error_analysis",
+    "chart_type": "bar_comparison",
+    "output_filename": "fig_error_analysis.png",
+    "title": "Error Type Distribution Across Retrieval Methods",
+    "caption": "Breakdown of error categories (false negatives, false positives, partial matches, and ambiguous extractions) for each evaluated method, providing insight into the qualitative failure modes of the clinical insight bot relative to baselines.",
+    "section": "analysis",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_radar_overall",
+    "chart_type": "radar_chart",
+    "output_filename": "fig_radar_overall.png",
+    "title": "Multi-Dimensional Performance Profile of Clinical Insight Bot",
+    "caption": "Radar chart comparing the clinical insight bot and baseline methods across six key evaluation dimensions: precision, recall, F1, latency efficiency, rare-comorbidity detection, and clinician satisfaction score, offering a holistic view of system capabilities.",
+    "section": "results",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_note_length_effect",
+    "chart_type": "line_multi",
+    "output_filename": "fig_note_length_effect.png",
+    "title": "Retrieval Performance vs. Clinical Note Length",
+    "caption": "Line plot showing how retrieval F1 score varies as a function of clinical note length (in tokens) for the proposed bot and two baselines, demonstrating the bot's scalability and robustness when processing lengthy preoperative documentation.",
+    "section": "analysis",
+    "width": "double_column"
+  }
+]

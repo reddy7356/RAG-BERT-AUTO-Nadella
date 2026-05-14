@@ -1,0 +1,65 @@
+[
+  {
+    "figure_id": "fig_system_overview",
+    "chart_type": "bar_comparison",
+    "output_filename": "fig_system_overview.png",
+    "title": "Preoperative Comorbidity Retrieval Accuracy by Category",
+    "caption": "Comparison of retrieval accuracy across major comorbidity categories (e.g., cardiovascular, pulmonary, metabolic, renal) for the clinical insight bot versus baseline keyword-search and rule-based approaches. Higher scores indicate more complete and accurate extraction of preoperative comorbidity information from clinical notes.",
+    "section": "results",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_precision_recall",
+    "chart_type": "grouped_bar",
+    "output_filename": "fig_precision_recall.png",
+    "title": "Precision, Recall, and F1 Score Across System Configurations",
+    "caption": "Precision, recall, and F1 scores for the clinical insight bot compared to baseline NLP pipeline and manual chart review, evaluated on a held-out set of preoperative clinical notes. The proposed system achieves improved balance between precision and recall for comorbidity identification.",
+    "section": "results",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_comorbidity_heatmap",
+    "chart_type": "heatmap",
+    "output_filename": "fig_comorbidity_heatmap.png",
+    "title": "Comorbidity Co-occurrence and Retrieval Performance Matrix",
+    "caption": "Heatmap depicting the co-occurrence frequency of preoperative comorbidities alongside per-pair retrieval performance, revealing which comorbidity combinations are most challenging for automated extraction. Darker cells indicate higher co-occurrence or retrieval difficulty.",
+    "section": "analysis",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_retrieval_by_note_type",
+    "chart_type": "grouped_bar",
+    "output_filename": "fig_retrieval_by_note_type.png",
+    "title": "Retrieval Performance Across Clinical Note Types",
+    "caption": "F1 scores for comorbidity retrieval broken down by clinical note type (e.g., admission notes, anesthesia assessments, discharge summaries, nursing notes), illustrating how note structure and vocabulary affect extraction quality. The clinical insight bot consistently outperforms baselines across all note types.",
+    "section": "results",
+    "width": "double_column"
+  },
+  {
+    "figure_id": "fig_radar_capabilities",
+    "chart_type": "radar_chart",
+    "output_filename": "fig_radar_capabilities.png",
+    "title": "Multi-Dimensional Performance Profile of Clinical Insight Bot",
+    "caption": "Radar chart comparing the proposed clinical insight bot against baseline methods across six evaluation dimensions: retrieval accuracy, clinical relevance, processing speed, robustness to abbreviations, handling of negations, and multi-comorbidity detection. The proposed system demonstrates a more balanced and superior performance profile.",
+    "section": "results",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_error_analysis",
+    "chart_type": "bar_comparison",
+    "output_filename": "fig_error_analysis.png",
+    "title": "Error Type Distribution in Comorbidity Retrieval",
+    "caption": "Distribution of error types (false negatives, false positives, partial matches, negation errors, abbreviation mismatches) produced by the clinical insight bot and baseline systems, providing insight into the primary failure modes and areas for future improvement.",
+    "section": "analysis",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_query_complexity",
+    "chart_type": "scatter_plot",
+    "output_filename": "fig_query_complexity.png",
+    "title": "Retrieval Performance vs. Clinical Note Complexity",
+    "caption": "Scatter plot of F1 score versus clinical note complexity (measured by token count and medical entity density) for individual notes in the test set, demonstrating the robustness of the clinical insight bot across varying levels of documentation complexity.",
+    "section": "analysis",
+    "width": "single_column"
+  }
+]

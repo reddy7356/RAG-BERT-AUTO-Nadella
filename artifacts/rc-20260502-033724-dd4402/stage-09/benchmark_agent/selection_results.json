@@ -1,0 +1,87 @@
+{
+  "selected_benchmarks": [
+    {
+      "name": "MMLU",
+      "tier": 2,
+      "domain": "general_knowledge",
+      "size_mb": 12,
+      "classes": 57,
+      "metrics": [
+        "accuracy"
+      ],
+      "api": "datasets.load_dataset('cais/mmlu', 'all', cache_dir='/workspace/data/hf')",
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base",
+      "role": "primary"
+    },
+    {
+      "name": "Alpaca",
+      "tier": 2,
+      "domain": "instruction_following",
+      "size_mb": 25,
+      "samples": 52000,
+      "metrics": [
+        "loss",
+        "perplexity"
+      ],
+      "api": "datasets.load_dataset('tatsu-lab/alpaca', cache_dir='/workspace/data/hf')",
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base",
+      "role": "secondary"
+    },
+    {
+      "name": "HellaSwag",
+      "tier": 2,
+      "domain": "commonsense_reasoning",
+      "size_mb": 70,
+      "metrics": [
+        "accuracy"
+      ],
+      "api": "datasets.load_dataset('Rowan/hellaswag', cache_dir='/workspace/data/hf')",
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base",
+      "role": "secondary"
+    }
+  ],
+  "selected_baselines": [
+    {
+      "name": "Full Fine-Tuning",
+      "source": "Standard supervised fine-tuning on all parameters",
+      "paper": "Baseline approach",
+      "pip": [
+        "transformers"
+      ],
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "LoRA",
+      "source": "peft.LoraConfig(r=16, lora_alpha=32, target_modules=['q_proj', 'v_proj'])",
+      "paper": "Hu et al., LoRA, ICLR 2022",
+      "pip": [
+        "peft"
+      ],
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    },
+    {
+      "name": "QLoRA",
+      "source": "BitsAndBytesConfig(load_in_4bit=True) + LoRA",
+      "paper": "Dettmers et al., QLoRA, NeurIPS 2023",
+      "pip": [
+        "peft",
+        "bitsandbytes"
+      ],
+      "source_domain": "llm_finetuning",
+      "origin": "knowledge_base"
+    }
+  ],
+  "required_pip": [
+    "transformers",
+    "peft",
+    "bitsandbytes"
+  ],
+  "rationale": "For a clinical insight bot focused on retrieving preoperative comorbidity information, MMLU is the most appropriate primary benchmark as it includes medical and clinical knowledge domains that directly test the model's ability to handle healthcare-related queries. HellaSwag provides secondary validation of general language understanding and reasoning, while Alpaca tests instruction-following capability critical for a retrieval/QA bot. CIFAR-10 and NAS-Bench-201 are entirely irrelevant (image classification and NAS domains). The LLM fine-tuning baselines (Full Fine-Tuning, LoRA, QLoRA) are the most relevant competing approaches for adapting a language model to clinical retrieval tasks. DARTS and Random Search are NAS methods irrelevant to this domain. The 49GB GPU budget comfortably supports QLoRA and LoRA experiments, and MMLU evaluation is fast enough to fit within the 300s time budget for inference benchmarking.",
+  "experiment_notes": "Use MMLU's medical genetics, clinical knowledge, and professional medicine subsets as the primary evaluation focus. For Alpaca, construct or filter instruction-following examples around clinical/preoperative scenarios. Evaluate all three baselines (Full Fine-Tuning, LoRA, QLoRA) on a base model such as LLaMA-2-7B or Mistral-7B. With 49GB VRAM, Full Fine-Tuning of a 7B model in 8-bit is feasible; LoRA and QLoRA will be more memory-efficient. Report accuracy on MMLU medical subsets as the primary metric, perplexity on Alpaca as secondary. Ensure retrieval augmentation (RAG) pipeline is evaluated against these fine-tuning baselines to demonstrate the clinical insight bot's advantage in comorbidity retrieval tasks.",
+  "total_filtered": 27
+}

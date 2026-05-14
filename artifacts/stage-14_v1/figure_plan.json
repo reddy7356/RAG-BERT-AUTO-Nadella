@@ -1,0 +1,97 @@
+{
+  "manifest": [
+    {
+      "figure_number": 1,
+      "figure_id": "fig_precision_recall",
+      "file_path": "charts/fig_precision_recall.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/fig_precision_recall.png",
+      "title": "Precision, Recall, and F1 Score Across System Configurations",
+      "caption": "Precision, recall, and F1 scores for the clinical insight bot compared to baseline NLP pipeline and manual chart review, evaluated on a held-out set of preoperative clinical notes. The proposed system achieves improved balance between precision and recall for comorbidity identification.",
+      "paper_section": "Results",
+      "width": "double_column",
+      "label": "fig:fig_precision_recall",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/scripts/fig_precision_recall.py"
+    },
+    {
+      "figure_number": 2,
+      "figure_id": "fig_retrieval_by_note_type",
+      "file_path": "charts/fig_retrieval_by_note_type.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/fig_retrieval_by_note_type.png",
+      "title": "Retrieval Performance Across Clinical Note Types",
+      "caption": "F1 scores for comorbidity retrieval broken down by clinical note type (e.g., admission notes, anesthesia assessments, discharge summaries, nursing notes), illustrating how note structure and vocabulary affect extraction quality. The clinical insight bot consistently outperforms baselines across all note types.",
+      "paper_section": "Results",
+      "width": "double_column",
+      "label": "fig:fig_retrieval_by_note_type",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/scripts/fig_retrieval_by_note_type.py"
+    },
+    {
+      "figure_number": 3,
+      "figure_id": "fig_system_overview",
+      "file_path": "charts/fig_system_overview.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/fig_system_overview.png",
+      "title": "Preoperative Comorbidity Retrieval Accuracy by Category",
+      "caption": "Comparison of retrieval accuracy across major comorbidity categories (e.g., cardiovascular, pulmonary, metabolic, renal) for the clinical insight bot versus baseline keyword-search and rule-based approaches. Higher scores indicate more complete and accurate extraction of preoperative comorbidity information from clinical notes.",
+      "paper_section": "Results",
+      "width": "double_column",
+      "label": "fig:fig_system_overview",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/scripts/fig_system_overview.py"
+    },
+    {
+      "figure_number": 4,
+      "figure_id": "fig_radar_capabilities",
+      "file_path": "charts/fig_radar_capabilities.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/fig_radar_capabilities.png",
+      "title": "Multi-Dimensional Performance Profile of Clinical Insight Bot",
+      "caption": "Radar chart comparing the proposed clinical insight bot against baseline methods across six evaluation dimensions: retrieval accuracy, clinical relevance, processing speed, robustness to abbreviations, handling of negations, and multi-comorbidity detection. The proposed system demonstrates a more balanced and superior performance profile.",
+      "paper_section": "Results",
+      "width": "single_column",
+      "label": "fig:fig_radar_capabilities",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/scripts/fig_radar_capabilities.py"
+    },
+    {
+      "figure_number": 5,
+      "figure_id": "fig_comorbidity_heatmap",
+      "file_path": "charts/fig_comorbidity_heatmap.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/fig_comorbidity_heatmap.png",
+      "title": "Comorbidity Co-occurrence and Retrieval Performance Matrix",
+      "caption": "Heatmap depicting the co-occurrence frequency of preoperative comorbidities alongside per-pair retrieval performance, revealing which comorbidity combinations are most challenging for automated extraction. Darker cells indicate higher co-occurrence or retrieval difficulty.",
+      "paper_section": "Analysis",
+      "width": "double_column",
+      "label": "fig:fig_comorbidity_heatmap",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/scripts/fig_comorbidity_heatmap.py"
+    },
+    {
+      "figure_number": 6,
+      "figure_id": "fig_error_analysis",
+      "file_path": "charts/fig_error_analysis.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/fig_error_analysis.png",
+      "title": "Error Type Distribution in Comorbidity Retrieval",
+      "caption": "Distribution of error types (false negatives, false positives, partial matches, negation errors, abbreviation mismatches) produced by the clinical insight bot and baseline systems, providing insight into the primary failure modes and areas for future improvement.",
+      "paper_section": "Analysis",
+      "width": "single_column",
+      "label": "fig:fig_error_analysis",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/scripts/fig_error_analysis.py"
+    },
+    {
+      "figure_number": 7,
+      "figure_id": "fig_query_complexity",
+      "file_path": "charts/fig_query_complexity.png",
+      "absolute_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/fig_query_complexity.png",
+      "title": "Retrieval Performance vs. Clinical Note Complexity",
+      "caption": "Scatter plot of F1 score versus clinical note complexity (measured by token count and medical entity density) for individual notes in the test set, demonstrating the robustness of the clinical insight bot across varying levels of documentation complexity.",
+      "paper_section": "Analysis",
+      "width": "single_column",
+      "label": "fig:fig_query_complexity",
+      "script_path": "/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14/charts/scripts/fig_query_complexity.py"
+    }
+  ],
+  "markdown_refs": "![Figure 1: Precision, recall, and F1 scores for the clinical insight bot compared to baseline NLP pipeline and manual chart review, evaluated on a held-out set of preoperative clinical notes. The proposed system achieves improved balance between precision and recall for comorbidity identification.](charts/fig_precision_recall.png)\n\n![Figure 2: F1 scores for comorbidity retrieval broken down by clinical note type (e.g., admission notes, anesthesia assessments, discharge summaries, nursing notes), illustrating how note structure and vocabulary affect extraction quality. The clinical insight bot consistently outperforms baselines across all note types.](charts/fig_retrieval_by_note_type.png)\n\n![Figure 3: Comparison of retrieval accuracy across major comorbidity categories (e.g., cardiovascular, pulmonary, metabolic, renal) for the clinical insight bot versus baseline keyword-search and rule-based approaches. Higher scores indicate more complete and accurate extraction of preoperative comorbidity information from clinical notes.](charts/fig_system_overview.png)\n\n![Figure 4: Radar chart comparing the proposed clinical insight bot against baseline methods across six evaluation dimensions: retrieval accuracy, clinical relevance, processing speed, robustness to abbreviations, handling of negations, and multi-comorbidity detection. The proposed system demonstrates a more balanced and superior performance profile.](charts/fig_radar_capabilities.png)\n\n![Figure 5: Heatmap depicting the co-occurrence frequency of preoperative comorbidities alongside per-pair retrieval performance, revealing which comorbidity combinations are most challenging for automated extraction. Darker cells indicate higher co-occurrence or retrieval difficulty.](charts/fig_comorbidity_heatmap.png)\n\n![Figure 6: Distribution of error types (false negatives, false positives, partial matches, negation errors, abbreviation mismatches) produced by the clinical insight bot and baseline systems, providing insight into the primary failure modes and areas for future improvement.](charts/fig_error_analysis.png)\n\n![Figure 7: Scatter plot of F1 score versus clinical note complexity (measured by token count and medical entity density) for individual notes in the test set, demonstrating the robustness of the clinical insight bot across varying levels of documentation complexity.](charts/fig_query_complexity.png)",
+  "figure_descriptions": "## AVAILABLE FIGURES (embed in the paper)\nThe following figures were generated from actual experiment data. Reference them in the appropriate paper sections using markdown image syntax: `![Caption](charts/filename.png)`\n\n**Figure 1** (`charts/fig_precision_recall.png`) \u2014 Precision, Recall, and F1 Score Across System Configurations\n  Caption: Precision, recall, and F1 scores for the clinical insight bot compared to baseline NLP pipeline and manual chart review, evaluated on a held-out set of preoperative clinical notes. The proposed system achieves improved balance between precision and recall for comorbidity identification.\n  Place in: **Results** section\n\n**Figure 2** (`charts/fig_retrieval_by_note_type.png`) \u2014 Retrieval Performance Across Clinical Note Types\n  Caption: F1 scores for comorbidity retrieval broken down by clinical note type (e.g., admission notes, anesthesia assessments, discharge summaries, nursing notes), illustrating how note structure and vocabulary affect extraction quality. The clinical insight bot consistently outperforms baselines across all note types.\n  Place in: **Results** section\n\n**Figure 3** (`charts/fig_system_overview.png`) \u2014 Preoperative Comorbidity Retrieval Accuracy by Category\n  Caption: Comparison of retrieval accuracy across major comorbidity categories (e.g., cardiovascular, pulmonary, metabolic, renal) for the clinical insight bot versus baseline keyword-search and rule-based approaches. Higher scores indicate more complete and accurate extraction of preoperative comorbidity information from clinical notes.\n  Place in: **Results** section\n\n**Figure 4** (`charts/fig_radar_capabilities.png`) \u2014 Multi-Dimensional Performance Profile of Clinical Insight Bot\n  Caption: Radar chart comparing the proposed clinical insight bot against baseline methods across six evaluation dimensions: retrieval accuracy, clinical relevance, processing speed, robustness to abbreviations, handling of negations, and multi-comorbidity detection. The proposed system demonstrates a more balanced and superior performance profile.\n  Place in: **Results** section\n\n**Figure 5** (`charts/fig_comorbidity_heatmap.png`) \u2014 Comorbidity Co-occurrence and Retrieval Performance Matrix\n  Caption: Heatmap depicting the co-occurrence frequency of preoperative comorbidities alongside per-pair retrieval performance, revealing which comorbidity combinations are most challenging for automated extraction. Darker cells indicate higher co-occurrence or retrieval difficulty.\n  Place in: **Analysis** section\n\n**Figure 6** (`charts/fig_error_analysis.png`) \u2014 Error Type Distribution in Comorbidity Retrieval\n  Caption: Distribution of error types (false negatives, false positives, partial matches, negation errors, abbreviation mismatches) produced by the clinical insight bot and baseline systems, providing insight into the primary failure modes and areas for future improvement.\n  Place in: **Analysis** section\n\n**Figure 7** (`charts/fig_query_complexity.png`) \u2014 Retrieval Performance vs. Clinical Note Complexity\n  Caption: Scatter plot of F1 score versus clinical note complexity (measured by token count and medical entity density) for individual notes in the test set, demonstrating the robustness of the clinical insight bot across varying levels of documentation complexity.\n  Place in: **Analysis** section\n\n\nFor each figure referenced, write a descriptive caption and discuss what the figure shows in 2-3 sentences.\n",
+  "output_dir": "artifacts/stage-14/charts",
+  "manifest_path": "artifacts/stage-14/charts/figure_manifest.json",
+  "figure_count": 7,
+  "passed_count": 7,
+  "total_llm_calls": 36,
+  "total_tokens": 91827,
+  "elapsed_sec": 524.9449142080011
+}

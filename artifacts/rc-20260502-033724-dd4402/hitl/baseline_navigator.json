@@ -1,0 +1,33 @@
+{
+  "baselines": [
+    {
+      "name": "Full Fine-Tuning",
+      "description": "",
+      "paper_url": "",
+      "code_url": "",
+      "is_standard": false,
+      "notes": "",
+      "added_by": "ai"
+    },
+    {
+      "name": "LoRA",
+      "description": "",
+      "paper_url": "",
+      "code_url": "",
+      "is_standard": false,
+      "notes": "",
+      "added_by": "ai"
+    }
+  ],
+  "benchmarks": [],
+  "metrics": [
+    "Precision at comorbidity extraction",
+    "Recall at comorbidity extraction",
+    "F1 score per comorbidity category",
+    "Mean average precision (MAP) for retrieval",
+    "Exact match accuracy against gold standard annotations",
+    "Clinical validity score assessed by board-certified anesthesiologists",
+    "Latency in seconds per patient query",
+    "Hallucination rate on unseen patient records"
+  ]
+}

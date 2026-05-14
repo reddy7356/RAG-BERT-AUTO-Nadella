@@ -1,0 +1,111 @@
+[
+  {
+    "figure_id": "fig_precision_recall_tradeoff",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Script is incomplete and contains a syntax error: 'ax.set_yli' is truncated. The code will not execute, making the figure unrenderable."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Base font size is 8pt and axis label size is 8pt, which is below the recommended minimum of 10pt for labels in publication figures. Title at 9pt is also below the recommended 12pt minimum."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Tick label sizes (7pt) and legend font size (7pt) are very small and may be difficult to read when printed at column width (3.5 inches)."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The ideal point (1.0, 1.0) is plotted as a fixed reference but lies outside the actual data range, potentially misleading readers about achievable performance. No baseline (e.g., random classifier line) is included for context."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "x-axis upper limit is set to 1.08 to show the ideal point, but y-axis limit setting is missing due to truncation. This asymmetric padding may distort the visual impression of the trade-off curve."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'viridis' colormap used for threshold encoding is perceptually uniform but the connecting dashed line uses COLORS[6] ('#BBBBBB'), which has very low contrast against a white/light grid background and may be nearly invisible in print."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The legend for 'Operating threshold' and 'Ideal point' has no explicit placement specified (no loc argument), risking overlap with data points or the AUC-PR annotation box."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "constrained_layout is used (good), but the colorbar with fraction=0.046 and pad=0.02 at a 3.5-inch figure width will compress the main axes significantly, reducing readability of the scatter plot."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No explicit grid configuration is set (e.g., ax.grid with alpha, linewidth, zorder). The fallback style may produce no grid or an overly prominent one depending on the environment."
+      }
+    ],
+    "issue_count": 9
+  },
+  {
+    "figure_id": "fig_error_analysis_heatmap",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "The script is truncated — ax.set_xticklabels() call is cut off mid-line ('rotation' keyword has no value), so the figure cannot be rendered at all. Tick labels, axis labels, title, and savefig() are all missing."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "No ax.set_xlabel() or ax.set_ylabel() calls are present in the visible code. A confusion matrix requires 'Predicted Label' and 'Actual Label' axis labels for interpretability."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "No ax.set_title() call is present. The chart title described in the caption ('Confusion Heatmap: Predicted vs. Actual Comorbidity Labels') is never applied to the figure."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "No plt.savefig() or fig.savefig() call is present. The figure is never written to disk despite savefig.dpi and savefig.bbox being configured in rcParams."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Figure size is 7.0 x 3.0 inches for a 7x7 confusion matrix. This produces severely non-square cells, making the heatmap visually distorted and cell annotations difficult to read. A square or near-square figure (e.g., 7x6.5) is required."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Cell annotation font size is 9pt and colorbar label is 9pt. When printed at column width these may become illegible. Recommend 10pt minimum for annotations and 10pt for colorbar label."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The Blues colormap is sequential and not perceptually optimised for confusion matrices. Off-diagonal errors near zero are nearly invisible. Consider 'YlOrRd' or a diverging map, or ensure vmin is set to a non-zero floor to improve contrast for small error values."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "x-axis tick label rotation value is missing (code truncated). For 7 class labels, a rotation of 45 degrees with ha='right' is needed to prevent overlap; without it labels will collide."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "COLORS, LINE_STYLES, and MARKERS are defined but never used in this heatmap script. This adds dead code and suggests the template was not cleaned up before use."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "colorbar fraction=0.035 is very narrow relative to a 7x3 figure and may render as an extremely thin, hard-to-read strip. A fraction of 0.046 or higher is recommended for this figure size."
+      }
+    ],
+    "issue_count": 10
+  }
+]

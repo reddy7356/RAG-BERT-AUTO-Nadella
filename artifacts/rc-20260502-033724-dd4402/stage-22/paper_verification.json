@@ -1,0 +1,207 @@
+{
+  "passed": false,
+  "severity": "REJECT",
+  "total_checked": 140,
+  "total_verified": 117,
+  "strict_violations": 5,
+  "lenient_violations": 18,
+  "fabrication_rate": 0.1643,
+  "unverified_numbers": [
+    {
+      "value": 2.1,
+      "line": 29,
+      "section": "(preamble)",
+      "in_table": false
+    },
+    {
+      "value": 30.0,
+      "line": 97,
+      "section": "Problem Formulation",
+      "in_table": false
+    },
+    {
+      "value": 0.85,
+      "line": 105,
+      "section": "Problem Formulation",
+      "in_table": false
+    },
+    {
+      "value": 0.65,
+      "line": 135,
+      "section": "Stage 3 \u2014 ClinicalBERT Re-Ranking and Span Extraction",
+      "in_table": false
+    },
+    {
+      "value": 0.85,
+      "line": 135,
+      "section": "Stage 3 \u2014 ClinicalBERT Re-Ranking and Span Extraction",
+      "in_table": false
+    },
+    {
+      "value": 0.65,
+      "line": 173,
+      "section": "Hyperparameters and Implementation",
+      "in_table": false
+    },
+    {
+      "value": 30.0,
+      "line": 204,
+      "section": "Dataset and Evaluation Protocol",
+      "in_table": false
+    },
+    {
+      "value": 30.0,
+      "line": 204,
+      "section": "Dataset and Evaluation Protocol",
+      "in_table": false
+    },
+    {
+      "value": 2018.0,
+      "line": 206,
+      "section": "Dataset and Evaluation Protocol",
+      "in_table": false
+    },
+    {
+      "value": 2018.0,
+      "line": 206,
+      "section": "Dataset and Evaluation Protocol",
+      "in_table": false
+    },
+    {
+      "value": -2019.0,
+      "line": 206,
+      "section": "Dataset and Evaluation Protocol",
+      "in_table": false
+    },
+    {
+      "value": 2020.0,
+      "line": 206,
+      "section": "Dataset and Evaluation Protocol",
+      "in_table": false
+    },
+    {
+      "value": -2022.0,
+      "line": 206,
+      "section": "Dataset and Evaluation Protocol",
+      "in_table": false
+    },
+    {
+      "value": 3.5,
+      "line": 206,
+      "section": "Dataset and Evaluation Protocol",
+      "in_table": false
+    },
+    {
+      "value": 17.0,
+      "line": 218,
+      "section": "Evaluation Metrics",
+      "in_table": false
+    },
+    {
+      "value": 95.0,
+      "line": 218,
+      "section": "Evaluation Metrics",
+      "in_table": false
+    },
+    {
+      "value": 6.0,
+      "line": 237,
+      "section": "Evaluation Metrics",
+      "in_table": false
+    },
+    {
+      "value": 7.0,
+      "line": 244,
+      "section": "Evaluation Metrics",
+      "in_table": false
+    },
+    {
+      "value": 10.6,
+      "line": 256,
+      "section": "Main Results",
+      "in_table": false
+    },
+    {
+      "value": 0.55,
+      "line": 293,
+      "section": "Method Equivalence and Completeness Ceiling Analysis",
+      "in_table": false
+    }
+  ],
+  "fabricated_conditions": [
+    {
+      "name": "Hyperparameter",
+      "line": 166
+    },
+    {
+      "name": "Bi-encoder learning rate",
+      "line": 168
+    },
+    {
+      "name": "Cross-encoder learning rate",
+      "line": 169
+    },
+    {
+      "name": "Bi-encoder batch size",
+      "line": 170
+    },
+    {
+      "name": "Cross-encoder batch size",
+      "line": 171
+    },
+    {
+      "name": "Retrieval top-$k$",
+      "line": 172
+    },
+    {
+      "name": "Re-ranking threshold $\\theta$",
+      "line": 173
+    },
+    {
+      "name": "Hallucination threshold $\\phi$",
+      "line": 174
+    },
+    {
+      "name": "Min chunk size (tokens)",
+      "line": 175
+    },
+    {
+      "name": "Max chunk size (tokens)",
+      "line": 176
+    },
+    {
+      "name": "Boundary expansion limit (tokens)",
+      "line": 177
+    },
+    {
+      "name": "Bi-encoder training epochs",
+      "line": 178
+    },
+    {
+      "name": "Cross-encoder training epochs",
+      "line": 179
+    },
+    {
+      "name": "LR warmup fraction",
+      "line": 180
+    },
+    {
+      "name": "FAISS index type",
+      "line": 181
+    },
+    {
+      "name": "Rule-Based",
+      "line": 268
+    },
+    {
+      "name": "TF-IDF",
+      "line": 270
+    },
+    {
+      "name": "Hybrid (BM25 + TF-IDF)",
+      "line": 271
+    }
+  ],
+  "config_warnings": [],
+  "summary": "severity=REJECT; checked=140, verified=117, unverified=23; strict_violations=5; fabricated_conditions=['Hyperparameter', 'Bi-encoder learning rate', 'Cross-encoder learning rate']"
+}

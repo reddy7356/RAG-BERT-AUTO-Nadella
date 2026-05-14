@@ -1,0 +1,172 @@
+{
+  "topic": "Build a production Flask RAG server on port 5557 using ClinicalBERT embeddings and Neon PostgreSQL pgvector. Implement POST /api/medical_query, GET /api/health, GET /api/system_stats endpoints for preoperative comorbidity retrieval from MIMIC-III cases.",
+  "web_results_count": 20,
+  "scholar_papers_count": 0,
+  "crawled_pages_count": 2,
+  "pdf_extractions_count": 0,
+  "has_search_answer": false,
+  "elapsed_seconds": 10.648243541989359,
+  "web_results": [
+    {
+      "title": "GitHub - kiraxkoro/flask_rag_app",
+      "url": "https://github.com/kiraxkoro/flask_rag_app",
+      "snippet": "A lightweight Retrieval-Augmented Generation (RAG) server built with Flask and LangChain, containerized with Docker for easy deployment. \ud83d\udcc2 Project Structure flask_rag_app/ \u2502\u2500\u2500 app.py # Flask entrypoint \u2502\u2500\u2500 requirements.txt # Dependencies \u2502\u2500\u2500 Dockerfile # Docker build file ...",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Building a Local AI-Powered Document Intelligence Server with Flask ...",
+      "url": "https://medium.com/@aravinthc18/building-a-local-ai-powered-document-intelligence-server-with-flask-ollama-rag-19b69625b537",
+      "snippet": "Building a Local AI-Powered Document Intelligence Server with Flask, Ollama &amp; RAG From PDFs to Intelligence \u2014 all running locally. \ud83e\udde0\ud83d\udcbb In a world dominated by cloud-based AI services, I ...",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Deploying a Production-Ready RAG Server: A Comprehensive Guide with ...",
+      "url": "https://levelup.gitconnected.com/deploying-a-production-ready-rag-server-a-comprehensive-guide-with-llamaindex-dbe57cc960df",
+      "snippet": "Our Manual managed server Fortunately, building a server from scratch is not necessary. In 2024, numerous providers offer a wide range of production-ready configurations. For this series, we&#x27;ve chosen Heroku. Why Heroku over other options? Well, it&#x27;s simple to use and provides a solid, well-managed platform. Additionally, Heroku offers a plethora of plugins with seamless integration ...",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Deploy to Production \u2014 Flask Documentation (3.1.x)",
+      "url": "https://flask.palletsprojects.com/en/stable/tutorial/deploy/",
+      "snippet": "Deploy to Production This part of the tutorial assumes you have a server that you want to deploy your application to. It gives an overview of how to create the distribution file and install it, but won&#x27;t go into specifics about what server or software to use.",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Building a Local RAG System Using Ollama, Flask &amp; ChromaDB",
+      "url": "https://python.plainenglish.io/building-a-local-rag-system-using-ollama-flask-chromadb-8019bf4531ee",
+      "snippet": "Building a Local RAG System Using Ollama, Flask &amp; ChromaDB Create your own offline &quot;chat with PDF&quot; AI \u2014 Fully Private, Fast &amp; Easy to Build Why Build a Local RAG System The rise of open-source \u2026",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "How to Build a Production-Ready Flask Application | Best Practices",
+      "url": "https://codezup.com/building-a-production-ready-flask-application-best-practices/",
+      "snippet": "Learn how to build a production-ready Flask application with best practices, patterns, and actionable steps for scalability and efficiency.",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Flask Semantic Search: RAG in 15 Minutes | Kite Metric",
+      "url": "https://kitemetric.com/blogs/flask-semantic-search-build-a-rag-system-in-15-minutes",
+      "snippet": "Flask Semantic Search: Build a RAG System in 15 Minutes Build a powerful Retrieval-Augmented Generation (RAG) system using Flask and Enferno in just 15 minutes! This tutorial covers semantic search, vector embeddings, and a user-friendly interface. Get started now!",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Build a Production-Ready RAG System Over Your Own Documents in 2026 - A ...",
+      "url": "https://dev.to/dharshan_a_23835c7dc05682/build-a-production-ready-rag-system-over-your-own-documents-in-2026-a-practical-tutorial-4hd0",
+      "snippet": "In 2026, if your RAG system hallucinates on important queries, returns irrelevant chunks, or costs a fortune to run, it won&#x27;t survive production. This tutorial walks you through building a reliable, evaluable, and scalable RAG pipeline that you can actually put behind an API or in a product.",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Local RAG From Scratch - Towards Data Science",
+      "url": "https://towardsdatascience.com/local-rag-from-scratch-3afc6d3dea08/",
+      "snippet": "In this article, I will guide you through the process of developing a RAG system from the ground up. I will also take it a step further, and we will create a containerized flask API.",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Implementing RAG Locally: End-to-End Tutorial - ML Journey",
+      "url": "https://mljourney.com/implementing-rag-locally-end-to-end-tutorial/",
+      "snippet": "Complete end-to-end tutorial for implementing RAG locally from scratch. Build a production-ready system with document processing...",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Health - Get - REST API (Azure DevOps Status) | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/rest/api/azure/devops/status/health/get?view=azure-devops-rest-7.1",
+      "snippet": "Queries status information for the service all-up, or scoped to a particular service and/or geography",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Google Health API | Google for Developers",
+      "url": "https://developers.google.com/health/reference/rest",
+      "snippet": "The Google Health API lets you view and manage health and fitness metrics and measurement data. Service: health.googleapis.com To call this service, we recommend that you use the Google-provided client libraries. If your application needs to use your own libraries to call this service, use the following information when you make the API requests. Discovery document A Discovery Document is a ...",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Health - Public APIs",
+      "url": "https://publicapis.io/category/health",
+      "snippet": "Explore 21+ Health APIs. Find free public REST APIs with docs, pricing, and code examples for health development.",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Welcome - AWS Health",
+      "url": "https://docs.aws.amazon.com/health/latest/APIReference/Welcome.html",
+      "snippet": "The AWS Health API provides access to the AWS Health information that appears in the AWS Health Dashboard . You can use the API operations to get information about events that might affect your AWS services and resources.",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Health (health) :: Spring Boot",
+      "url": "https://docs.spring.io/spring-boot/api/rest/actuator/health.html",
+      "snippet": "To retrieve the health of the application, make a GET request to /actuator/health, as shown in the following curl-based example:",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "FastAPI Health Check Endpoint Example: Python Code &amp; Best Practices ...",
+      "url": "https://www.index.dev/blog/how-to-implement-health-check-in-python",
+      "snippet": "The /health endpoint in this example performs database and external API checks. If each service is up and running, it provides a JSON answer. FastAPI Health Check FastAPI is a fantastic option for large-scale applications with numerous concurrent requests since it provides an asynchronous alternative to Flask.",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "API Health Check",
+      "url": "https://apihealthcheck.io/",
+      "snippet": "You can use the api_key and session_token in subsequent calls within the Authorization header. Keep in mind your email will need to be verified before creating multi-regional health checks. Creating multi-regional health check Once registered, you can set up a multi-region health check for your API. The following curl command shows how to do this:",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Get started | Google Health API | Google for Developers",
+      "url": "https://developers.google.com/health/get-started",
+      "snippet": "Get access to community forums and our public Issue Tracker on the Support page. Google Health API Parity Tool: Use this tool to compare endpoints and functionality between the Fitbit Web API and the Google Health API. It also features a context file you can use directly with an LLM, or as part of an Agents.md file in your preferred AI tool.",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Health Check APIs - Databrain",
+      "url": "https://docs.usedatabrain.com/developer-docs/helpers/api-reference/health-check",
+      "snippet": "Health check endpoints for monitoring and orchestrator probes. GET /health/live confirms the process is running. GET /health/ready verifies dependencies (Hasura, Keycloak, Postgres) are reachable. Both work for self-hosted and cloud deployments.",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    },
+    {
+      "title": "Top 26 Health APIs For Developers - Public APIs",
+      "url": "https://publicapis.dev/category/health",
+      "snippet": "A community-made collection of public APIs about health. Find these and many other great resources for your projects.",
+      "content": "",
+      "score": 0.0,
+      "source": "duckduckgo"
+    }
+  ],
+  "scholar_papers": []
+}

@@ -1,0 +1,13 @@
+{
+  "code_complexity_warnings": [
+    "[main.py] Code has no function definitions \u2014 research experiments should be structured with reusable functions",
+    "[config.py] Code has no function definitions \u2014 research experiments should be structured with reusable functions",
+    "[main.py] Class 'Config' has only 0 non-dunder method(s) \u2014 algorithm classes should have at least __init__ + one core method (forward/train_step/predict)",
+    "[config.py] Class 'Config' has only 0 non-dunder method(s) \u2014 algorithm classes should have at least __init__ + one core method (forward/train_step/predict)",
+    "[retrieval.py] Class 'DenseRetriever' has only 1 non-dunder method(s) \u2014 algorithm classes should have at least __init__ + one core method (forward/train_step/predict)",
+    "Class 'Config' is defined in multiple files (config.py, main.py). Keep each algorithm/helper class in one canonical module and import it elsewhere instead of duplicating the definition.",
+    "[config.py] Filename shadows stdlib/pip package 'config'. Rename to e.g. 'config_config.py' or 'experiment_config.py' to avoid import collisions at runtime.",
+    "[models.py:41] Hardcoded RandomState seed inside a loop/function may produce identical results across calls \u2014 pass seed as parameter",
+    "[REPAIR] Deep repair fixed 1/1 critical issues"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "requirements": "",
+  "benchmark_names": [
+    "MMLU",
+    "HellaSwag",
+    "Alpaca"
+  ],
+  "baseline_names": [
+    "Full Fine-Tuning",
+    "LoRA",
+    "QLoRA"
+  ]
+}

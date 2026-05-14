@@ -1,0 +1,121 @@
+{
+  "decisions": [
+    {
+      "section": "Method",
+      "figure_type": "pipeline_overview",
+      "backend": "image",
+      "description": "End-to-end pipeline of the Clinical Insight Bot showing: (1) EHR data ingestion from multiple sources (structured ICD codes, clinical notes, medication records), (2) document chunking and embedding into FAISS vector store, (3) RAG-augmented LLM retrieval layer (Llama-3/Mistral-7B), (4) dual output paths: comorbidity presence extraction and documentation gap detection, (5) confidence-tiered output formats (A: simple summary, B: source-attributed, C: discordance-surfacing), and (6) clinician interface. Arrows show data flow; color-coded boxes distinguish retrieval vs. generation components.",
+      "priority": 1
+    },
+    {
+      "section": "Method",
+      "figure_type": "concept_illustration",
+      "backend": "image",
+      "description": "Conceptual diagram illustrating the 'documentation gap detection' mechanism vs. standard 'comorbidity presence extraction'. Left panel shows traditional extraction: LLM scans EHR and flags present comorbidities. Right panel shows gap detection: a subpopulation-calibrated expected documentation checklist (derived from ACC/AHA and AGS guidelines) is overlaid on the EHR; missing expected elements are highlighted in red as clinical risk signals. A central legend shows the three comorbidity domains: ICD-coded/medication-linked (high EHR coverage), functional/behavioral (low EHR coverage), and patient-reported (near-zero EHR coverage).",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart comparing F1 scores of RAG-augmented LLM retrieval against two gold standards: (A) clinician-adjudicated EHR review and (B) structured patient interview. X-axis shows comorbidity domains: ICD-coded, medication-linked, specialist-documented, functional status, substance use, medication adherence. Two bar groups per domain (gold standard A in blue, gold standard B in orange). A horizontal dashed red line marks F1=0.75 (clinical utility threshold). The chart visually demonstrates the completeness ceiling hypothesis: high F1 against EHR gold standard, substantially lower F1 against interview gold standard, with the gap largest in functional/behavioral domains.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart showing sensitivity for CFS >= 5 (high-risk frailty) across three conditions: (1) presence-extraction baseline, (2) gap-detection with subpopulation calibration, (3) gap-detection without calibration. X-axis shows three patient age subgroups: <60, 60-69, >=70. Y-axis is sensitivity (0 to 1). Error bars show 95% CI. A secondary panel shows the confound test results: sensitivity in clinically-motivated gap condition vs. random-removal condition, demonstrating specificity of the gap-detection signal.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "line_chart",
+      "backend": "code",
+      "description": "Line chart showing comorbidity identification recall (y-axis, 0-1) across three output format conditions (Format A: confidence-tiered, Format B: source-attributed, Format C: discordance-surfacing) on the x-axis, with two lines: deliberative condition (unlimited time, solid line) and time-pressured condition (90-second limit, dashed line). Markers show mean recall; shaded bands show 95% CI. A secondary subplot shows Brier scores for trust calibration under each condition and time pressure combination. The chart tests the inverse-U relationship between explanation richness and decision quality.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "scatter_plot",
+      "backend": "code",
+      "description": "Scatter plot showing the relationship between EHR structural entropy (x-axis: Shannon entropy of ICD code temporal distribution, higher = more fragmented) and EHR-interview concordance score (y-axis: concordance of bot-retrieved comorbidity profile with structured interview gold standard, 0-1). Each point represents one patient (n=300), colored by care fragmentation tier (green: single institution, yellow: 2 EHR systems, red: >=3 EHR systems). A fitted regression line with 95% CI band is overlaid. Horizontal dashed line marks concordance=0.80 threshold. Demonstrates the predictability of the completeness ceiling from structural EHR features.",
+      "priority": 2
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Side-by-side bar chart illustrating the automation complacency effect (Hypothesis 4). X-axis shows two patient subpopulations: low-risk (age <65, <=2 chronic conditions, continuous EHR) and high-risk (age >=70, >=3 chronic conditions, fragmented EHR). Y-axis shows missed comorbidity rate (%). Three bars per subpopulation: no-bot control (gray), bot-augmented without mitigation prompt (red), bot-augmented with mandatory patient-reported outcome prompt (green). Error bars show 95% CI. Demonstrates net-negative effect in high-risk subpopulation and mitigation effectiveness.",
+      "priority": 2
+    },
+    {
+      "section": "Method",
+      "figure_type": "heatmap",
+      "backend": "code",
+      "description": "Heatmap showing expected documentation coverage by patient subpopulation and comorbidity domain, derived from ACC/AHA and AGS clinical guidelines. Rows represent patient subpopulation strata (age x chronic condition count: e.g., age<60/<=2 conditions, age<60/3+ conditions, age 60-69/<=2 conditions, etc.). Columns represent comorbidity domains (cardiac, pulmonary, renal, functional status, cognitive, substance use, medication adherence, nutritional status). Cell color intensity represents expected documentation probability (0=rarely documented to 1=always expected). This is the subpopulation-calibrated checklist used for gap detection, showing which absences are clinically meaningful vs. expected.",
+      "priority": 2
+    }
+  ],
+  "code_figures": [
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart comparing F1 scores of RAG-augmented LLM retrieval against two gold standards: (A) clinician-adjudicated EHR review and (B) structured patient interview. X-axis shows comorbidity domains: ICD-coded, medication-linked, specialist-documented, functional status, substance use, medication adherence. Two bar groups per domain (gold standard A in blue, gold standard B in orange). A horizontal dashed red line marks F1=0.75 (clinical utility threshold). The chart visually demonstrates the completeness ceiling hypothesis: high F1 against EHR gold standard, substantially lower F1 against interview gold standard, with the gap largest in functional/behavioral domains.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Grouped bar chart showing sensitivity for CFS >= 5 (high-risk frailty) across three conditions: (1) presence-extraction baseline, (2) gap-detection with subpopulation calibration, (3) gap-detection without calibration. X-axis shows three patient age subgroups: <60, 60-69, >=70. Y-axis is sensitivity (0 to 1). Error bars show 95% CI. A secondary panel shows the confound test results: sensitivity in clinically-motivated gap condition vs. random-removal condition, demonstrating specificity of the gap-detection signal.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "line_chart",
+      "backend": "code",
+      "description": "Line chart showing comorbidity identification recall (y-axis, 0-1) across three output format conditions (Format A: confidence-tiered, Format B: source-attributed, Format C: discordance-surfacing) on the x-axis, with two lines: deliberative condition (unlimited time, solid line) and time-pressured condition (90-second limit, dashed line). Markers show mean recall; shaded bands show 95% CI. A secondary subplot shows Brier scores for trust calibration under each condition and time pressure combination. The chart tests the inverse-U relationship between explanation richness and decision quality.",
+      "priority": 1
+    },
+    {
+      "section": "Results",
+      "figure_type": "scatter_plot",
+      "backend": "code",
+      "description": "Scatter plot showing the relationship between EHR structural entropy (x-axis: Shannon entropy of ICD code temporal distribution, higher = more fragmented) and EHR-interview concordance score (y-axis: concordance of bot-retrieved comorbidity profile with structured interview gold standard, 0-1). Each point represents one patient (n=300), colored by care fragmentation tier (green: single institution, yellow: 2 EHR systems, red: >=3 EHR systems). A fitted regression line with 95% CI band is overlaid. Horizontal dashed line marks concordance=0.80 threshold. Demonstrates the predictability of the completeness ceiling from structural EHR features.",
+      "priority": 2
+    },
+    {
+      "section": "Results",
+      "figure_type": "bar_comparison",
+      "backend": "code",
+      "description": "Side-by-side bar chart illustrating the automation complacency effect (Hypothesis 4). X-axis shows two patient subpopulations: low-risk (age <65, <=2 chronic conditions, continuous EHR) and high-risk (age >=70, >=3 chronic conditions, fragmented EHR). Y-axis shows missed comorbidity rate (%). Three bars per subpopulation: no-bot control (gray), bot-augmented without mitigation prompt (red), bot-augmented with mandatory patient-reported outcome prompt (green). Error bars show 95% CI. Demonstrates net-negative effect in high-risk subpopulation and mitigation effectiveness.",
+      "priority": 2
+    },
+    {
+      "section": "Method",
+      "figure_type": "heatmap",
+      "backend": "code",
+      "description": "Heatmap showing expected documentation coverage by patient subpopulation and comorbidity domain, derived from ACC/AHA and AGS clinical guidelines. Rows represent patient subpopulation strata (age x chronic condition count: e.g., age<60/<=2 conditions, age<60/3+ conditions, age 60-69/<=2 conditions, etc.). Columns represent comorbidity domains (cardiac, pulmonary, renal, functional status, cognitive, substance use, medication adherence, nutritional status). Cell color intensity represents expected documentation probability (0=rarely documented to 1=always expected). This is the subpopulation-calibrated checklist used for gap detection, showing which absences are clinically meaningful vs. expected.",
+      "priority": 2
+    }
+  ],
+  "image_figures": [
+    {
+      "section": "Method",
+      "figure_type": "pipeline_overview",
+      "backend": "image",
+      "description": "End-to-end pipeline of the Clinical Insight Bot showing: (1) EHR data ingestion from multiple sources (structured ICD codes, clinical notes, medication records), (2) document chunking and embedding into FAISS vector store, (3) RAG-augmented LLM retrieval layer (Llama-3/Mistral-7B), (4) dual output paths: comorbidity presence extraction and documentation gap detection, (5) confidence-tiered output formats (A: simple summary, B: source-attributed, C: discordance-surfacing), and (6) clinician interface. Arrows show data flow; color-coded boxes distinguish retrieval vs. generation components.",
+      "priority": 1
+    },
+    {
+      "section": "Method",
+      "figure_type": "concept_illustration",
+      "backend": "image",
+      "description": "Conceptual diagram illustrating the 'documentation gap detection' mechanism vs. standard 'comorbidity presence extraction'. Left panel shows traditional extraction: LLM scans EHR and flags present comorbidities. Right panel shows gap detection: a subpopulation-calibrated expected documentation checklist (derived from ACC/AHA and AGS guidelines) is overlaid on the EHR; missing expected elements are highlighted in red as clinical risk signals. A central legend shows the three comorbidity domains: ICD-coded/medication-linked (high EHR coverage), functional/behavioral (low EHR coverage), and patient-reported (near-zero EHR coverage).",
+      "priority": 1
+    }
+  ],
+  "total": 8
+}

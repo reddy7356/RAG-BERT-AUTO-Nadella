@@ -1,0 +1,130 @@
+{
+  "generated": "2026-05-03T23:53:47+00:00",
+  "mode": "sandbox",
+  "metric_key": "primary_metric",
+  "metric_direction": "minimize",
+  "max_iterations_requested": 5,
+  "max_iterations_executed": 5,
+  "baseline_metric": null,
+  "project_files": [
+    "config.py",
+    "data.py",
+    "data_generator.py",
+    "evaluate.py",
+    "main.py",
+    "models.py",
+    "retrieval.py"
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "version_dir": "experiment_v1/",
+      "files": [
+        "config.py",
+        "data.py",
+        "data_generator.py",
+        "evaluate.py",
+        "main.py",
+        "models.py",
+        "retrieval.py",
+        "corpus_builder.py",
+        "tfidf_engine.py",
+        "conditions.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation passed.",
+      "repaired": false,
+      "metric": null,
+      "improved": false,
+      "sandbox": {
+        "returncode": 1,
+        "metrics": {},
+        "elapsed_sec": 0.011488084001030074,
+        "timed_out": false,
+        "stderr": "Traceback (most recent call last):\n  File \"/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-13/refine_sandbox_v1/_project_1/main.py\", line 55, in <module>\n    run_experiment()\n    ^^^^^^^^^^^^^^\nNameError: name 'run_experiment' is not defined\n",
+        "stdout": ""
+      },
+      "runtime_issues": "## Runtime Issues Detected\n\nThe experiment code ran but produced problematic results. Fix the ROOT CAUSE of these issues in the code:\n\n- Runtime warnings/errors from stderr:\nTraceback (most recent call last):\nNameError: name 'run_experiment' is not defined",
+      "sandbox_after_fix": {
+        "returncode": 1,
+        "metrics": {},
+        "elapsed_sec": 0.03127200000017183,
+        "timed_out": false
+      },
+      "runtime_repaired": true
+    },
+    {
+      "iteration": 2,
+      "version_dir": "experiment_v2/",
+      "files": [
+        "config.py",
+        "data.py",
+        "data_generator.py",
+        "evaluate.py",
+        "main.py",
+        "models.py",
+        "retrieval.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation passed.",
+      "repaired": false,
+      "metric": null,
+      "improved": false,
+      "sandbox": {
+        "returncode": 1,
+        "metrics": {},
+        "elapsed_sec": 0.811340416999883,
+        "timed_out": false,
+        "stderr": "Traceback (most recent call last):\n  File \"/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-13/refine_sandbox_v2/_project_1/main.py\", line 86, in <module>\n    run_experiment()\n    ^^^^^^^^^^^^^^\nNameError: name 'run_experiment' is not defined\n",
+        "stdout": ""
+      },
+      "runtime_issues": "## Runtime Issues Detected\n\nThe experiment code ran but produced problematic results. Fix the ROOT CAUSE of these issues in the code:\n\n- Runtime warnings/errors from stderr:\nTraceback (most recent call last):\nNameError: name 'run_experiment' is not defined",
+      "sandbox_after_fix": {
+        "returncode": 1,
+        "metrics": {},
+        "elapsed_sec": 0.02747016599823837,
+        "timed_out": false
+      },
+      "runtime_repaired": true
+    },
+    {
+      "iteration": 3,
+      "version_dir": "experiment_v3/",
+      "files": [
+        "config.py",
+        "data.py",
+        "data_generator.py",
+        "evaluate.py",
+        "main.py",
+        "models.py",
+        "retrieval.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation passed.",
+      "repaired": false,
+      "metric": null,
+      "improved": false,
+      "sandbox": {
+        "returncode": 1,
+        "metrics": {},
+        "elapsed_sec": 0.8036818750006205,
+        "timed_out": false,
+        "stderr": "Traceback (most recent call last):\n  File \"/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-13/refine_sandbox_v3/_project_1/main.py\", line 75, in <module>\n    run_experiment()\n    ^^^^^^^^^^^^^^\nNameError: name 'run_experiment' is not defined\n",
+        "stdout": ""
+      },
+      "runtime_issues": "## Runtime Issues Detected\n\nThe experiment code ran but produced problematic results. Fix the ROOT CAUSE of these issues in the code:\n\n- Runtime warnings/errors from stderr:\nTraceback (most recent call last):\nNameError: name 'run_experiment' is not defined",
+      "sandbox_after_fix": {
+        "returncode": 1,
+        "metrics": {},
+        "elapsed_sec": 1.2748731249994307,
+        "timed_out": false
+      },
+      "runtime_repaired": true
+    }
+  ],
+  "converged": false,
+  "stop_reason": "consecutive_no_metrics",
+  "best_metric": null,
+  "best_version": "experiment/",
+  "final_version": "experiment_final/"
+}

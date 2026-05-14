@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "errors": [
+    "data_loader: SyntaxError at line 412: '(' was never closed"
+  ],
+  "warnings": [],
+  "severity": "error",
+  "llm_review": {},
+  "suggestions": []
+}

@@ -1,0 +1,34 @@
+{
+  "baselines": [
+    {
+      "name": "Full Fine-Tuning",
+      "description": "",
+      "paper_url": "",
+      "code_url": "",
+      "is_standard": false,
+      "notes": "",
+      "added_by": "ai"
+    },
+    {
+      "name": "LoRA",
+      "description": "",
+      "paper_url": "",
+      "code_url": "",
+      "is_standard": false,
+      "notes": "",
+      "added_by": "ai"
+    }
+  ],
+  "benchmarks": [],
+  "metrics": [
+    "Retrieval Recall@k (k=5,10) for relevant comorbidity cases from MIMIC-III corpus",
+    "Mean Reciprocal Rank (MRR) for preoperative comorbidity document ranking",
+    "API endpoint P50 and P95 latency in milliseconds under simulated clinical load",
+    "Comorbidity identification F1 score compared to ICD-9 ground truth labels",
+    "PostgreSQL pgvector query throughput in queries-per-second on Neon serverless",
+    "ClinicalBERT embedding inference latency on CPU vs GPU in milliseconds per note",
+    "System uptime and availability percentage across 30-day production deployment",
+    "Redis cache hit rate percentage for repeated comorbidity query patterns",
+    "NDCG@10 for ranked retrieval of preoperative risk factor documentation"
+  ]
+}

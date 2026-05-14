@@ -1,0 +1,33 @@
+{
+  "stage_id": "14-result_analysis",
+  "run_id": "rc-20260503-231132-dd4402",
+  "status": "done",
+  "decision": "proceed",
+  "output_artifacts": [
+    "analysis.md",
+    "experiment_summary.json",
+    "results_table.tex",
+    "charts/fig_main_results.png",
+    "charts/fig_f1_accuracy_comparison.png",
+    "charts/fig_metric_radar.png",
+    "charts/fig_precision_recall_tradeoff.png",
+    "charts/fig_precision_recall_per_class.png",
+    "charts/fig_violin_metric_distribution.png",
+    "charts/fig_error_analysis_heatmap.png"
+  ],
+  "evidence_refs": [
+    "stage-14/analysis.md",
+    "stage-14/experiment_summary.json",
+    "stage-14/results_table.tex",
+    "stage-14/charts/fig_main_results.png",
+    "stage-14/charts/fig_f1_accuracy_comparison.png",
+    "stage-14/charts/fig_metric_radar.png",
+    "stage-14/charts/fig_precision_recall_tradeoff.png",
+    "stage-14/charts/fig_precision_recall_per_class.png",
+    "stage-14/charts/fig_violin_metric_distribution.png",
+    "stage-14/charts/fig_error_analysis_heatmap.png"
+  ],
+  "error": null,
+  "ts": "2026-05-04T01:30:02+00:00",
+  "next_stage": 15
+}

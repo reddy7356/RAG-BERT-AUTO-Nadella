@@ -1,0 +1,14 @@
+{
+  "real_search": true,
+  "queries_used": [
+    "clinical insight bot to retrieve preoperative comorbidity",
+    "clinical insight",
+    "insight retrieve",
+    "retrieve preoperative",
+    "preoperative comorbidity"
+  ],
+  "year_min": 2020,
+  "total_candidates": 473,
+  "bibtex_entries": 473,
+  "ts": "2026-05-02T03:44:37+00:00"
+}

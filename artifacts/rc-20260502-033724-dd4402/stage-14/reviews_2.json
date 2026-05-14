@@ -1,0 +1,205 @@
+[
+  {
+    "figure_id": "fig_method_comparison",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No explicit legend placement specified (e.g., loc='upper left' or bbox_to_anchor). The legend is not added via ax.legend(), so it relies on implicit rendering which may overlap data bars, particularly over the lower-scoring baseline methods."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure height of 3.0 inches is quite compact. With value labels above bars reaching ~0.90+ and the y-axis limit at 1.05, text annotations may appear cramped or clipped when rendered at 300 DPI in a two-column IEEE format."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'Proposed' annotation is placed at a fixed y=0.92, which is below the actual bar heights for the Clinical Insight Bot (0.85–0.87). This could cause the annotation to overlap with bar value labels, reducing readability."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The fallback style chain uses 'seaborn-v0_8-whitegrid' which may not be available in all matplotlib versions. A bare except with 'pass' silently falls back to default matplotlib style, potentially producing inconsistent appearance across environments."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Only 3 of the 7 defined colorblind-safe colors are used. While the chosen colors (#4477AA, #EE6677, #228833) are from a safe palette, the unused definitions add dead code. More importantly, no hatching patterns are used as a secondary differentiator for black-and-white printing."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "ax.legend() is never called. The legend for Precision, Recall, and F1-Score metrics is completely absent from the figure, making the grouped bars uninterpretable without external context."
+      }
+    ],
+    "issue_count": 6
+  },
+  {
+    "figure_id": "fig_risk_stratification",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Script has a syntax error on the last line: ax.set_aspect('equal is missing the closing quote and parenthesis. The script will not execute at all."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "No plt.savefig() or fig.savefig() call is present. The figure is never written to disk, making the script non-functional for producing output."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "R² is computed incorrectly. SS_tot should use the residuals from the mean of the *dependent* variable (bot_scores), but the formula used computes SS_tot relative to the mean of bot_scores while SS_res uses clinician_scores as the reference. For a regression R², SS_tot = sum((bot_scores - mean(bot_scores))^2) is correct, but SS_res = sum((bot_scores - clinician_scores)^2) conflates prediction error with regression residuals. R² should be computed from the linear fit residuals, not the identity-line residuals."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure size of 3.5x3.0 inches is very small. With 10 tick labels on both axes and a legend, elements may become cramped or overlap when rendered at 300 DPI."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend is placed at 'lower right', but data points extend to score 10 on both axes, meaning the legend may overlap scatter points in the high-score region."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No explicit grid is enabled (ax.grid(...)). If the fallback style does not include a grid, the plot will lack reference lines that aid reading values on a 1–10 scale."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The primary style 'science'/'ieee' requires the SciencePlots package which may not be installed. The fallback 'seaborn-v0_8-whitegrid' may also fail in older matplotlib versions, silently reverting to default styling and producing inconsistent output across environments."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "ax.set_aspect('equal') is intended but broken due to the syntax error. Without equal aspect ratio, the diagonal reference line will not appear at 45 degrees, visually misrepresenting perfect agreement."
+      }
+    ],
+    "issue_count": 8
+  },
+  {
+    "figure_id": "fig_specialty_breakdown",
+    "passed": false,
+    "issues": [
+      {
+        "type": "text_correctness",
+        "severity": "warning",
+        "message": "Missing x-axis label"
+      },
+      {
+        "type": "text_correctness",
+        "severity": "warning",
+        "message": "Missing y-axis label"
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Script is truncated — the savefig/plt.savefig call and closing parenthesis are missing, so the figure cannot be saved or executed as-is."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Base font size is 8pt and tick/legend labels are 6–7pt, which may be too small when the figure is printed at the target column width (3.5 in). Labels ≥8pt and ticks ≥7pt are the practical minimums for IEEE/NeurIPS single-column figures."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Title font size is 9pt, which is at the lower boundary for readability; 11–12pt is recommended for figure titles to ensure legibility in print."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Radial (y-axis) tick labels are set to 6pt — below the recommended 7pt minimum — and rendered in grey, reducing contrast against the polar grid lines."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend is placed outside the polar axes via bbox_to_anchor=(1.08, 1.10). With constrained_layout this may clip or overlap the title on the saved figure; explicit figure width expansion or a tested bbox_inches='tight' override is advisable."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The y-axis starts at 0.0 while all data values fall between 0.64 and 0.87. Starting the radial axis at 0 visually exaggerates differences and compresses the data into a small outer ring; consider setting ylim to (0.5, 1.0) or (0.6, 1.0) for a more informative display."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'science'/'ieee' style is attempted but silently falls back to seaborn-whitegrid or default matplotlib if the scienceplots package is absent. This makes rendering environment-dependent and could produce inconsistent output across machines."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Colors are colorblind-safe (Paul Tol palette), but the filled polygons all use alpha=0.18. With three overlapping fills the blended colors may be difficult to distinguish for readers with deuteranopia; consider slightly higher alpha (0.25) combined with distinct hatch patterns for the fills."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No explicit radial gridline styling is applied (e.g., ax.yaxis.grid color/linewidth). Default polar gridlines can appear heavy relative to the data lines at small figure sizes; setting gridline alpha ~0.4 and a light grey color would improve clarity."
+      }
+    ],
+    "issue_count": 11
+  },
+  {
+    "figure_id": "fig_latency_analysis",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Script is incomplete and contains a syntax error: 'ax.set_' is an unfinished statement at the end of the script. The figure cannot be rendered as-is."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Base font size is set to 8pt, axes title to 9pt, and tick labels to 7pt. These are below the recommended minimums (title ≥12pt, labels ≥10pt) for readability when printed at publication size, even for IEEE double-column format."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Axes label font size (8pt) and legend font size (7pt) are too small for comfortable reading in print. Labels should be ≥10pt."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "X-axis tick labels and configuration names (set_xticks / set_xticklabels) are never assigned in the visible code. The x-axis will show numeric positions (1–4) instead of the configuration names defined in 'configs'."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "No savefig() or plt.show() call is present. The figure is never saved or displayed, making the script non-functional as a standalone script."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No legend is included to explain what the violin/box combination represents, or to distinguish configurations beyond color alone. A legend or clear annotation strategy is needed for accessibility."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The caption mentions '500 simulated preoperative consultations' but the data actually simulates 500 samples per configuration (2000 total). The caption is misleading and should be corrected to reflect the actual data structure."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Violin body alpha is set to 0.45, which is quite low. Combined with the small figure size (3.5×3.0 inches), the violin shapes may be difficult to distinguish when printed in grayscale or by colorblind readers."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure size of 3.5×3.0 inches is very compact. With font sizes already at the lower bound, axis labels and tick text risk being illegible after journal scaling or reproduction."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'science'/'ieee' style is attempted but silently falls back to seaborn or default matplotlib if unavailable. This creates non-reproducible styling across environments without the scienceplots package installed."
+      }
+    ],
+    "issue_count": 10
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "condition_summaries": {},
+  "best_run": {
+    "metrics": {},
+    "status": "failed",
+    "stdout": "======================================================================\nCLINICAL INSIGHT BOT: Preoperative Comorbidity Retrieval Experiment\n======================================================================\n\n[1/5] Generating synthetic preoperative clinical corpus...\n  Corpus: 300 clinical notes\n  Queries: 75 comorbidity queries\n  High-stakes queries: 38, Low-stakes queries: 37\n  Recent documents: 140, Stale documents: 160\n\n[2/5] Instantiating retrieval methods...\n\n[3/5] Indexing corpus...\n  BM25_Sparse: indexed in 0.00s\n",
+    "stderr": "Traceback (most recent call last):\n  File \"/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14_repair_v3/sandbox/_project_1/main.py\", line 310, in <module>\n    run_experiment()\n  File \"/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14_repair_v3/sandbox/_project_1/main.py\", line 187, in run_experiment\n    method.index_corpus(corpus)\n  File \"/Users/saiofocalallc/RAG-BERT(Nadella)/artifacts/stage-14_repair_v3/sandbox/_project_1/main.py\", line 69, in index_corpus\n    self.retriever = DenseRetriever(corpus, cosine_threshold=self.cosine_threshold)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: DenseRetriever.__init__() got an unexpected keyword argument 'cosine_threshold'\n"
+  },
+  "metrics_summary": {},
+  "total_conditions": 0,
+  "total_metric_keys": 0
+}

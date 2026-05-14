@@ -1,0 +1,1084 @@
+{
+  "test_summary": {
+    "timestamp": "2026-05-05T15:29:38.397235",
+    "total_tests": 16,
+    "successful_tests": 16,
+    "failed_tests": 0,
+    "success_rate": "100.00%"
+  },
+  "performance_metrics": {
+    "average_confidence": "0.850",
+    "median_confidence": "0.860",
+    "min_confidence": "0.760",
+    "max_confidence": "0.890",
+    "average_processing_time": "0.29s",
+    "median_processing_time": "0.17s",
+    "average_cases_retrieved": "5.0"
+  },
+  "test_results": [
+    {
+      "cases": [
+        {
+          "case_id": "case_0480_mimic",
+          "chunk_id": "case_0480_mimic_chunk_29",
+          "excerpt": "l pain, diarrhea, chest pain, \nshortness of breath, worsening cough or any other symptom of \nconcern.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.7747
+        },
+        {
+          "case_id": "case_0810_patient",
+          "chunk_id": "case_0810_patient_chunk_10",
+          "excerpt": " \n<100 systolic (top number).\n.\nPlease call your doctor or return to the emergency room if you \nhave worsening chest pain, chest pain not relieved by \nnitroglycerin, shortness of breath, fevers and chills, or other \nsymptoms that are concerning to you.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.7572
+        },
+        {
+          "case_id": "case_0895_patient",
+          "chunk_id": "case_0895_patient_chunk_19",
+          "excerpt": " pressure.  This was successful and you are \nnow weaned down to blood pressure medications that you can take \nby mouth.  It will be very important for you to continue to take \nthese medications and follow up with your PCP for blood pressure \nchecks.\n\nPlease contact your PCP or go to the emergency de",
+          "similarity": 0.7494
+        },
+        {
+          "case_id": "mimic_iii_2",
+          "chunk_id": "mimic_iii_2_chunk_0",
+          "excerpt": "Patient ID: 124\nCategory: Radiology\n\nChest X-ray shows clear lungs. No cardiomegaly. No pleural effusion.",
+          "similarity": 0.7489
+        },
+        {
+          "case_id": "case_0212_mimic",
+          "chunk_id": "case_0212_mimic_chunk_4",
+          "excerpt": " all your follow-up appointments as scheduled. \n\nPlease seek immediate medical attention if you experience any \nfevers, difficulty breathing, additional episodes of chest pain, \nlightheadedness, dizziness, or any other concerning symptoms. \n \nFollowup Instructions:\n___\n",
+          "similarity": 0.7463
+        }
+      ],
+      "confidence": 0.7747,
+      "expected_case": null,
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 1.5116,
+      "query": "chest pain",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0480_mimic_chunk_29",
+        "case_0810_patient_chunk_10",
+        "case_0895_patient_chunk_19",
+        "mimic_iii_2_chunk_0",
+        "case_0212_mimic_chunk_4"
+      ],
+      "success": true,
+      "test_query": "chest pain",
+      "test_case_id": null,
+      "expected_conditions": [
+        "cardiac",
+        "coronary",
+        "myocardial",
+        "angina"
+      ],
+      "symptom": "chest pain"
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0480_mimic",
+          "chunk_id": "case_0480_mimic_chunk_29",
+          "excerpt": "l pain, diarrhea, chest pain, \nshortness of breath, worsening cough or any other symptom of \nconcern.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8264
+        },
+        {
+          "case_id": "case_0895_patient",
+          "chunk_id": "case_0895_patient_chunk_19",
+          "excerpt": " pressure.  This was successful and you are \nnow weaned down to blood pressure medications that you can take \nby mouth.  It will be very important for you to continue to take \nthese medications and follow up with your PCP for blood pressure \nchecks.\n\nPlease contact your PCP or go to the emergency de",
+          "similarity": 0.7729
+        },
+        {
+          "case_id": "case_0810_patient",
+          "chunk_id": "case_0810_patient_chunk_10",
+          "excerpt": " \n<100 systolic (top number).\n.\nPlease call your doctor or return to the emergency room if you \nhave worsening chest pain, chest pain not relieved by \nnitroglycerin, shortness of breath, fevers and chills, or other \nsymptoms that are concerning to you.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.7704
+        },
+        {
+          "case_id": "case_0212_mimic",
+          "chunk_id": "case_0212_mimic_chunk_4",
+          "excerpt": " all your follow-up appointments as scheduled. \n\nPlease seek immediate medical attention if you experience any \nfevers, difficulty breathing, additional episodes of chest pain, \nlightheadedness, dizziness, or any other concerning symptoms. \n \nFollowup Instructions:\n___\n",
+          "similarity": 0.7689
+        },
+        {
+          "case_id": "case_0557_mimic",
+          "chunk_id": "case_0557_mimic_chunk_12",
+          "excerpt": "er home medications as directed.\n\nYour smoking is likely worsening your cough.  You were provided \nsmoking cessation counseling.  You should speak with your \nprimary care doctor to discuss this further.\n\nIf you have dizziness, lightheadedness, fainting, shortness of \nbreath, chest pain, high fever, ",
+          "similarity": 0.7639
+        }
+      ],
+      "confidence": 0.8264,
+      "expected_case": null,
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.5219,
+      "query": "shortness of breath",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0480_mimic_chunk_29",
+        "case_0895_patient_chunk_19",
+        "case_0810_patient_chunk_10",
+        "case_0212_mimic_chunk_4",
+        "case_0557_mimic_chunk_12"
+      ],
+      "success": true,
+      "test_query": "shortness of breath",
+      "test_case_id": null,
+      "expected_conditions": [
+        "respiratory",
+        "pulmonary",
+        "pneumonia",
+        "COPD"
+      ],
+      "symptom": "shortness of breath"
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0480_mimic",
+          "chunk_id": "case_0480_mimic_chunk_29",
+          "excerpt": "l pain, diarrhea, chest pain, \nshortness of breath, worsening cough or any other symptom of \nconcern.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.878
+        },
+        {
+          "case_id": "case_0810_patient",
+          "chunk_id": "case_0810_patient_chunk_10",
+          "excerpt": " \n<100 systolic (top number).\n.\nPlease call your doctor or return to the emergency room if you \nhave worsening chest pain, chest pain not relieved by \nnitroglycerin, shortness of breath, fevers and chills, or other \nsymptoms that are concerning to you.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.838
+        },
+        {
+          "case_id": "case_0895_patient",
+          "chunk_id": "case_0895_patient_chunk_19",
+          "excerpt": " pressure.  This was successful and you are \nnow weaned down to blood pressure medications that you can take \nby mouth.  It will be very important for you to continue to take \nthese medications and follow up with your PCP for blood pressure \nchecks.\n\nPlease contact your PCP or go to the emergency de",
+          "similarity": 0.8369
+        },
+        {
+          "case_id": "case_0694_mimic",
+          "chunk_id": "case_0694_mimic_chunk_98",
+          "excerpt": "ou seen to have some improvement of your pain over \nthe course of your hospitalization.\n\nWe have made the following changes to your medications:\n-Increased coumadin from 5mg to 7.5mg\n-Start lovenox 40 mg injections twice daily for a total of 3 \nmore doses.\n\nPlease call your doctor or come to the eme",
+          "medications": "-Increased coumadin from 5mg to 7.5mg -Start lovenox 40 mg injections twice daily for a total of 3 more doses.",
+          "similarity": 0.8331
+        },
+        {
+          "case_id": "case_0212_mimic",
+          "chunk_id": "case_0212_mimic_chunk_4",
+          "excerpt": " all your follow-up appointments as scheduled. \n\nPlease seek immediate medical attention if you experience any \nfevers, difficulty breathing, additional episodes of chest pain, \nlightheadedness, dizziness, or any other concerning symptoms. \n \nFollowup Instructions:\n___\n",
+          "similarity": 0.829
+        }
+      ],
+      "confidence": 0.878,
+      "expected_case": null,
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.4453,
+      "query": "chest pain and shortness of breath",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0480_mimic_chunk_29",
+        "case_0810_patient_chunk_10",
+        "case_0895_patient_chunk_19",
+        "case_0694_mimic_chunk_98",
+        "case_0212_mimic_chunk_4"
+      ],
+      "success": true,
+      "test_query": "chest pain and shortness of breath",
+      "test_case_id": null,
+      "expected_conditions": [
+        "cardiac",
+        "pulmonary",
+        "heart failure"
+      ],
+      "symptom": "chest pain and shortness of breath"
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0449_mimic",
+          "chunk_id": "case_0449_mimic_chunk_3",
+          "excerpt": "ath\n- Nausea or vomiting with an inability to keep food, liquid, \nmedications down\n- Any other medical concerns\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8089
+        },
+        {
+          "case_id": "case_0570_mimic",
+          "chunk_id": "case_0570_mimic_chunk_7",
+          "diagnoses": "Diabetic Ketoacidosis Upper GI Bleed Discharge Condition: Vital Signs Stable Discharge Instructions: Return to ED if having high ___ not able to be adequetely controlled with insulin pump, red blood or brown coffee-grind appearance in vomit, copious black tarry stool, light-headedness.",
+          "excerpt": "ENCY AND TYPE.  \n\n \nDischarge Disposition:\nHome\n \nDischarge Diagnosis:\nDiabetic Ketoacidosis\nUpper GI Bleed\n \nDischarge Condition:\nVital Signs Stable\n \nDischarge Instructions:\nReturn to ED if having high ___ not able to be adequetely \ncontrolled with insulin pump, red blood or brown coffee-grind \nap",
+          "similarity": 0.8074
+        },
+        {
+          "case_id": "case_0653_mimic",
+          "chunk_id": "case_0653_mimic_chunk_5",
+          "excerpt": " a breathing machine until your \nlungs recovered.  \n\nYou are also being treated for a possible infection of the \nbowels called C. difficile colitis.  \n\nIt was a pleasure being involved in your care, \nYour ___ Doctors\n \n___ Instructions:\n___\n",
+          "similarity": 0.807
+        },
+        {
+          "case_id": "case_0720_mimic",
+          "chunk_id": "case_0720_mimic_chunk_5",
+          "excerpt": "llow-up \nappointment.\n.\nJ-tube care: Keep with continuous tube feeding. Can start \ncycling TF one week after discharge. Keep flushing the tube with \n30cc tap water Q6H. Keep tube securely attached to prevent \ndislocation. Monitor site for signs and symptoms of infection. \n \nFollowup Instructions:\n__",
+          "similarity": 0.8032
+        },
+        {
+          "case_id": "case_0632_mimic",
+          "chunk_id": "case_0632_mimic_chunk_9",
+          "excerpt": " drink plenty of fluids and \neat a high-fiber diet. If you are taking narcotics (prescription \npain medications), try an over-the-counter stool softener.\n\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8021
+        }
+      ],
+      "confidence": 0.8089,
+      "expected_case": null,
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.0753,
+      "query": "acid reflux",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0449_mimic_chunk_3",
+        "case_0570_mimic_chunk_7",
+        "case_0653_mimic_chunk_5",
+        "case_0720_mimic_chunk_5",
+        "case_0632_mimic_chunk_9"
+      ],
+      "success": true,
+      "test_query": "acid reflux",
+      "test_case_id": null,
+      "expected_conditions": [
+        "GERD",
+        "esophageal",
+        "gastric",
+        "reflux"
+      ],
+      "symptom": "acid reflux"
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0480_mimic",
+          "chunk_id": "case_0480_mimic_chunk_29",
+          "excerpt": "l pain, diarrhea, chest pain, \nshortness of breath, worsening cough or any other symptom of \nconcern.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.7603
+        },
+        {
+          "case_id": "case_0449_mimic",
+          "chunk_id": "case_0449_mimic_chunk_3",
+          "excerpt": "ath\n- Nausea or vomiting with an inability to keep food, liquid, \nmedications down\n- Any other medical concerns\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.749
+        },
+        {
+          "case_id": "case_0627_mimic",
+          "chunk_id": "case_0627_mimic_chunk_3",
+          "excerpt": " \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.7442
+        },
+        {
+          "case_id": "case_0080_mimic",
+          "chunk_id": "case_0080_mimic_chunk_2",
+          "excerpt": "from the incision \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs.\n\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.7373
+        },
+        {
+          "case_id": "case_0587_mimic",
+          "chunk_id": "case_0587_mimic_chunk_3",
+          "excerpt": "ations\n- Increasing redness, swelling, drainage, or other concerning \nchanges in your incision\n- Persistent or increasing numbness, tingling, or loss of \nsensation\n- Fever > 101.4\n- Shaking chills\n- Chest pain\n- Shortness of breath\n- Nausea or vomiting with an inability to keep food, liquid, \nmedica",
+          "similarity": 0.736
+        }
+      ],
+      "confidence": 0.7603,
+      "expected_case": null,
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.0578,
+      "query": "abdominal pain",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0480_mimic_chunk_29",
+        "case_0449_mimic_chunk_3",
+        "case_0627_mimic_chunk_3",
+        "case_0080_mimic_chunk_2",
+        "case_0587_mimic_chunk_3"
+      ],
+      "success": true,
+      "test_query": "abdominal pain",
+      "test_case_id": null,
+      "expected_conditions": [
+        "gastrointestinal",
+        "appendicitis",
+        "bowel"
+      ],
+      "symptom": "abdominal pain"
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0627_mimic",
+          "chunk_id": "case_0627_mimic_chunk_3",
+          "excerpt": " \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.818
+        },
+        {
+          "case_id": "case_0080_mimic",
+          "chunk_id": "case_0080_mimic_chunk_2",
+          "excerpt": "from the incision \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs.\n\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8098
+        },
+        {
+          "case_id": "case_0587_mimic",
+          "chunk_id": "case_0587_mimic_chunk_3",
+          "excerpt": "ations\n- Increasing redness, swelling, drainage, or other concerning \nchanges in your incision\n- Persistent or increasing numbness, tingling, or loss of \nsensation\n- Fever > 101.4\n- Shaking chills\n- Chest pain\n- Shortness of breath\n- Nausea or vomiting with an inability to keep food, liquid, \nmedica",
+          "similarity": 0.8027
+        },
+        {
+          "case_id": "case_0449_mimic",
+          "chunk_id": "case_0449_mimic_chunk_3",
+          "excerpt": "ath\n- Nausea or vomiting with an inability to keep food, liquid, \nmedications down\n- Any other medical concerns\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.7981
+        },
+        {
+          "case_id": "case_0416_mimic",
+          "chunk_id": "case_0416_mimic_chunk_5",
+          "excerpt": "start to move around and need less pain medications, \nslowly stop taking the stool stimulants, and then decrease the \nstool softeners.\n\nFatigue/Pain/ Swelling:\n\u2022 Fatigue: will slowly resolve, over days to weeks\n\u2022 Pain over incision or loss of sensation: resolves in ___ \nmonths\n\u2022 Facial/ carotid swel",
+          "similarity": 0.7938
+        }
+      ],
+      "confidence": 0.818,
+      "expected_case": null,
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.4814,
+      "query": "fever and cough",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0627_mimic_chunk_3",
+        "case_0080_mimic_chunk_2",
+        "case_0587_mimic_chunk_3",
+        "case_0449_mimic_chunk_3",
+        "case_0416_mimic_chunk_5"
+      ],
+      "success": true,
+      "test_query": "fever and cough",
+      "test_case_id": null,
+      "expected_conditions": [
+        "pneumonia",
+        "respiratory infection",
+        "bronchitis"
+      ],
+      "symptom": "fever and cough"
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0627_mimic",
+          "chunk_id": "case_0627_mimic_chunk_3",
+          "excerpt": " \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8474
+        },
+        {
+          "case_id": "case_0080_mimic",
+          "chunk_id": "case_0080_mimic_chunk_2",
+          "excerpt": "from the incision \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs.\n\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8424
+        },
+        {
+          "case_id": "case_0165_mimic",
+          "chunk_id": "case_0165_mimic_chunk_2",
+          "excerpt": "\na few days after surgery. This is to help prevent infection. If \nyou develop a fever over 101\u00b0, chills, or pain in the testicles, \ncall your surgeon. Although not common, this may indicate \ninfection that has developed beyond the control of the \nantibiotics that you have taken.\n\n*** Call Dr. ___ of",
+          "similarity": 0.8342
+        },
+        {
+          "case_id": "case_0756_mimic",
+          "chunk_id": "case_0756_mimic_chunk_7",
+          "excerpt": "n over the counter stool softener, such as Docusate (Colace) \nwhile taking narcotic pain medication.\n\u2022You have been prescribed Dilantin (Phenytoin) for anti-seizure \nmedicine, take it as prescribed through ___ then discontinue.\n\nCALL YOUR SURGEON IMMEDIATELY IF YOU EXPERIENCE ANY OF THE \nFOLLOWING\n\n",
+          "similarity": 0.8336
+        },
+        {
+          "case_id": "case_0480_mimic",
+          "chunk_id": "case_0480_mimic_chunk_29",
+          "excerpt": "l pain, diarrhea, chest pain, \nshortness of breath, worsening cough or any other symptom of \nconcern.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8316
+        }
+      ],
+      "confidence": 0.8474,
+      "expected_case": "case_0041_mimic.txt",
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.3485,
+      "query": "diagnosis for fever, headache",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0627_mimic_chunk_3",
+        "case_0080_mimic_chunk_2",
+        "case_0165_mimic_chunk_2",
+        "case_0756_mimic_chunk_7",
+        "case_0480_mimic_chunk_29"
+      ],
+      "success": true,
+      "test_query": "diagnosis for fever, headache",
+      "test_case_id": "case_0041_mimic.txt",
+      "extracted_symptoms": [
+        "fever",
+        "headache",
+        "dizziness",
+        "weakness",
+        "back pain",
+        "confusion",
+        "seizure",
+        "palpitations"
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0080_mimic",
+          "chunk_id": "case_0080_mimic_chunk_2",
+          "excerpt": "from the incision \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs.\n\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8869
+        },
+        {
+          "case_id": "case_0627_mimic",
+          "chunk_id": "case_0627_mimic_chunk_3",
+          "excerpt": " \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8863
+        },
+        {
+          "case_id": "case_0101_mimic",
+          "chunk_id": "case_0101_mimic_chunk_3",
+          "excerpt": "otic pain medication. Discontinue \nif loose stool or diarrhea develops.  Colace is a stool \nsoftener, NOT a laxative\n\n-Resume all of your pre-admission medications EXCEPT as \notherwise noted.\n\n-Call your urologist\u2019s office for follow-up AND if you have any \nquestions.\n\n-Please complete a full course",
+          "similarity": 0.8788
+        },
+        {
+          "case_id": "case_0903_patient",
+          "chunk_id": "case_0903_patient_chunk_4",
+          "excerpt": "rge Condition:\nstable\n \nDischarge Instructions:\nstay well hydrated. continue colace daily, eat high-fiber diet. \nIf constipated, you may use Miralax. Call your doctor with any \nleaking of fluid, vaginal bleeding, regular or painful \ncontractions, fevers >100.4, persistent pain, nausea/vomiting, \ndec",
+          "similarity": 0.8756
+        },
+        {
+          "case_id": "case_0653_mimic",
+          "chunk_id": "case_0653_mimic_chunk_5",
+          "excerpt": " a breathing machine until your \nlungs recovered.  \n\nYou are also being treated for a possible infection of the \nbowels called C. difficile colitis.  \n\nIt was a pleasure being involved in your care, \nYour ___ Doctors\n \n___ Instructions:\n___\n",
+          "similarity": 0.8741
+        }
+      ],
+      "confidence": 0.8869,
+      "expected_case": "case_0088_mimic.txt",
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.3957,
+      "query": "diagnosis for fever, constipation",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0080_mimic_chunk_2",
+        "case_0627_mimic_chunk_3",
+        "case_0101_mimic_chunk_3",
+        "case_0903_patient_chunk_4",
+        "case_0653_mimic_chunk_5"
+      ],
+      "success": true,
+      "test_query": "diagnosis for fever, constipation",
+      "test_case_id": "case_0088_mimic.txt",
+      "extracted_symptoms": [
+        "fever",
+        "constipation",
+        "weakness",
+        "back pain"
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0101_mimic",
+          "chunk_id": "case_0101_mimic_chunk_3",
+          "excerpt": "otic pain medication. Discontinue \nif loose stool or diarrhea develops.  Colace is a stool \nsoftener, NOT a laxative\n\n-Resume all of your pre-admission medications EXCEPT as \notherwise noted.\n\n-Call your urologist\u2019s office for follow-up AND if you have any \nquestions.\n\n-Please complete a full course",
+          "similarity": 0.8836
+        },
+        {
+          "case_id": "case_0627_mimic",
+          "chunk_id": "case_0627_mimic_chunk_3",
+          "excerpt": " \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8829
+        },
+        {
+          "case_id": "case_0165_mimic",
+          "chunk_id": "case_0165_mimic_chunk_2",
+          "excerpt": "\na few days after surgery. This is to help prevent infection. If \nyou develop a fever over 101\u00b0, chills, or pain in the testicles, \ncall your surgeon. Although not common, this may indicate \ninfection that has developed beyond the control of the \nantibiotics that you have taken.\n\n*** Call Dr. ___ of",
+          "similarity": 0.8817
+        },
+        {
+          "case_id": "case_0548_mimic",
+          "chunk_id": "case_0548_mimic_chunk_44",
+          "excerpt": "lithiasis\nh/o kidney and pancreas transplant\nDM type I controlled\n\n \nDischarge Condition:\nstable\n\n \nDischarge Instructions:\nPlease call the Transplant office ___ if fever, chills, \nnausea, vomiting, increased pain, bloody urine\nDrink at least 2.5-3 liters of fluid a day\nSave urine for 24 hours and b",
+          "similarity": 0.8811
+        },
+        {
+          "case_id": "case_0080_mimic",
+          "chunk_id": "case_0080_mimic_chunk_2",
+          "excerpt": "from the incision \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs.\n\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8804
+        }
+      ],
+      "confidence": 0.8836,
+      "expected_case": "case_0277_mimic.txt",
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.032,
+      "query": "diagnosis for fever, diarrhea",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0101_mimic_chunk_3",
+        "case_0627_mimic_chunk_3",
+        "case_0165_mimic_chunk_2",
+        "case_0548_mimic_chunk_44",
+        "case_0080_mimic_chunk_2"
+      ],
+      "success": true,
+      "test_query": "diagnosis for fever, diarrhea",
+      "test_case_id": "case_0277_mimic.txt",
+      "extracted_symptoms": [
+        "fever",
+        "diarrhea",
+        "constipation",
+        "abdominal pain"
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0480_mimic",
+          "chunk_id": "case_0480_mimic_chunk_29",
+          "excerpt": "l pain, diarrhea, chest pain, \nshortness of breath, worsening cough or any other symptom of \nconcern.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8829
+        },
+        {
+          "case_id": "case_0810_patient",
+          "chunk_id": "case_0810_patient_chunk_10",
+          "excerpt": " \n<100 systolic (top number).\n.\nPlease call your doctor or return to the emergency room if you \nhave worsening chest pain, chest pain not relieved by \nnitroglycerin, shortness of breath, fevers and chills, or other \nsymptoms that are concerning to you.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8782
+        },
+        {
+          "case_id": "case_0266_mimic",
+          "chunk_id": "case_0266_mimic_chunk_7",
+          "excerpt": "ogists suggested starting Lisinopril 10mg daily - please \ndiscuss this with Dr. ___ in the setting of possible muscle \ncramps the previous time you took this medication.  Please take \nan Aspirin once a day until instructed to stop by a doctor. \n. \nIf you develop worsening chest pain, shortness of br",
+          "similarity": 0.8767
+        },
+        {
+          "case_id": "case_0557_mimic",
+          "chunk_id": "case_0557_mimic_chunk_12",
+          "excerpt": "er home medications as directed.\n\nYour smoking is likely worsening your cough.  You were provided \nsmoking cessation counseling.  You should speak with your \nprimary care doctor to discuss this further.\n\nIf you have dizziness, lightheadedness, fainting, shortness of \nbreath, chest pain, high fever, ",
+          "similarity": 0.8744
+        },
+        {
+          "case_id": "case_0762_mimic",
+          "chunk_id": "case_0762_mimic_chunk_9",
+          "excerpt": "es abnormal ones.  Dr. ___ cardiac \nelectrophysiologist, will contact you in the near future to \nschedule this procedure.\n\nThe following medications were changed:\nDISCONTINUED atenolol\nADDED metoprolol succinate, as this is a better medication for \nheart failure\nADDED lisinopril, as this is an impor",
+          "similarity": 0.8714
+        }
+      ],
+      "confidence": 0.8829,
+      "expected_case": "case_0794_mimic.txt",
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.3767,
+      "query": "diagnosis for chest pain, dyspnea",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0480_mimic_chunk_29",
+        "case_0810_patient_chunk_10",
+        "case_0266_mimic_chunk_7",
+        "case_0557_mimic_chunk_12",
+        "case_0762_mimic_chunk_9"
+      ],
+      "success": true,
+      "test_query": "diagnosis for chest pain, dyspnea",
+      "test_case_id": "case_0794_mimic.txt",
+      "extracted_symptoms": [
+        "chest pain",
+        "dyspnea",
+        "fever",
+        "nausea",
+        "vomiting",
+        "diarrhea",
+        "constipation",
+        "dizziness",
+        "abdominal pain"
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0810_patient",
+          "chunk_id": "case_0810_patient_chunk_10",
+          "excerpt": " \n<100 systolic (top number).\n.\nPlease call your doctor or return to the emergency room if you \nhave worsening chest pain, chest pain not relieved by \nnitroglycerin, shortness of breath, fevers and chills, or other \nsymptoms that are concerning to you.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8622
+        },
+        {
+          "case_id": "case_0165_mimic",
+          "chunk_id": "case_0165_mimic_chunk_2",
+          "excerpt": "\na few days after surgery. This is to help prevent infection. If \nyou develop a fever over 101\u00b0, chills, or pain in the testicles, \ncall your surgeon. Although not common, this may indicate \ninfection that has developed beyond the control of the \nantibiotics that you have taken.\n\n*** Call Dr. ___ of",
+          "similarity": 0.862
+        },
+        {
+          "case_id": "case_0480_mimic",
+          "chunk_id": "case_0480_mimic_chunk_29",
+          "excerpt": "l pain, diarrhea, chest pain, \nshortness of breath, worsening cough or any other symptom of \nconcern.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8601
+        },
+        {
+          "case_id": "case_0627_mimic",
+          "chunk_id": "case_0627_mimic_chunk_3",
+          "excerpt": " \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.86
+        },
+        {
+          "case_id": "case_0316_mimic",
+          "chunk_id": "case_0316_mimic_chunk_3",
+          "excerpt": ", rinse, pat \ndry\n* No tub bathing, swimming or hot tubs until incision healed\n* No lotions or creams to incision site\n* Walk ___ times a day and gradually increase your activity as \nyou can tolerate.\n\nCall Dr. ___ ___ if you experience:\n-Fevers > 101 or chills\n-Increased shortness of breath, chest ",
+          "similarity": 0.8592
+        }
+      ],
+      "confidence": 0.8622,
+      "expected_case": "case_0107_mimic.txt",
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.2669,
+      "query": "diagnosis for chest pain, fever",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0810_patient_chunk_10",
+        "case_0165_mimic_chunk_2",
+        "case_0480_mimic_chunk_29",
+        "case_0627_mimic_chunk_3",
+        "case_0316_mimic_chunk_3"
+      ],
+      "success": true,
+      "test_query": "diagnosis for chest pain, fever",
+      "test_case_id": "case_0107_mimic.txt",
+      "extracted_symptoms": [
+        "chest pain",
+        "fever",
+        "cough",
+        "nausea",
+        "vomiting",
+        "abdominal pain"
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0480_mimic",
+          "chunk_id": "case_0480_mimic_chunk_29",
+          "excerpt": "l pain, diarrhea, chest pain, \nshortness of breath, worsening cough or any other symptom of \nconcern.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8861
+        },
+        {
+          "case_id": "case_0810_patient",
+          "chunk_id": "case_0810_patient_chunk_10",
+          "excerpt": " \n<100 systolic (top number).\n.\nPlease call your doctor or return to the emergency room if you \nhave worsening chest pain, chest pain not relieved by \nnitroglycerin, shortness of breath, fevers and chills, or other \nsymptoms that are concerning to you.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8765
+        },
+        {
+          "case_id": "case_0694_mimic",
+          "chunk_id": "case_0694_mimic_chunk_98",
+          "excerpt": "ou seen to have some improvement of your pain over \nthe course of your hospitalization.\n\nWe have made the following changes to your medications:\n-Increased coumadin from 5mg to 7.5mg\n-Start lovenox 40 mg injections twice daily for a total of 3 \nmore doses.\n\nPlease call your doctor or come to the eme",
+          "medications": "-Increased coumadin from 5mg to 7.5mg -Start lovenox 40 mg injections twice daily for a total of 3 more doses.",
+          "similarity": 0.8729
+        },
+        {
+          "case_id": "case_0762_mimic",
+          "chunk_id": "case_0762_mimic_chunk_9",
+          "excerpt": "es abnormal ones.  Dr. ___ cardiac \nelectrophysiologist, will contact you in the near future to \nschedule this procedure.\n\nThe following medications were changed:\nDISCONTINUED atenolol\nADDED metoprolol succinate, as this is a better medication for \nheart failure\nADDED lisinopril, as this is an impor",
+          "similarity": 0.8699
+        },
+        {
+          "case_id": "case_0212_mimic",
+          "chunk_id": "case_0212_mimic_chunk_4",
+          "excerpt": " all your follow-up appointments as scheduled. \n\nPlease seek immediate medical attention if you experience any \nfevers, difficulty breathing, additional episodes of chest pain, \nlightheadedness, dizziness, or any other concerning symptoms. \n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8695
+        }
+      ],
+      "confidence": 0.8861,
+      "expected_case": "case_0331_mimic.txt",
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.0399,
+      "query": "diagnosis for chest pain, palpitations",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0480_mimic_chunk_29",
+        "case_0810_patient_chunk_10",
+        "case_0694_mimic_chunk_98",
+        "case_0762_mimic_chunk_9",
+        "case_0212_mimic_chunk_4"
+      ],
+      "success": true,
+      "test_query": "diagnosis for chest pain, palpitations",
+      "test_case_id": "case_0331_mimic.txt",
+      "extracted_symptoms": [
+        "chest pain",
+        "palpitations"
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0480_mimic",
+          "chunk_id": "case_0480_mimic_chunk_29",
+          "excerpt": "l pain, diarrhea, chest pain, \nshortness of breath, worsening cough or any other symptom of \nconcern.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8898
+        },
+        {
+          "case_id": "case_0810_patient",
+          "chunk_id": "case_0810_patient_chunk_10",
+          "excerpt": " \n<100 systolic (top number).\n.\nPlease call your doctor or return to the emergency room if you \nhave worsening chest pain, chest pain not relieved by \nnitroglycerin, shortness of breath, fevers and chills, or other \nsymptoms that are concerning to you.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8682
+        },
+        {
+          "case_id": "case_0694_mimic",
+          "chunk_id": "case_0694_mimic_chunk_98",
+          "excerpt": "ou seen to have some improvement of your pain over \nthe course of your hospitalization.\n\nWe have made the following changes to your medications:\n-Increased coumadin from 5mg to 7.5mg\n-Start lovenox 40 mg injections twice daily for a total of 3 \nmore doses.\n\nPlease call your doctor or come to the eme",
+          "medications": "-Increased coumadin from 5mg to 7.5mg -Start lovenox 40 mg injections twice daily for a total of 3 more doses.",
+          "similarity": 0.8583
+        },
+        {
+          "case_id": "case_0557_mimic",
+          "chunk_id": "case_0557_mimic_chunk_12",
+          "excerpt": "er home medications as directed.\n\nYour smoking is likely worsening your cough.  You were provided \nsmoking cessation counseling.  You should speak with your \nprimary care doctor to discuss this further.\n\nIf you have dizziness, lightheadedness, fainting, shortness of \nbreath, chest pain, high fever, ",
+          "similarity": 0.8577
+        },
+        {
+          "case_id": "case_0895_patient",
+          "chunk_id": "case_0895_patient_chunk_19",
+          "excerpt": " pressure.  This was successful and you are \nnow weaned down to blood pressure medications that you can take \nby mouth.  It will be very important for you to continue to take \nthese medications and follow up with your PCP for blood pressure \nchecks.\n\nPlease contact your PCP or go to the emergency de",
+          "similarity": 0.8572
+        }
+      ],
+      "confidence": 0.8898,
+      "expected_case": "case_0859_patient.txt",
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.0306,
+      "query": "diagnosis for chest pain, shortness of breath",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0480_mimic_chunk_29",
+        "case_0810_patient_chunk_10",
+        "case_0694_mimic_chunk_98",
+        "case_0557_mimic_chunk_12",
+        "case_0895_patient_chunk_19"
+      ],
+      "success": true,
+      "test_query": "diagnosis for chest pain, shortness of breath",
+      "test_case_id": "case_0859_patient.txt",
+      "extracted_symptoms": [
+        "chest pain",
+        "shortness of breath",
+        "fever",
+        "cough",
+        "nausea",
+        "vomiting",
+        "diarrhea",
+        "constipation",
+        "abdominal pain",
+        "seizure"
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0627_mimic",
+          "chunk_id": "case_0627_mimic_chunk_3",
+          "excerpt": " \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8456
+        },
+        {
+          "case_id": "case_0080_mimic",
+          "chunk_id": "case_0080_mimic_chunk_2",
+          "excerpt": "from the incision \nsite. \n\u2022Fever greater than 101.5 degrees Fahrenheit\n\u2022New weakness or changes in sensation in your arms or legs.\n\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8438
+        },
+        {
+          "case_id": "case_0165_mimic",
+          "chunk_id": "case_0165_mimic_chunk_2",
+          "excerpt": "\na few days after surgery. This is to help prevent infection. If \nyou develop a fever over 101\u00b0, chills, or pain in the testicles, \ncall your surgeon. Although not common, this may indicate \ninfection that has developed beyond the control of the \nantibiotics that you have taken.\n\n*** Call Dr. ___ of",
+          "similarity": 0.8271
+        },
+        {
+          "case_id": "case_0756_mimic",
+          "chunk_id": "case_0756_mimic_chunk_7",
+          "excerpt": "n over the counter stool softener, such as Docusate (Colace) \nwhile taking narcotic pain medication.\n\u2022You have been prescribed Dilantin (Phenytoin) for anti-seizure \nmedicine, take it as prescribed through ___ then discontinue.\n\nCALL YOUR SURGEON IMMEDIATELY IF YOU EXPERIENCE ANY OF THE \nFOLLOWING\n\n",
+          "similarity": 0.8253
+        },
+        {
+          "case_id": "case_0449_mimic",
+          "chunk_id": "case_0449_mimic_chunk_3",
+          "excerpt": "ath\n- Nausea or vomiting with an inability to keep food, liquid, \nmedications down\n- Any other medical concerns\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8251
+        }
+      ],
+      "confidence": 0.8456,
+      "expected_case": "case_0457_mimic.txt",
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.0612,
+      "query": "diagnosis for fever, nausea",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0627_mimic_chunk_3",
+        "case_0080_mimic_chunk_2",
+        "case_0165_mimic_chunk_2",
+        "case_0756_mimic_chunk_7",
+        "case_0449_mimic_chunk_3"
+      ],
+      "success": true,
+      "test_query": "diagnosis for fever, nausea",
+      "test_case_id": "case_0457_mimic.txt",
+      "extracted_symptoms": [
+        "fever",
+        "nausea",
+        "vomiting",
+        "diarrhea",
+        "constipation",
+        "headache",
+        "fatigue",
+        "weakness",
+        "abdominal pain",
+        "confusion",
+        "seizure"
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0480_mimic",
+          "chunk_id": "case_0480_mimic_chunk_29",
+          "excerpt": "l pain, diarrhea, chest pain, \nshortness of breath, worsening cough or any other symptom of \nconcern.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8898
+        },
+        {
+          "case_id": "case_0810_patient",
+          "chunk_id": "case_0810_patient_chunk_10",
+          "excerpt": " \n<100 systolic (top number).\n.\nPlease call your doctor or return to the emergency room if you \nhave worsening chest pain, chest pain not relieved by \nnitroglycerin, shortness of breath, fevers and chills, or other \nsymptoms that are concerning to you.\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8682
+        },
+        {
+          "case_id": "case_0694_mimic",
+          "chunk_id": "case_0694_mimic_chunk_98",
+          "excerpt": "ou seen to have some improvement of your pain over \nthe course of your hospitalization.\n\nWe have made the following changes to your medications:\n-Increased coumadin from 5mg to 7.5mg\n-Start lovenox 40 mg injections twice daily for a total of 3 \nmore doses.\n\nPlease call your doctor or come to the eme",
+          "medications": "-Increased coumadin from 5mg to 7.5mg -Start lovenox 40 mg injections twice daily for a total of 3 more doses.",
+          "similarity": 0.8583
+        },
+        {
+          "case_id": "case_0557_mimic",
+          "chunk_id": "case_0557_mimic_chunk_12",
+          "excerpt": "er home medications as directed.\n\nYour smoking is likely worsening your cough.  You were provided \nsmoking cessation counseling.  You should speak with your \nprimary care doctor to discuss this further.\n\nIf you have dizziness, lightheadedness, fainting, shortness of \nbreath, chest pain, high fever, ",
+          "similarity": 0.8577
+        },
+        {
+          "case_id": "case_0895_patient",
+          "chunk_id": "case_0895_patient_chunk_19",
+          "excerpt": " pressure.  This was successful and you are \nnow weaned down to blood pressure medications that you can take \nby mouth.  It will be very important for you to continue to take \nthese medications and follow up with your PCP for blood pressure \nchecks.\n\nPlease contact your PCP or go to the emergency de",
+          "similarity": 0.8572
+        }
+      ],
+      "confidence": 0.8898,
+      "expected_case": "case_0859_patient.txt",
+      "from_cache": true,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.0007,
+      "query": "diagnosis for chest pain, shortness of breath",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0480_mimic_chunk_29",
+        "case_0810_patient_chunk_10",
+        "case_0694_mimic_chunk_98",
+        "case_0557_mimic_chunk_12",
+        "case_0895_patient_chunk_19"
+      ],
+      "success": true,
+      "test_query": "diagnosis for chest pain, shortness of breath",
+      "test_case_id": "case_0661_mimic.txt",
+      "extracted_symptoms": [
+        "chest pain",
+        "shortness of breath",
+        "fever",
+        "cough",
+        "nausea",
+        "vomiting",
+        "diarrhea",
+        "constipation",
+        "headache",
+        "fatigue",
+        "weakness",
+        "abdominal pain",
+        "confusion",
+        "seizure",
+        "palpitations"
+      ]
+    },
+    {
+      "cases": [
+        {
+          "case_id": "case_0540_mimic",
+          "chunk_id": "case_0540_mimic_chunk_10",
+          "diagnoses": "Chronic appendicitis",
+          "excerpt": "r pain - (OTC)  \n MULTIVITAMIN - multivitamin tablet. 1 Tablet(s) by mouth once a \nday - (OTC)  \n\n \nDischarge Disposition:\nHome\n \nDischarge Diagnosis:\nChronic appendicitis \n\n \nDischarge Condition:\nMental Status: Clear and coherent.\nLevel of Consciousness: Alert and interactive.\nActivity Status: Ambu",
+          "similarity": 0.8573
+        },
+        {
+          "case_id": "case_0101_mimic",
+          "chunk_id": "case_0101_mimic_chunk_3",
+          "excerpt": "otic pain medication. Discontinue \nif loose stool or diarrhea develops.  Colace is a stool \nsoftener, NOT a laxative\n\n-Resume all of your pre-admission medications EXCEPT as \notherwise noted.\n\n-Call your urologist\u2019s office for follow-up AND if you have any \nquestions.\n\n-Please complete a full course",
+          "similarity": 0.8568
+        },
+        {
+          "case_id": "case_0632_mimic",
+          "chunk_id": "case_0632_mimic_chunk_9",
+          "excerpt": " drink plenty of fluids and \neat a high-fiber diet. If you are taking narcotics (prescription \npain medications), try an over-the-counter stool softener.\n\n \nFollowup Instructions:\n___\n",
+          "similarity": 0.8567
+        },
+        {
+          "case_id": "case_0570_mimic",
+          "chunk_id": "case_0570_mimic_chunk_7",
+          "diagnoses": "Diabetic Ketoacidosis Upper GI Bleed Discharge Condition: Vital Signs Stable Discharge Instructions: Return to ED if having high ___ not able to be adequetely controlled with insulin pump, red blood or brown coffee-grind appearance in vomit, copious black tarry stool, light-headedness.",
+          "excerpt": "ENCY AND TYPE.  \n\n \nDischarge Disposition:\nHome\n \nDischarge Diagnosis:\nDiabetic Ketoacidosis\nUpper GI Bleed\n \nDischarge Condition:\nVital Signs Stable\n \nDischarge Instructions:\nReturn to ED if having high ___ not able to be adequetely \ncontrolled with insulin pump, red blood or brown coffee-grind \nap",
+          "similarity": 0.8544
+        },
+        {
+          "case_id": "case_0653_mimic",
+          "chunk_id": "case_0653_mimic_chunk_5",
+          "excerpt": " a breathing machine until your \nlungs recovered.  \n\nYou are also being treated for a possible infection of the \nbowels called C. difficile colitis.  \n\nIt was a pleasure being involved in your care, \nYour ___ Doctors\n \n___ Instructions:\n___\n",
+          "similarity": 0.8543
+        }
+      ],
+      "confidence": 0.8573,
+      "expected_case": "case_0382_mimic.txt",
+      "from_cache": false,
+      "model_info": {
+        "backend": "ClinicalBERT",
+        "device": "mps",
+        "embedding_dim": 768,
+        "load_time_seconds": 5.637,
+        "max_length": 512,
+        "model_name": "emilyalsentzer/Bio_ClinicalBERT"
+      },
+      "processing_time": 0.0634,
+      "query": "diagnosis for constipation",
+      "relevant_cases": 5,
+      "sources": [
+        "case_0540_mimic_chunk_10",
+        "case_0101_mimic_chunk_3",
+        "case_0632_mimic_chunk_9",
+        "case_0570_mimic_chunk_7",
+        "case_0653_mimic_chunk_5"
+      ],
+      "success": true,
+      "test_query": "diagnosis for constipation",
+      "test_case_id": "case_0382_mimic.txt",
+      "extracted_symptoms": [
+        "constipation"
+      ]
+    }
+  ]
+}

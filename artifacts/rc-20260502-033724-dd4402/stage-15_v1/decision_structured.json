@@ -1,0 +1,6 @@
+{
+  "decision": "refine",
+  "raw_text_excerpt": "## Decision\nREFINE\n\n## Justification\nThe analysis is unambiguous: this is a research proposal with a null execution result (0.066 seconds, empty metrics `{}`), not a completed experiment. Zero empirical results exist. Every minimum quality criterion for PROCEED fails simultaneously. However, PIVOT is not warranted because the core research question is intellectually sound, the hypotheses are structurally valid, and the pipeline scaffolding is functional \u2014 the problem is absent experimental infra",
+  "quality_warnings": [],
+  "generated": "2026-05-02T11:24:34+00:00"
+}

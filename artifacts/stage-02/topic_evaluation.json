@@ -1,0 +1,7 @@
+{
+  "novelty": 3,
+  "specificity": 4,
+  "feasibility": 6,
+  "overall": 4.3,
+  "suggestion": "Instead of a generic retrieval bot, consider: 'Structured Preoperative Risk Stratification via Retrieval-Augmented Generation with Comorbidity-Aware Graph Embeddings from Clinical Notes' \u2014 focusing on a novel RAG architecture that jointly models ICD-coded comorbidities and free-text clinical narratives, with a benchmark on surgical outcome prediction. This adds methodological novelty (graph-augmented RAG), clinical specificity (preoperative risk scores like ASA-PS), and a measurable ML contribution beyond simple retrieval."
+}

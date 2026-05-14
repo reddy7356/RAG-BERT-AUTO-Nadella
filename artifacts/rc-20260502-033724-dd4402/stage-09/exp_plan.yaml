@@ -1,0 +1,48 @@
+ablations:
+- Remove retrieval module and use generation only
+- Replace dense retrieval with BM25 sparse retrieval alone
+baselines:
+- Full Fine-Tuning
+- LoRA
+compute_budget:
+- 'Fine-tuning: 4x A100 80GB GPUs for 48 hours'
+- 'Inference: 1x A10G GPU per concurrent user session'
+- 'FAISS index construction: 8-core CPU with 64GB RAM'
+- 'Estimated monthly inference cost: under $2000 USD at 10000 queries'
+- 'Storage for vector index: approximately 50GB for 1M document chunks'
+- 'Total experiment budget: 200 GPU-hours for ablation studies'
+datasets:
+- MMLU
+- Alpaca
+- HellaSwag
+metrics:
+- Precision at comorbidity extraction
+- Recall at comorbidity extraction
+- F1 score per comorbidity category
+- Mean average precision (MAP) for retrieval
+- Exact match accuracy against gold standard annotations
+- Clinical validity score assessed by board-certified anesthesiologists
+- Latency in seconds per patient query
+- Hallucination rate on unseen patient records
+objectives:
+- Accurately identify all documented preoperative comorbidities from unstructured
+  notes
+- Reduce clinician time spent on chart review before surgery
+- Minimize false negatives to prevent missed high-risk conditions
+- Provide traceable evidence citations for each retrieved comorbidity
+- Support ASA physical status classification automation
+- Ensure compliance with HIPAA and clinical data governance standards
+proposed_methods:
+- Retrieval-Augmented Generation (RAG) with FAISS index over clinical notes
+- Hybrid sparse-dense retrieval combining BM25 and sentence embeddings
+- Fine-tuned LLM on preoperative assessment notes using LoRA adapters
+- Structured comorbidity extraction via chain-of-thought prompting
+risks:
+- Hallucination of non-existent comorbidities leading to inappropriate surgical decisions
+- Missed critical comorbidities due to retrieval failures on rare conditions
+- Model bias against underrepresented patient demographics
+- Data privacy breaches if PHI is exposed during inference
+- Overreliance on bot output without clinician verification
+- Performance degradation on notes from different hospital systems
+- Outdated training data failing to reflect current clinical terminology
+topic: clinical insight bot to retrieve preoperative comorbidity

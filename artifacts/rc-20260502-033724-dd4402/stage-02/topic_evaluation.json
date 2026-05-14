@@ -1,0 +1,7 @@
+{
+  "novelty": 3,
+  "specificity": 4,
+  "feasibility": 6,
+  "overall": 4.3,
+  "suggestion": "Refine to: 'Structured Clinical Information Extraction for Preoperative Risk Stratification: A Transformer-Based NER and Relation Extraction Framework for Comorbidity Detection from Unstructured EHR Notes.' This sharpens the ML contribution by specifying the model architecture (e.g., fine-tuned ClinicalBERT or LLM with PEFT), the task formulation (NER + relation extraction), the dataset (MIMIC-IV operative notes), and a measurable clinical outcome (ASA score prediction or 30-day mortality correlation). It also addresses a concrete gap \u2014 most existing systems rely on structured ICD codes rather than extracting nuanced comorbidity context from free-text narratives \u2014 making the novelty and specificity much stronger for a top-tier venue like ACL, EMNLP, or CHIL."
+}

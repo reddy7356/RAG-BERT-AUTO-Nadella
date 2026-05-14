@@ -1,0 +1,327 @@
+{
+  "summary": {
+    "total": 35,
+    "verified": 35,
+    "suspicious": 0,
+    "hallucinated": 0,
+    "skipped": 0,
+    "integrity_score": 1.0
+  },
+  "results": [
+    {
+      "cite_key": "hassija2023interpreting",
+      "title": "Interpreting Black-Box Models: A Review on Explainable Artificial Intelligence",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Interpreting Black-Box Models: A Review on Explainable Artificial Intelligence'",
+      "relevance_score": 0.2
+    },
+    {
+      "cite_key": "araujo2020trust",
+      "title": "In AI we trust? Perceptions about automated decision-making by artificial intelligence",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'In AI we trust? Perceptions about automated decision-making by artificial intelligence'",
+      "relevance_score": 0.1
+    },
+    {
+      "cite_key": "clusmann2023future",
+      "title": "The future landscape of large language models in medicine",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'The future landscape of large language models in medicine'",
+      "relevance_score": 0.4
+    },
+    {
+      "cite_key": "mosqueirarey2022humanintheloop",
+      "title": "Human-in-the-loop machine learning: a state of the art",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Human-in-the-loop machine learning: a state of the art'",
+      "relevance_score": 0.2
+    },
+    {
+      "cite_key": "asan2020artificial",
+      "title": "Artificial Intelligence and Human Trust in Healthcare: Focus on Clinicians",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Artificial Intelligence and Human Trust in Healthcare: Focus on Clinicians'",
+      "relevance_score": 0.2
+    },
+    {
+      "cite_key": "harrer2023attention",
+      "title": "Attention is not all you need: the complicated case of ethically using large language models in healthcare and medicine",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Attention is not all you need: the complicated case of ethically using large language models in healthcare and medicine'",
+      "relevance_score": 0.3
+    },
+    {
+      "cite_key": "tian2023opportunities",
+      "title": "Opportunities and challenges for ChatGPT and large language models in biomedicine and health",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Opportunities and challenges for ChatGPT and large language models in biomedicine and health'",
+      "relevance_score": 0.4
+    },
+    {
+      "cite_key": "bach2022systematic",
+      "title": "A Systematic Literature Review of User Trust in AI-Enabled Systems: An HCI Perspective",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'A Systematic Literature Review of User Trust in AI-Enabled Systems: An HCI Perspective'",
+      "relevance_score": 0.1
+    },
+    {
+      "cite_key": "ke2025retrieval",
+      "title": "Retrieval augmented generation for 10 large language models and its generalizability in assessing medical fitness",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Retrieval augmented generation for 10 large language models and its generalizability in assessing medical fitness'",
+      "relevance_score": 0.85
+    },
+    {
+      "cite_key": "kooten2021preoperative",
+      "title": "Preoperative risk factors for major postoperative complications after complex gastrointestinal cancer surgery: A systematic review",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Preoperative risk factors for major postoperative complications after complex gastrointestinal cancer surgery: A systematic review'",
+      "relevance_score": 0.65
+    },
+    {
+      "cite_key": "drain2022high",
+      "title": "High Mortality After Total Knee Arthroplasty Periprosthetic Joint Infection is Related to Preoperative Morbidity and the Disease Process but Not Treatment",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'High Mortality After Total Knee Arthroplasty Periprosthetic Joint Infection is Related to Preoperative Morbidity and the Disease Process but Not Treatment'",
+      "relevance_score": 0.55
+    },
+    {
+      "cite_key": "benker2021impact",
+      "title": "Impact of preoperative comorbidities on postoperative complication rate and outcome in surgically resected non-small cell lung cancer patients",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Impact of preoperative comorbidities on postoperative complication rate and outcome in surgically resected non-small cell lung cancer patients'",
+      "relevance_score": 0.6
+    },
+    {
+      "cite_key": "kitcharanant2022development",
+      "title": "Development and internal validation of a machine-learning-developed model for predicting 1-year mortality after fragility hip fracture",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Development and internal validation of a machine-learning-developed model for predicting 1-year mortality after fragility hip fracture'",
+      "relevance_score": 0.5
+    },
+    {
+      "cite_key": "mchugh2022preoperative",
+      "title": "Preoperative Comorbidities Associated With Early Mortality in Hip Fracture Patients: A Multicenter Study",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Preoperative Comorbidities Associated With Early Mortality in Hip Fracture Patients: A Multicenter Study'",
+      "relevance_score": 0.65
+    },
+    {
+      "cite_key": "cavalli2022number",
+      "title": "Number of comorbidities and their impact on perioperative outcome and costs \u2013 a single centre cohort study",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Number of comorbidities and their impact on perioperative outcome and costs \u2013 a single centre cohort study'",
+      "relevance_score": 0.6
+    },
+    {
+      "cite_key": "hofer2021retrospective",
+      "title": "A Retrospective Analysis Demonstrates That a Failure to Document Key Comorbid Diseases in the Anesthesia Preoperative Evaluation Associates With Increased Length of Stay and Mortality",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'A Retrospective Analysis Demonstrates That a Failure to Document Key Comorbid Diseases in the Anesthesia Preoperative Evaluation Associates With Increased Length of Stay and Mortality'",
+      "relevance_score": 0.75
+    },
+    {
+      "cite_key": "brydges2024testing",
+      "title": "Testing Machine Learning Models to Predict Postoperative Ileus after Colorectal Surgery",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Testing Machine Learning Models to Predict Postoperative Ileus after Colorectal Surgery'",
+      "relevance_score": 0.45
+    },
+    {
+      "cite_key": "laursen2021fatal",
+      "title": "Fatal outcome and intensive care unit admission after total hip and knee arthroplasty: An analytic of preoperative frailty and comorbidities",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Fatal outcome and intensive care unit admission after total hip and knee arthroplasty: An analytic of preoperative frailty and comorbidities'",
+      "relevance_score": 0.6
+    },
+    {
+      "cite_key": "basile2025exploitation",
+      "title": "The exploitation of data to support decision-making in healthcare: a systematic literature review and future research directions",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'The exploitation of data to support decision-making in healthcare: a systematic literature review and future research directions'",
+      "relevance_score": 0.3
+    },
+    {
+      "cite_key": "remmel2024preoperative",
+      "title": "Preoperative comorbidities as a predictor of EBWL after bariatric surgery: a retrospective cohort study",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Preoperative comorbidities as a predictor of EBWL after bariatric surgery: a retrospective cohort study'",
+      "relevance_score": 0.6
+    },
+    {
+      "cite_key": "owoyemi2025opensource",
+      "title": "Open-Source Retrieval Augmented Generation Framework for Retrieving Accurate Medication Insights from Formularies for African Healthcare Workers",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Open-Source Retrieval Augmented Generation Framework for Retrieving Accurate Medication Insights from Formularies for African Healthcare Workers'",
+      "relevance_score": 0.6
+    },
+    {
+      "cite_key": "li2025association",
+      "title": "Association between combinations of preoperative comorbidities and postoperative delirium in older patients: a matched cohort study",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Association between combinations of preoperative comorbidities and postoperative delirium in older patients: a matched cohort study'",
+      "relevance_score": 0.65
+    },
+    {
+      "cite_key": "wu2025impact",
+      "title": "Impact of preoperative comorbidities on postoperative complication rates and survival outcome in patients with head and neck cancer undergoing surgical treatment",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Impact of preoperative comorbidities on postoperative complication rates and survival outcome in patients with head and neck cancer undergoing surgical treatment'",
+      "relevance_score": 0.6
+    },
+    {
+      "cite_key": "mutinda2026health",
+      "title": "Health System Scale Semantic Search Across Unstructured Clinical Notes",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'Health System Scale Semantic Search Across Unstructured Clinical Notes'",
+      "relevance_score": 0.65
+    },
+    {
+      "cite_key": "lee2025clinical",
+      "title": "Clinical ModernBERT: An efficient and long context encoder for biomedical text",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'Clinical ModernBERT: An efficient and long context encoder for biomedical text'",
+      "relevance_score": 0.5
+    },
+    {
+      "cite_key": "korom2025aibased",
+      "title": "AI-based Clinical Decision Support for Primary Care: A Real-World Study",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'AI-based Clinical Decision Support for Primary Care: A Real-World Study'",
+      "relevance_score": 0.55
+    },
+    {
+      "cite_key": "dhole2025retrieve",
+      "title": "To Retrieve or Not to Retrieve? Uncertainty Detection for Dynamic Retrieval Augmented Generation",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'To Retrieve or Not to Retrieve? Uncertainty Detection for Dynamic Retrieval Augmented Generation'",
+      "relevance_score": 0.45
+    },
+    {
+      "cite_key": "fang2025kirag",
+      "title": "KiRAG: Knowledge-Driven Iterative Retriever for Enhancing Retrieval-Augmented Generation",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'KiRAG: Knowledge-Driven Iterative Retriever for Enhancing Retrieval-Augmented Generation'",
+      "relevance_score": 0.4
+    },
+    {
+      "cite_key": "pan2025assessing",
+      "title": "Assessing Validity of ICD-10 Administrative Data in Coding Comorbidities",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'Assessing Validity of ICD-10 Administrative Data in Coding Comorbidities'",
+      "relevance_score": 0.7
+    },
+    {
+      "cite_key": "reichman2024dense",
+      "title": "Dense Passage Retrieval: Is it Retrieving?",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'Dense Passage Retrieval: Is it Retrieving?'",
+      "relevance_score": 0.35
+    },
+    {
+      "cite_key": "cheng2024unified",
+      "title": "Unified Active Retrieval for Retrieval Augmented Generation",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'Unified Active Retrieval for Retrieval Augmented Generation'",
+      "relevance_score": 0.5
+    },
+    {
+      "cite_key": "dimitri2024mining",
+      "title": "Mining comorbidities: a brief survey",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'Mining comorbidities: a brief survey'",
+      "relevance_score": 0.7
+    },
+    {
+      "cite_key": "rohanian2023lightweight",
+      "title": "Lightweight Transformers for Clinical Natural Language Processing",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "doi",
+      "details": "Confirmed via CrossRef: 'Lightweight transformers for clinical natural language processing'",
+      "relevance_score": 0.6
+    },
+    {
+      "cite_key": "schneider2023improving",
+      "title": "Improving ICD-based semantic similarity by accounting for varying degrees of comorbidity",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'Improving ICD-based semantic similarity by accounting for varying degrees of comorbidity'",
+      "relevance_score": 0.75
+    },
+    {
+      "cite_key": "nguyen2023mimicivicd",
+      "title": "Mimic-IV-ICD: A new benchmark for eXtreme MultiLabel Classification",
+      "status": "verified",
+      "confidence": 1.0,
+      "method": "openalex",
+      "details": "Confirmed via OpenAlex: 'Mimic-IV-ICD: A new benchmark for eXtreme MultiLabel Classification'",
+      "relevance_score": 0.55
+    }
+  ]
+}

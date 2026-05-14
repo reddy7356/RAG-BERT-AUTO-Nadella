@@ -1,0 +1,252 @@
+[
+  {
+    "figure_id": "fig_system_overview",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "The script has an unterminated string literal on the last line: edgecolor='#cccccc is missing the closing quote and parenthesis. The legend() call and plt.savefig()/plt.show() are never completed, so the script will crash and produce no output."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "There is no plt.savefig() or plt.show() call anywhere in the script. Even if the syntax error were fixed, no figure would be written to disk or displayed."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The legend is placed outside the axes (bbox_to_anchor=(1.02, 1.0)), but constrained_layout is used. While constrained_layout usually handles this, the combination with the very compact figure height (3.0 inches) may cause the legend to be clipped or overlap the title when rendered."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Bar annotation font size is 6.5pt, which is below the recommended minimum of 7–8pt for print legibility. At 300 DPI on a 7×3 inch figure, these labels may be difficult to read."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure height of 3.0 inches is quite compact for six grouped bar clusters with rotated x-axis labels, value annotations, and an external legend. This risks crowding and may cause label overlap or clipping."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The colorblind-safe palette selected (Paul Tol) is appropriate, but only three colors are used for the three bar groups. No explicit check or note is made that the chosen trio (#4477AA, #EE6677, #228833) is distinguishable under all common forms of color vision deficiency (deuteranopia may confuse #EE6677 and #228833 at small sizes)."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The primary style 'science'/'ieee' is wrapped in a try/except and may silently fall back to seaborn-whitegrid or the matplotlib default. The figure appearance is therefore environment-dependent and not reproducible across machines without the SciencePlots package."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The y-axis starts at 40 rather than 0, which visually exaggerates the differences between methods. For accuracy metrics this is common practice, but the caption does not note the truncated axis, which could mislead readers about the magnitude of improvement."
+      }
+    ],
+    "issue_count": 8
+  },
+  {
+    "figure_id": "fig_comorbidity_heatmap",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "The script is truncated mid-line at 'cb0 =' — the colorbar for Panel A, the entire Panel B (F1 heatmap), and the savefig call are missing. The figure cannot be rendered or saved as-is."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Cell annotation font size is 5.5pt, which is too small to be legible when printed at typical column widths. Minimum recommended is 7pt for annotations."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Axis label font size is set to 9pt (overriding the rcParams 10pt default), and tick labels are 8pt — borderline for print legibility. Labels should be ≥10pt and ticks ≥9pt."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure height of 3.0 inches is very compact for an 8×8 annotated heatmap pair. With 45-degree rotated x-tick labels and cell annotations at 5.5pt, content will be cramped and hard to read in print."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'Blues' colormap is used for the co-occurrence heatmap. While acceptable, it can be problematic for colorblind readers (blue-yellow colorblindness). A perceptually uniform colorblind-safe colormap such as 'viridis' or 'cividis' would be preferable."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Panel B (F1 scores heatmap) is referenced in the caption and implied by the two-subplot layout but is entirely absent from the script due to truncation, making the figure incomplete."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "The colorbar for Panel A is started ('cb0 =') but never completed. Without a colorbar, readers cannot interpret the color scale of the co-occurrence heatmap."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Panel titles are set to 10pt, which is below the recommended ≥12pt for publication-quality figure titles. The global axes.titlesize is 11pt but is overridden locally to 10pt."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "No plt.savefig() call is present in the script. The figure cannot be exported to a file for publication submission."
+      }
+    ],
+    "issue_count": 9
+  },
+  {
+    "figure_id": "fig_radar_capabilities",
+    "passed": false,
+    "issues": [
+      {
+        "type": "text_correctness",
+        "severity": "warning",
+        "message": "Missing x-axis label"
+      },
+      {
+        "type": "text_correctness",
+        "severity": "warning",
+        "message": "Missing y-axis label"
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "The script is truncated and incomplete — the title, legend, and savefig/show calls are missing. The figure cannot be rendered or saved as-is."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Global font.size is set to 8pt and axes.titlesize to 9pt, which are below the recommended minimums (title ≥12pt, labels ≥10pt) for publication readability when printed."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "legend.fontsize is 7pt, which is too small for comfortable reading in a printed publication."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "xtick.labelsize and ytick.labelsize are set to 7pt and 8pt respectively, falling below the recommended 10pt minimum for axis labels."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No tight_layout() or constrained_layout is explicitly called on the figure. While savefig.bbox='tight' partially compensates, explicit layout management is preferred for radar/polar plots to avoid clipping of axis labels."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend placement is not specified in the script (the legend call is missing due to truncation). For radar charts, the legend can easily overlap the plot area; explicit placement (e.g., bbox_to_anchor outside the axes) is strongly recommended."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Processing Speed values (0.90, 0.88) for baselines are notably higher than the proposed system (0.82), which may mislead readers into thinking baselines are superior on this axis. Consider adding a note or annotation clarifying the trade-off, or normalizing the axis direction."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The science/ieee style import is wrapped in a broad try/except that silently falls back to seaborn or default styles. This makes rendering non-deterministic across environments and could produce inconsistent publication output."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Fill alphas (0.25–0.35) are low and may cause overlapping filled regions to become indistinguishable when printed in grayscale. Consider using hatching patterns in addition to color fills for better accessibility."
+      }
+    ],
+    "issue_count": 11
+  },
+  {
+    "figure_id": "fig_error_analysis",
+    "passed": true,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Font sizes are small for publication: base font 8pt, title 9pt (below recommended ≥12pt), axis labels 8pt (below recommended ≥10pt), tick labels 7pt. These may be illegible when printed at column width."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend is placed outside the axes (bbox_to_anchor=(1.02, 1.0)) but constrained_layout is used. This combination can cause the legend to be clipped or the plot area to be compressed significantly, especially at the small figure size of 3.5x3.0 inches."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure size (3.5 x 3.0 inches) is very compact for a grouped bar chart with 5 categories and 3 systems plus an external legend. The external legend may not render correctly within this tight space."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Error proportions per system do not sum to 100% (clinical_bot sums to ~94.9%, tfidf_baseline to ~100%, bm25_baseline to ~100%), suggesting possible missing error categories or data inconsistency for the clinical bot."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No value labels (annotations) on bars make it difficult to read precise values, which is especially important for error analysis figures where exact proportions matter."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Bar edge color is white with linewidth 0.4, which provides minimal visual separation between adjacent bars of different systems. A light gray or slightly darker edge would improve readability."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Color choices are colorblind-safe (Paul Tol palette), which is good, but no pattern/hatch fills are used as a secondary differentiator for grayscale printing scenarios."
+      }
+    ],
+    "issue_count": 7
+  },
+  {
+    "figure_id": "fig_query_complexity",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Script is incomplete and contains a syntax error: 'ax.s' at the end is a truncated/broken statement. The script will fail to execute, meaning no figure is produced."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Font sizes are very small for publication: base font 8pt, title 9pt (should be ≥12pt), axis labels 7-8pt (should be ≥10pt), tick labels 7pt. These sizes may be appropriate for IEEE two-column format but are borderline and risk being unreadable when printed."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend font size is 7pt, which is below the recommended minimum of 8-9pt even for compact IEEE figures."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend placement is not explicitly set. With scatter points and a trend line, the legend may overlap data points. An explicit loc parameter (e.g., 'upper right' or 'lower left') should be specified."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Y-axis limits are never set (ax.set_ylim is missing). The axis will auto-scale, which may leave excessive whitespace or clip data depending on the data range."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The x-axis label describes a composite metric (token count × entity density, normalized) but the scatter data is generated from a single uniform complexity score. The label implies a 2D complexity measure that is not reflected in the data generation, creating a mismatch between caption and implementation."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No explicit grid styling is applied. The fallback style (default matplotlib) may not produce a clean professional grid if neither 'science'/'ieee' nor 'seaborn-v0_8-whitegrid' is available."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure size of 3.5×3.0 inches is very compact. At this size, even 300 DPI may not render text and markers clearly enough for a conference poster or slide; consider 5×4 inches for standalone figures."
+      }
+    ],
+    "issue_count": 8
+  }
+]

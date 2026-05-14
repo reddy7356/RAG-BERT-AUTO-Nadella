@@ -1,0 +1,309 @@
+baselines:
+- Full Fine-Tuning
+- LoRA
+- QLoRA
+datasets:
+- MMLU
+- HellaSwag
+- Alpaca
+experiment_plan:
+  baselines:
+    baseline_1:
+      description: 'Standard BM25 sparse retrieval (Okapi BM25) without any temporal
+        recency weighting or comorbidity-graph re-ranking. Represents the pre-neural
+        clinical information retrieval standard and the ''no temporal awareness''
+        null condition for Hypothesis 2. Retrieved chunks passed directly to a BioBERT-base
+        classifier for comorbidity presence prediction.
+
+        '
+      implementation_spec:
+        algorithm_steps:
+        - 1. Tokenize corpus documents using clinical stopword-filtered BM25 tokenizer
+        - 2. Build inverted index over MedQA corpus passages
+        - 3. For each query, retrieve top-K passages by BM25 score (K=5)
+        - 4. Concatenate query + retrieved passages as [CLS] query [SEP] passage1
+          ... [SEP]
+        - 5. Pass concatenated input to BioBERT-base-uncased encoder
+        - 6. Apply linear classification head on [CLS] token for binary comorbidity
+          presence
+        - 7. Output probability score; threshold at 0.5 for commission/omission scoring
+        class_name: BM25SparseRetrievalClassifier
+        differentiator: 'No dense retrieval, no temporal scoring, no threshold tuning.
+          Pure lexical retrieval + pretrained clinical encoder. Establishes the floor
+          for directional error asymmetry measurement.
+
+          '
+        key_hyperparameters:
+          b: 0.75
+          biobert_model: dmis-lab/biobert-base-cased-v1.2
+          classification_lr: 2.0e-05
+          k1: 1.5
+          max_seq_length: 512
+          top_k_passages: 5
+        key_methods:
+        - __init__
+        - index_corpus
+        - retrieve
+        - classify
+        - predict
+        loss_function: L = BCE(sigmoid(W * h_CLS + b), y_label)
+      name: BM25_sparse_retrieval_no_temporal_scoring
+      reference: 'Robertson & Zaragoza (2009) BM25; BioBERT: Lee et al. (2020) Bioinformatics'
+      why_competitive: 'BM25 remains a strong baseline in clinical IR and is used
+        in production EHR search systems. BioBERT is a well-validated clinical NLP
+        backbone. This is the ''no RAG, no temporal'' lower bound.
+
+        '
+    baseline_2:
+      description: 'Standard dense passage retrieval using sentence-transformers (all-MiniLM-L6-v2
+        fine-tuned on clinical text) with fixed cosine similarity threshold (0.70)
+        and no temporal recency weighting. Represents the ''modern RAG without temporal
+        awareness'' condition — the direct ablation target for Hypothesis 2. This
+        is the current near-SOTA approach for clinical QA retrieval pipelines as of
+        2024.
+
+        '
+      implementation_spec:
+        algorithm_steps:
+        - 1. Encode all corpus passages with sentence-transformer (clinical fine-tuned
+          MiniLM)
+        - 2. Store passage embeddings in FAISS flat index
+        - 3. For each query, encode query and compute cosine similarity to all passages
+        - 4. Retrieve passages with cosine similarity > fixed_threshold (0.70)
+        - 5. If no passages exceed threshold, return top-1 regardless (fallback)
+        - 6. Concatenate query + retrieved passages and pass to BioBERT classifier
+        - 7. Binary comorbidity presence prediction via [CLS] linear head
+        class_name: DenseRetrievalRAGClassifier
+        differentiator: 'Dense retrieval replaces BM25 but threshold is fixed at 0.70
+          with no temporal weighting. Isolates the effect of dense vs. sparse retrieval
+          independent of temporal provenance.
+
+          '
+        key_hyperparameters:
+          classification_lr: 2.0e-05
+          cosine_threshold: 0.7
+          encoder_model: sentence-transformers/all-MiniLM-L6-v2
+          faiss_index_type: IndexFlatIP
+          max_seq_length: 512
+          top_k_passages: 5
+        key_methods:
+        - __init__
+        - encode_corpus
+        - retrieve_by_cosine
+        - classify
+        - predict
+        loss_function: L = BCE(sigmoid(W * h_CLS + b), y_label)
+      name: dense_retrieval_cosine_threshold_RAG_no_temporal
+      reference: 'Reimers & Gurevych (2019) Sentence-BERT; Clinical RAG: Zakka et
+        al. (2024) ''Almanac: Retrieval-Augmented Language Models for Clinical Medicine'',
+        NEJM AI 2024 — represents current SOTA clinical RAG without temporal scoring.
+
+        '
+      why_competitive: 'Dense retrieval with sentence transformers outperforms BM25
+        on most clinical NLP benchmarks and represents the current standard for clinical
+        RAG pipelines. Zakka et al. (2024) is the most relevant recent SOTA comparison.
+
+        '
+  datasets:
+    factorial_design:
+      grid:
+      - regime: recent × high_stakes
+      - regime: recent × low_stakes
+      - regime: stale × high_stakes
+      - regime: stale × low_stakes
+      note: 'Full 2×2 factorial grid allows isolation of temporal recency effects
+        from comorbidity stakes effects. Each condition evaluated across all 6 method
+        conditions, enabling interaction analysis.
+
+        '
+    primary_dataset:
+      download_script: setup.py using `from datasets import load_dataset`
+      name: MedQA-USMLE (clinical NLP benchmark)
+      path: /workspace/data/medqa
+      rationale: 'MedQA contains clinical vignettes with comorbidity-relevant content
+        and structured answer choices, providing a proxy for preoperative comorbidity
+        retrieval evaluation where ground-truth labels exist. Used as the document
+        corpus for RAG retrieval.
+
+        '
+      size: ~12,000 questions with clinical context passages
+      source: 'HuggingFace datasets: bigbio/med_qa'
+      split_used: train (for corpus), test (for evaluation queries)
+    regime_factors:
+      factor_1_temporal_recency:
+        levels:
+        - 'recent: documents dated within simulated 6-month preoperative window'
+        - 'stale: documents dated > 24 months before simulated surgery date'
+        name: document_recency
+        rationale: 'Tests Hypothesis 2 — whether temporal provenance scoring differentiates
+          current vs. historically resolved comorbidities. Each query is evaluated
+          under both regimes to isolate temporal sensitivity.
+
+          '
+      factor_2_comorbidity_stakes:
+        levels:
+        - 'high_stakes: malignant hyperthermia susceptibility, anticoagulation, renal
+          impairment, cardiac disease (4 categories)'
+        - 'low_stakes: mild allergies, resolved infections, minor musculoskeletal
+          conditions (4 categories)'
+        name: comorbidity_risk_level
+        rationale: 'Tests whether directional error asymmetry is amplified for safety-critical
+          comorbidities vs. low-stakes flags — core prediction of Hypothesis 1.
+
+          '
+    secondary_dataset:
+      download_script: setup.py
+      name: PubMedQA
+      path: /workspace/data/pubmedqa
+      rationale: 'PubMedQA provides biomedical question-answer pairs with supporting
+        abstracts, enabling evaluation of retrieval faithfulness against structured
+        biomedical evidence — a proxy for the Elixhauser/Charlson ontology faithfulness
+        scoring in Hypothesis 1.
+
+        '
+      source: 'HuggingFace datasets: pubmed_qa (pqa_labeled)'
+      split_used: test (500 labeled instances)
+    synthetic_comorbidity_queries:
+      description: '75 structured comorbidity queries generated programmatically from
+        MedQA vignettes by extracting condition mentions and constructing retrieval
+        probes of the form: ''Does this patient have [comorbidity] that is currently
+        active?'' Temporal labels assigned by heuristic date-phrase extraction from
+        vignette text.
+
+        '
+      generation_method: rule-based extraction + keyword matching, no LLM generation
+      ground_truth: MedQA answer key + manual keyword annotation for comorbidity presence
+  hardware: NVIDIA RTX 6000 Ada, 49140 MB VRAM, single GPU
+  objectives:
+    constraints:
+    - All experiments must complete within 1800s on a single RTX 6000 Ada
+    - Minimum 5 seeds per condition for statistical validity
+    - Maximum 6 total conditions to respect compute budget
+    primary:
+    - Test whether RAG retrieval hyperparameters (chunk size × similarity threshold)
+      produce systematic directional asymmetry in commission vs. omission errors for
+      preoperative comorbidity flags (Hypothesis 1)
+    - Quantify whether a recall-optimized RAG configuration achieves a Pareto-optimal
+      clinical safety operating point with commission:omission ratio ≥ 3:1 for high-stakes
+      comorbidities
+    secondary:
+    - Measure whether temporal provenance scoring reduces false acceptance of stale
+      comorbidity flags compared to standard cosine-similarity ranking (Hypothesis
+      2 proxy)
+    - Establish per-experience-level error profiles to inform deployment targeting
+      (Hypothesis 3 proxy via synthetic user-level stratification)
+  proposed_methods:
+    method_1:
+      description: 'RAG pipeline configured for maximum recall of safety-critical
+        comorbidities via low cosine similarity threshold (0.60) and large chunk size
+        (512 tokens). Implements the ''fail-loud'' aerospace safety philosophy: accepts
+        elevated commission errors to minimize life-threatening omissions. Directly
+        tests the Pareto-optimal high-recall operating point predicted in Hypothesis
+        1. Includes commission:omission ratio logging per comorbidity risk category.
+
+        '
+      implementation_spec:
+        algorithm_steps:
+        - 1. Chunk corpus into 512-token segments with 64-token overlap
+        - 2. Encode chunks with clinical sentence-transformer
+        - 3. For each query, retrieve ALL passages with cosine similarity > 0.60
+        - '4. Apply comorbidity category filter: high-stakes categories get additional
+          0.05 threshold reduction (effective threshold 0.55)'
+        - 5. Concatenate query + all retrieved passages (up to 10) for BioBERT input
+        - 6. Binary classification via [CLS] head with lowered decision threshold
+          (0.40) to further favor recall over precision
+        - '7. Log per-prediction: retrieved_count, max_similarity, decision_threshold,
+          comorbidity_category, predicted_label, true_label'
+        - 8. Compute commission:omission ratio per batch for safety ROC analysis
+        class_name: RecallOptimizedAsymmetricSafetyRAG
+        differentiator: 'Explicit asymmetric loss weighting for false negatives on
+          high-stakes comorbidities, combined with lowered retrieval AND decision
+          thresholds. Only method that implements aerospace-style fail-loud configuration
+          with commission:omission ratio as a first-class logged metric.
+
+          '
+        key_hyperparameters:
+          asymmetric_loss_alpha: 0.3
+          chunk_overlap_tokens: 64
+          chunk_size_tokens: 512
+          cosine_threshold_base: 0.6
+          decision_threshold: 0.4
+          fn_penalty_weight: 2.0
+          high_stakes_threshold_reduction: 0.05
+          top_k_max: 10
+        key_methods:
+        - __init__
+        - encode_corpus_large_chunks
+        - retrieve_low_threshold
+        - score_asymmetric_errors
+        - compute_commission_omission_ratio
+        - classify
+        - predict
+        loss_function: 'L = BCE(sigmoid(W * h_CLS + b), y_label) + alpha * recall_penalty
+          where recall_penalty = mean(FN_high_stakes) * 2.0 (asymmetric weighting)
+          alpha = 0.3
+
+          '
+      name: recall_optimized_RAG_low_threshold_asymmetric_safety_config
+    method_2:
+      description: 'RAG pipeline augmented with temporal provenance scoring: each
+        retrieved passage receives a recency decay score based on extracted date mentions
+        (exponential decay, half-life 365 days). Final ranking combines cosine similarity
+        with temporal recency score. Tests Hypothesis 2 — whether temporal evidence
+        chain scoring reduces false acceptance of stale comorbidity flags compared
+        to cosine-only retrieval.
+
+        '
+      implementation_spec:
+        algorithm_steps:
+        - 1. Chunk corpus into 256-token segments with 32-token overlap
+        - 2. For each chunk, extract date mentions using regex patterns (YYYY-MM-DD,
+          'X months ago', 'X years ago', 'history of')
+        - '3. Assign temporal anchor to each chunk: most recent date mention or document-level
+          date if no inline dates found'
+        - '4. Compute recency decay score: r(t) = exp(-lambda * delta_days) where
+          lambda = ln(2)/365 (half-life 1 year), delta_days = simulated_surgery_date
+          - chunk_anchor_date'
+        - 5. Encode chunks with clinical sentence-transformer
+        - '6. For each query, compute combined score: S = beta * cosine_sim + (1 -
+          beta) * recency_score, beta = 0.7'
+        - 7. Retrieve top-K passages by combined score S (threshold 0.65)
+        - '8. Append temporal provenance metadata to input: ''[DATE: {anchor}][RECENCY:
+          {score:.2f}] {passage_text}'''
+        - 9. BioBERT classification on provenance-augmented input
+        class_name: TemporalProvenanceDecayRAG
+        differentiator: Only method that explicitly models temporal distance between
+          document date and simulated surgery date as a first-class retrieval signal.
+          Provenance metadata is injected as structured prefix tokens into the BioBERT
+        key_hyperparameters:
+          chunk_overlap_tokens: 32
+          chunk_size_tokens: 256
+          combined_threshold: 0.65
+          cosine_weight: 0.7
+          date_regex_patterns:
+          - \d{4}-\d{2}-\d{2}
+          - (\d+)\s+(months?|years?)\s+ago
+          - history\s+of
+          - previously\s+diagnosed
+          recency_weight_beta: 0.7
+          temporal_decay_halflife_days: 365
+          top_k_passages: 5
+        key_methods:
+        - __init__
+        - extract_temporal_markers
+        - compute_recency_decay_score
+        - retrieve_with_temporal_reranking
+        - classify_with_provenance
+        - predict
+        loss_function: 'L = BCE(sigmoid(W * h_CLS + b), y_label) No additional loss
+          term; temporal scoring is in retrieval stage only. Recency decay: r(t) =
+          exp(-ln(2)/365 * delta_days) Combined score: S = 0.7 * cosine_sim + 0.3
+          * r(t)
+
+          '
+      name: temporal_provenance_decay_RAG_with_recency_reranking
+  title: 'RAG-BERT Clinical Insight Bot: Asymmetric Error Profiling for Preoperative
+    Comorbidity Retrieval'
+  total_time_budget_seconds: 1800
+  version: '1.0'
+topic: clinical insight bot to retrieve preoperative comorbidity

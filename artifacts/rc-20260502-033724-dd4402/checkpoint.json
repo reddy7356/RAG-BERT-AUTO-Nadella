@@ -1,0 +1,38 @@
+{
+  "last_completed_stage": 23,
+  "last_completed_name": "CITATION_VERIFY",
+  "run_id": "rc-20260502-033724-dd4402",
+  "timestamp": "2026-05-02T12:44:00+00:00",
+  "hitl": {
+    "mode": "co-pilot",
+    "interventions_count": 4,
+    "last_intervention": {
+      "id": "73c547af-16c",
+      "type": "approve",
+      "stage": 23,
+      "stage_name": "CITATION_VERIFY",
+      "timestamp": "2026-05-02T12:44:00+00:00",
+      "human_input": {
+        "action": "approve",
+        "message": "",
+        "guidance": "",
+        "edited_files": {},
+        "config_changes": {},
+        "resources": [],
+        "rollback_to_stage": null,
+        "timestamp": "2026-05-02T12:44:00+00:00"
+      },
+      "pause_reason": "post_stage",
+      "stage_output_summary": "",
+      "quality_score": null,
+      "confidence_score": null,
+      "outcome": "Human chose: approve",
+      "accepted": true,
+      "duration_sec": 6.048792582994793
+    },
+    "pending_stage": null,
+    "collaboration_active": false,
+    "human_edits": [],
+    "total_human_time_sec": 238.9
+  }
+}

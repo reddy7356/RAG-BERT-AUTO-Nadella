@@ -1,0 +1,245 @@
+{
+  "test_summary": {
+    "timestamp": "2026-05-05T15:26:45.536913",
+    "total_tests": 16,
+    "successful_tests": 0,
+    "failed_tests": 16,
+    "success_rate": "0.00%"
+  },
+  "performance_metrics": {
+    "average_confidence": "N/A",
+    "median_confidence": "N/A",
+    "min_confidence": "N/A",
+    "max_confidence": "N/A",
+    "average_processing_time": "N/A",
+    "median_processing_time": "N/A",
+    "average_cases_retrieved": "N/A"
+  },
+  "test_results": [
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "chest pain",
+      "test_case_id": null,
+      "expected_conditions": [
+        "cardiac",
+        "coronary",
+        "myocardial",
+        "angina"
+      ],
+      "symptom": "chest pain"
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "shortness of breath",
+      "test_case_id": null,
+      "expected_conditions": [
+        "respiratory",
+        "pulmonary",
+        "pneumonia",
+        "COPD"
+      ],
+      "symptom": "shortness of breath"
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "chest pain and shortness of breath",
+      "test_case_id": null,
+      "expected_conditions": [
+        "cardiac",
+        "pulmonary",
+        "heart failure"
+      ],
+      "symptom": "chest pain and shortness of breath"
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "acid reflux",
+      "test_case_id": null,
+      "expected_conditions": [
+        "GERD",
+        "esophageal",
+        "gastric",
+        "reflux"
+      ],
+      "symptom": "acid reflux"
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "abdominal pain",
+      "test_case_id": null,
+      "expected_conditions": [
+        "gastrointestinal",
+        "appendicitis",
+        "bowel"
+      ],
+      "symptom": "abdominal pain"
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "fever and cough",
+      "test_case_id": null,
+      "expected_conditions": [
+        "pneumonia",
+        "respiratory infection",
+        "bronchitis"
+      ],
+      "symptom": "fever and cough"
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "diagnosis for fever, headache",
+      "test_case_id": "case_0041_mimic.txt",
+      "extracted_symptoms": [
+        "fever",
+        "headache",
+        "dizziness",
+        "weakness",
+        "back pain",
+        "confusion",
+        "seizure",
+        "palpitations"
+      ]
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "diagnosis for fever, constipation",
+      "test_case_id": "case_0088_mimic.txt",
+      "extracted_symptoms": [
+        "fever",
+        "constipation",
+        "weakness",
+        "back pain"
+      ]
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "diagnosis for fever, diarrhea",
+      "test_case_id": "case_0277_mimic.txt",
+      "extracted_symptoms": [
+        "fever",
+        "diarrhea",
+        "constipation",
+        "abdominal pain"
+      ]
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "diagnosis for chest pain, dyspnea",
+      "test_case_id": "case_0794_mimic.txt",
+      "extracted_symptoms": [
+        "chest pain",
+        "dyspnea",
+        "fever",
+        "nausea",
+        "vomiting",
+        "diarrhea",
+        "constipation",
+        "dizziness",
+        "abdominal pain"
+      ]
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "diagnosis for chest pain, fever",
+      "test_case_id": "case_0107_mimic.txt",
+      "extracted_symptoms": [
+        "chest pain",
+        "fever",
+        "cough",
+        "nausea",
+        "vomiting",
+        "abdominal pain"
+      ]
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "diagnosis for chest pain, palpitations",
+      "test_case_id": "case_0331_mimic.txt",
+      "extracted_symptoms": [
+        "chest pain",
+        "palpitations"
+      ]
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "diagnosis for chest pain, shortness of breath",
+      "test_case_id": "case_0859_patient.txt",
+      "extracted_symptoms": [
+        "chest pain",
+        "shortness of breath",
+        "fever",
+        "cough",
+        "nausea",
+        "vomiting",
+        "diarrhea",
+        "constipation",
+        "abdominal pain",
+        "seizure"
+      ]
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "diagnosis for fever, nausea",
+      "test_case_id": "case_0457_mimic.txt",
+      "extracted_symptoms": [
+        "fever",
+        "nausea",
+        "vomiting",
+        "diarrhea",
+        "constipation",
+        "headache",
+        "fatigue",
+        "weakness",
+        "abdominal pain",
+        "confusion",
+        "seizure"
+      ]
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "diagnosis for chest pain, shortness of breath",
+      "test_case_id": "case_0661_mimic.txt",
+      "extracted_symptoms": [
+        "chest pain",
+        "shortness of breath",
+        "fever",
+        "cough",
+        "nausea",
+        "vomiting",
+        "diarrhea",
+        "constipation",
+        "headache",
+        "fatigue",
+        "weakness",
+        "abdominal pain",
+        "confusion",
+        "seizure",
+        "palpitations"
+      ]
+    },
+    {
+      "success": false,
+      "error": "500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:5557/api/medical_query",
+      "test_query": "diagnosis for constipation",
+      "test_case_id": "case_0382_mimic.txt",
+      "extracted_symptoms": [
+        "constipation"
+      ]
+    }
+  ]
+}

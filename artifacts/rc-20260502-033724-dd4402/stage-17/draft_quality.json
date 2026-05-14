@@ -1,0 +1,211 @@
+{
+  "section_analysis": [
+    {
+      "heading": "Title",
+      "word_count": 8,
+      "canonical": "",
+      "bullet_density": 0.0,
+      "bullet_status": "ok"
+    },
+    {
+      "heading": "Abstract",
+      "word_count": 205,
+      "canonical": "abstract",
+      "target": [
+        180,
+        220
+      ],
+      "status": "ok",
+      "bullet_density": 0.0,
+      "bullet_status": "ok"
+    },
+    {
+      "heading": "Introduction",
+      "word_count": 607,
+      "canonical": "introduction",
+      "target": [
+        800,
+        1000
+      ],
+      "status": "short",
+      "bullet_density": 0.0,
+      "bullet_status": "ok"
+    },
+    {
+      "heading": "Related Work",
+      "word_count": 964,
+      "canonical": "related work",
+      "target": [
+        600,
+        800
+      ],
+      "status": "ok"
+    },
+    {
+      "heading": "Method",
+      "word_count": 3315,
+      "canonical": "method",
+      "target": [
+        1000,
+        1500
+      ],
+      "status": "long"
+    },
+    {
+      "heading": "Experiments",
+      "word_count": 1528,
+      "canonical": "experiments",
+      "target": [
+        800,
+        1200
+      ],
+      "status": "ok"
+    },
+    {
+      "heading": "Results",
+      "word_count": 2983,
+      "canonical": "results",
+      "target": [
+        600,
+        800
+      ],
+      "status": "long"
+    },
+    {
+      "heading": "Discussion",
+      "word_count": 498,
+      "canonical": "discussion",
+      "target": [
+        400,
+        600
+      ],
+      "status": "ok",
+      "bullet_density": 0.0,
+      "bullet_status": "ok"
+    },
+    {
+      "heading": "Limitations",
+      "word_count": 342,
+      "canonical": "limitations",
+      "target": [
+        200,
+        300
+      ],
+      "status": "ok",
+      "bullet_density": 0.0,
+      "bullet_status": "ok"
+    },
+    {
+      "heading": "Conclusion",
+      "word_count": 184,
+      "canonical": "conclusion",
+      "target": [
+        200,
+        300
+      ],
+      "status": "short",
+      "bullet_density": 0.0,
+      "bullet_status": "ok"
+    },
+    {
+      "heading": "Method",
+      "word_count": 3315,
+      "canonical": "method",
+      "target": [
+        1000,
+        1500
+      ],
+      "status": "long"
+    },
+    {
+      "heading": "Experiments",
+      "word_count": 1528,
+      "canonical": "experiments",
+      "target": [
+        800,
+        1200
+      ],
+      "status": "ok"
+    },
+    {
+      "heading": "Results",
+      "word_count": 2983,
+      "canonical": "results",
+      "target": [
+        600,
+        800
+      ],
+      "status": "long"
+    },
+    {
+      "heading": "Results",
+      "word_count": 2983,
+      "canonical": "results",
+      "target": [
+        600,
+        800
+      ],
+      "status": "long"
+    },
+    {
+      "heading": "Discussion",
+      "word_count": 568,
+      "canonical": "discussion",
+      "target": [
+        400,
+        600
+      ],
+      "status": "ok",
+      "bullet_density": 0.0,
+      "bullet_status": "ok"
+    },
+    {
+      "heading": "Limitations",
+      "word_count": 316,
+      "canonical": "limitations",
+      "target": [
+        200,
+        300
+      ],
+      "status": "ok",
+      "bullet_density": 0.0,
+      "bullet_status": "ok"
+    },
+    {
+      "heading": "Conclusion",
+      "word_count": 128,
+      "canonical": "conclusion",
+      "target": [
+        200,
+        300
+      ],
+      "status": "severely_short",
+      "bullet_density": 0.0,
+      "bullet_status": "ok"
+    }
+  ],
+  "overall_warnings": [
+    "Introduction is under target (607 words, target 800-1000)",
+    "Method exceeds target (3315 words, target 1000-1500)",
+    "Results exceeds target (2983 words, target 600-800)",
+    "Conclusion is under target (184 words, target 200-300)",
+    "Method exceeds target (3315 words, target 1000-1500)",
+    "Results exceeds target (2983 words, target 600-800)",
+    "Results exceeds target (2983 words, target 600-800)",
+    "Conclusion is severely under target (128 words, target 200-300)",
+    "Section imbalance: method (3315 words) vs discussion (568 words) — ratio 5.8x",
+    "High weasel-word count: 23 instances (consider replacing vague words with precise language)"
+  ],
+  "revision_directives": [
+    "Expand Introduction from 607 to 800+ words.",
+    "Compress Method from 3315 to 1500 words or fewer.",
+    "Compress Results from 2983 to 800 words or fewer.",
+    "Expand Conclusion from 184 to 200+ words.",
+    "Compress Method from 3315 to 1500 words or fewer.",
+    "Compress Results from 2983 to 800 words or fewer.",
+    "Compress Results from 2983 to 800 words or fewer.",
+    "EXPAND Conclusion from 128 to 200+ words. Add substantive content — do NOT pad with filler.",
+    "Rebalance sections: expand discussion and/or compress method to achieve more even section lengths.",
+    "Replace vague hedging words (various, several, quite, fairly, rather, somewhat) with precise quantities or remove them."
+  ]
+}

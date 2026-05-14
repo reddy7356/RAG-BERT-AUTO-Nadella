@@ -1,0 +1,20 @@
+[
+  {
+    "figure_id": "fig_precision_recall_tradeoff",
+    "chart_type": "scatter_plot",
+    "output_filename": "fig_precision_recall_tradeoff.png",
+    "title": "Precision vs. Recall Trade-off for Comorbidity Detection",
+    "caption": "Scatter plot illustrating the trade-off between Precision and Recall for the clinical insight bot across different operating thresholds or comorbidity categories. Points closer to the top-right corner indicate superior retrieval performance.",
+    "section": "results",
+    "width": "single_column"
+  },
+  {
+    "figure_id": "fig_metric_distribution",
+    "chart_type": "violin_box",
+    "output_filename": "fig_metric_distribution.png",
+    "title": "Distribution of Retrieval Scores Across Comorbidity Instances",
+    "caption": "Violin and box plots showing the distribution of Precision, Recall, and F1 scores across individual comorbidity retrieval instances, capturing variance and outlier behavior of the clinical insight bot. Wider violin regions indicate higher density of instances at that score level.",
+    "section": "analysis",
+    "width": "double_column"
+  }
+]

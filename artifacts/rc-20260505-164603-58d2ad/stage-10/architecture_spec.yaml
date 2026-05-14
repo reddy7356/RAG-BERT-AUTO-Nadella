@@ -1,0 +1,623 @@
+```yaml
+files:
+  - name: config.py
+    generation_order: 1
+    dependencies: []
+    purpose: >
+      All hyperparameters, environment variables, endpoint configs, index strategy
+      configs, embedding dimension configs, and cost/budget constants for the
+      production Flask RAG server experiment.
+    classes:
+      - name: Config
+        fields:
+          # Flask server
+          - FLASK_PORT: 5557
+          - FLASK_HOST: "0.0.0.0"
+          - GUNICORN_WORKERS: 4
+          - GUNICORN_TIMEOUT: 120
+
+          # ClinicalBERT
+          - CLINICALBERT_MODEL_NAME: "emilyalsentzer/Bio_ClinicalBERT"
+          - EMBEDDING_DIM_FULL: 768
+          - EMBEDDING_DIM_PCA: 256
+          - MAX_SEQ_LEN: 512
+          - EMBEDDING_BATCH_SIZE: 32
+          - DEVICE: "cuda"  # fallback "cpu"
+
+          # Neon PostgreSQL / pgvector
+          - NEON_DB_URL: "postgresql://user:pass@host/db?sslmode=require"
+          - PGVECTOR_TABLE: "mimic_embeddings"
+          - PGVECTOR_TOP_K: 10
+          - HNSW_M: 16
+          - HNSW_EF_CONSTRUCTION: 64
+          - HNSW_EF_SEARCH: 40
+          - IVFFLAT_LISTS: 100
+          - IVFFLAT_PROBES: 10
+
+          # Redis cache
+          - REDIS_URL: "redis://localhost:6379/0"
+          - REDIS_TTL_SECONDS: 3600
+          - REDIS_MAX_CONNECTIONS: 50
+
+          # Retrieval / RAG
+          - RECALL_K_VALUES: [5, 10]
+          - SIMILARITY_THRESHOLD: 0.70
+          - MAX_RETRIEVED_CHARS: 4000
+
+          # Experiment conditions
+          - SEEDS: [42, 123, 456]
+          - TIME_BUDGET_SECONDS: 7200  # 2 hours total
+
+          # Metrics
+          - PRIMARY_METRIC: "recall_at_10"
+          - LATENCY_P95_TARGET_MS: 200.0
+          - UPTIME_TARGET_PCT: 99.9
+          - CONCURRENT_USERS: 50
+
+          # PCA
+          - PCA_N_COMPONENTS: 256
+          - PCA_RANDOM_STATE: 42
+
+          # Paths
+          - MIMIC_DATA_PATH: "./data/mimic_notes.jsonl"
+          - EMBEDDINGS_CACHE_PATH: "./cache/embeddings_full.npy"
+          - PCA_MODEL_PATH: "./cache/pca_model.pkl"
+          - RESULTS_PATH: "./results/"
+
+          # Ablation flags
+          - INDEX_TYPE: "hnsw"  # or "ivfflat"
+          - USE_PCA: false       # or true for 256-dim
+
+          # Evaluation
+          - LOAD_TEST_USERS: 100
+          - LOAD_TEST_DURATION_SECONDS: 240
+          - ICD9_GROUND_TRUTH_PATH: "./data/icd9_labels.json"
+
+      - name: MetricDef
+        fields:
+          - METRIC_DEF: >
+              PRIMARY_METRIC=recall_at_10 | measures fraction of relevant
+              MIMIC-III comorbidity cases retrieved in top-10 pgvector results
+              averaged over all test queries, range [0,1], higher is better.
+          - REGISTERED_CONDITIONS:
+              - "HNSWFullDim: HNSW index + 768-dim ClinicalBERT embeddings (baseline)"
+              - "IVFFlatFullDim: IVFFlat index + 768-dim ClinicalBERT embeddings"
+              - "HNSWPCADim: HNSW index + PCA-256-dim ClinicalBERT embeddings"
+              - "IVFFlatPCADim: IVFFlat index + PCA-256-dim ClinicalBERT embeddings"
+
+  - name: data.py
+    generation_order: 2
+    dependencies: [config.py]
+    purpose: >
+      MIMIC-III clinical note loading, ClinicalBERT tokenization and embedding
+      extraction, PCA dimensionality reduction, pgvector database ingestion,
+      Redis cache management, and evaluation dataset preparation.
+    classes:
+      - name: MIMICNoteLoader
+        methods:
+          - name: __init__
+            pseudocode: |
+              self.config = Config()
+              self.notes = []
+              self.icd9_labels = {}
+              # Load raw MIMIC-III JSONL notes from disk
+              # Each line: {"note_id": str, "text": str, "icd9_codes": [str], "hadm_id": str}
+
+          - name: load_notes
+            signature: (path: str) -> List[dict]
+            pseudocode: |
+              1. Open self.config.MIMIC_DATA_PATH as JSONL
+              2. For each line:
+                 a. Parse JSON -> record with keys: note_id, text, icd9_codes, hadm_id
+                 b. Strip PHI fields (name, dob, address) to ensure HIPAA compliance
+                 c. Truncate text to MAX_SEQ_LEN * 4 chars as pre-filter
+                 d. Append to self.notes
+              3. Load ICD-9 ground truth from ICD9_GROUND_TRUTH_PATH -> self.icd9_labels
+              4. Return self.notes  # List of N dicts
+
+          - name: get_train_test_split
+            signature: (test_fraction=0.1, seed=42) -> (List[dict], List[dict])
+            pseudocode: |
+              1. Set np.random.seed(seed)
+              2. indices = np.random.permutation(len(self.notes))
+              3. split_idx = int(len(self.notes) * (1 - test_fraction))
+              4. train_notes = [self.notes[i] for i in indices[:split_idx]]
+              5. test_notes  = [self.notes[i] for i in indices[split_idx:]]
+              6. Return (train_notes, test_notes)
+
+          - name: get_comorbidity_queries
+            signature: () -> List[dict]
+            pseudocode: |
+              # Build evaluation query set from test notes
+              1. queries = []
+              2. For each test_note in self.test_notes:
+                 a. query = {
+                      "query_text": test_note["text"][:512],
+                      "relevant_note_ids": [test_note["note_id"]],
+                      "icd9_codes": test_note["icd9_codes"],
+                      "hadm_id": test_note["hadm_id"]
+                    }
+                 b. queries.append(query)
+              3. Return queries  # List of Q dicts
+
+      - name: ClinicalBERTEmbedder
+        methods:
+          - name: __init__
+            pseudocode: |
+              self.config = Config()
+              self.device = torch.device(config.DEVICE if torch.cuda.is_available() else "cpu")
+              # Load tokenizer and model from HuggingFace hub
+              self.tokenizer = AutoTokenizer.from_pretrained(config.CLINICALBERT_MODEL_NAME)
+              self.model = AutoModel.from_pretrained(config.CLINICALBERT_MODEL_NAME)
+              self.model.to(self.device)
+              self.model.eval()
+              # Disable gradient computation for inference
+              for param in self.model.parameters():
+                  param.requires_grad = False
+
+          - name: embed_texts
+            signature: (texts: List[str], batch_size: int) -> np.ndarray
+            pseudocode: |
+              # Returns shape: [N, 768] float32 numpy array
+              all_embeddings = []
+              1. For batch_start in range(0, len(texts), batch_size):
+                 a. batch_texts = texts[batch_start : batch_start + batch_size]
+                 b. encoding = self.tokenizer(
+                      batch_texts,
+                      max_length=config.MAX_SEQ_LEN,
+                      padding=True,
+                      truncation=True,
+                      return_tensors="pt"
+                    )
+                 c. input_ids      # [B, seq_len]
+                 d. attention_mask # [B, seq_len]
+                 e. Move to self.device
+                 f. With torch.no_grad():
+                      outputs = self.model(input_ids=input_ids, attention_mask=attention_mask)
+                      # outputs.last_hidden_state: [B, seq_len, 768]
+                 g. # Mean pooling over non-padding tokens
+                    mask_expanded = attention_mask.unsqueeze(-1).float()  # [B, seq_len, 1]
+                    sum_embeddings = (outputs.last_hidden_state * mask_expanded).sum(dim=1)  # [B, 768]
+                    sum_mask = mask_expanded.sum(dim=1).clamp(min=1e-9)                      # [B, 1]
+                    batch_emb = (sum_embeddings / sum_mask).cpu().numpy()                    # [B, 768]
+                 h. all_embeddings.append(batch_emb)
+              2. result = np.concatenate(all_embeddings, axis=0)  # [N, 768]
+              3. Return result
+
+          - name: embed_single
+            signature: (text: str) -> np.ndarray
+            pseudocode: |
+              # Returns shape: [768] float32
+              1. result = self.embed_texts([text], batch_size=1)  # [1, 768]
+              2. Return result[0]  # [768]
+
+          - name: measure_inference_latency
+            signature: (texts: List[str], n_trials=10) -> dict
+            pseudocode: |
+              # Benchmark embedding latency
+              latencies_ms = []
+              1. For _ in range(n_trials):
+                 a. t0 = time.perf_counter()
+                 b. self.embed_texts(texts[:1], batch_size=1)
+                 c. t1 = time.perf_counter()
+                 d. latencies_ms.append((t1 - t0) * 1000)
+              2. Return {
+                   "mean_ms": float(np.mean(latencies_ms)),
+                   "p50_ms":  float(np.percentile(latencies_ms, 50)),
+                   "p95_ms":  float(np.percentile(latencies_ms, 95)),
+                   "device":  str(self.device)
+                 }
+
+      - name: PCAReducer
+        methods:
+          - name: __init__
+            pseudocode: |
+              self.config = Config()
+              self.pca = None
+              self.n_components = config.PCA_N_COMPONENTS  # 256
+              self.is_fitted = False
+
+          - name: fit
+            signature: (embeddings: np.ndarray) -> None
+            pseudocode: |
+              # embeddings: [N, 768]
+              1. from sklearn.decomposition import PCA
+              2. self.pca = PCA(n_components=self.n_components,
+                                random_state=self.config.PCA_RANDOM_STATE)
+              3. self.pca.fit(embeddings)  # Fit on training set only
+              4. self.is_fitted = True
+              5. # Log explained variance ratio
+              explained = float(np.sum(self.pca.explained_variance_ratio_))
+              6. Save PCA model to config.PCA_MODEL_PATH via pickle
+
+          - name: transform
+            signature: (embeddings: np.ndarray) -> np.ndarray
+            pseudocode: |
+              # embeddings: [N, 768] -> [N, 256]
+              1. Assert self.is_fitted
+              2. reduced = self.pca.transform(embeddings)  # [N, 256]
+              3. Return reduced.astype(np.float32)
+
+          - name: fit_transform
+            signature: (embeddings: np.ndarray) -> np.ndarray
+            pseudocode: |
+              1. self.fit(embeddings)
+              2. Return self.transform(embeddings)  # [N, 256]
+
+          - name: load
+            signature: (path: str) -> None
+            pseudocode: |
+              1. import pickle
+              2. With open(path, "rb") as f: self.pca = pickle.load(f)
+              3. self.is_fitted = True
+
+      - name: VectorDBManager
+        methods:
+          - name: __init__
+            pseudocode: |
+              self.config = Config()
+              self.conn = None
+              self.embedding_dim = None  # Set by subclass strategy
+              # Connect to Neon PostgreSQL with SSL
+              import psycopg2
+              self.conn = psycopg2.connect(config.NEON_DB_URL, sslmode="require")
+              self.conn.autocommit = False
+
+          - name: create_table
+            signature: (embedding_dim: int) -> None
+            pseudocode: |
+              self.embedding_dim = embedding_dim
+              1. cursor = self.conn.cursor()
+              2. Execute: CREATE EXTENSION IF NOT EXISTS vector;
+              3. Execute: CREATE TABLE IF NOT EXISTS mimic_embeddings (
+                   id          SERIAL PRIMARY KEY,
+                   note_id     TEXT NOT NULL UNIQUE,
+                   hadm_id     TEXT,
+                   icd9_codes  TEXT[],
+                   note_text   TEXT,
+                   embedding   vector({embedding_dim}),
+                   created_at  TIMESTAMP DEFAULT NOW()
+                 );
+              4. self.conn.commit()
+
+          - name: ingest_embeddings
+            signature: (notes: List[dict], embeddings: np.ndarray, batch_size=500) -> int
+            pseudocode: |
+              # embeddings: [N, D] where D is 768 or 256
+              # Returns number of rows inserted
+              inserted = 0
+              1. cursor = self.conn.cursor()
+              2. For batch_start in range(0, len(notes), batch_size):
+                 a. batch_notes = notes[batch_start : batch_start + batch_size]
+                 b. batch_embs  = embeddings[batch_start : batch_start + batch_size]
+                 c. For i, (note, emb) in enumerate(zip(batch_notes, batch_embs)):
+                    - emb_list = emb.tolist()  # list of floats, len D
+                    - Execute INSERT INTO mimic_embeddings
+                        (note_id, hadm_id, icd9_codes, note_text, embedding)
+                      VALUES (%s, %s, %s, %s, %s)
+                      ON CONFLICT (note_id) DO NOTHING
+                      with values (note["note_id"], note["hadm_id"],
+                                   note["icd9_codes"], note["text"][:2000],
+                                   emb_list)
+                    - inserted += 1
+                 d. self.conn.commit()
+              3. Return inserted
+
+          - name: query_similar
+            signature: (query_embedding: np.ndarray, top_k: int, filters: dict) -> List[dict]
+            pseudocode: |
+              # query_embedding: [D] float32
+              # Returns list of top_k result dicts with similarity scores
+              1. cursor = self.conn.cursor()
+              2. emb_str = str(query_embedding.tolist())
+              3. Build WHERE clause from filters dict (e.g., icd9_code filter)
+              4. Execute:
+                 SELECT note_id, hadm_id, icd9_codes, note_text,
+                        1 - (embedding <=> '{emb_str}'::vector) AS cosine_similarity
+                 FROM mimic_embeddings
+                 {where_clause}
+                 ORDER BY embedding <=> '{emb_str}'::vector
+                 LIMIT {top_k};
+              5. rows = cursor.fetchall()
+              6. results = []
+                 For row in rows:
+                   results.append({
+                     "note_id": row[0],
+                     "hadm_id": row[1],
+                     "icd9_codes": row[2],
+                     "note_text": row[3],
+                     "similarity_score": float(row[4])
+                   })
+              7. Return results
+
+          - name: get_throughput_qps
+            signature: (query_embedding: np.ndarray, n_queries=100) -> float
+            pseudocode: |
+              1. t0 = time.perf_counter()
+              2. For _ in range(n_queries):
+                 self.query_similar(query_embedding, top_k=10, filters={})
+              3. t1 = time.perf_counter()
+              4. elapsed = t1 - t0
+              5. Return float(n_queries / elapsed)  # QPS
+
+      - name: RedisCache
+        methods:
+          - name: __init__
+            pseudocode: |
+              self.config = Config()
+              import redis
+              self.client = redis.from_url(config.REDIS_URL,
+                                           max_connections=config.REDIS_MAX_CONNECTIONS)
+              self.ttl = config.REDIS_TTL_SECONDS
+              self.hits = 0
+              self.misses = 0
+
+          - name: make_key
+            signature: (query_text: str, top_k: int, filters: dict) -> str
+            pseudocode: |
+              1. import hashlib, json
+              2. payload = json.dumps({"q": query_text, "k": top_k, "f": filters},
+                                      sort_keys=True)
+              3. key = "rag:" + hashlib.sha256(payload.encode()).hexdigest()
+              4. Return key
+
+          - name: get
+            signature: (key: str) -> Optional[List[dict]]
+            pseudocode: |
+              1. raw = self.client.get(key)
+              2. If raw is None:
+                 self.misses += 1
+                 Return None
+              3. self.hits += 1
+              4. import json
+              5. Return json.loads(raw)
+
+          - name: set
+            signature: (key: str, value: List[dict]) -> None
+            pseudocode: |
+              1. import json
+              2. self.client.setex(key, self.ttl, json.dumps(value))
+
+          - name: get_hit_rate
+            signature: () -> float
+            pseudocode: |
+              1. total = self.hits + self.misses
+              2. If total == 0: Return 0.0
+              3. Return float(self.hits) / float(total)
+
+  - name: models.py
+    generation_order: 3
+    dependencies: [config.py, data.py]
+    purpose: >
+      Four RAG retrieval strategy classes implementing different combinations of
+      pgvector index type (HNSW vs IVFFlat) and embedding dimensionality (768 vs 256).
+      Each class encapsulates the full retrieval pipeline: embed query, optionally
+      reduce dims, query pgvector, cache results, and compute metrics.
+      Also contains Flask app factory and endpoint implementations.
+    classes:
+      - name: BaseRAGRetriever
+        methods:
+          - name: __init__
+            pseudocode: |
+              self.config = Config()
+              self.embedder = ClinicalBERTEmbedder()
+              self.db = VectorDBManager()
+              self.cache = RedisCache()
+              self.index_type = None       # Override in subclass
+              self.embedding_dim = None    # Override in subclass
+              self.use_pca = False         # Override in subclass
+              self.pca_reducer = None      # Populated if use_pca=True
+              self.query_latencies_ms = [] # Track per-query latency
+              self.index_built = False
+
+          - name: build_index
+            signature: (notes: List[dict], embeddings: np.ndarray) -> None
+            pseudocode: |
+              # ABSTRACT — must be overridden by subclass
+              # Each subclass creates a DIFFERENT pgvector index type
+              raise NotImplementedError
+
+          - name: prepare_query_embedding
+            signature: (query_text: str) -> np.ndarray
+            pseudocode: |
+              # Returns [D] embedding where D = embedding_dim (768 or 256)
+              1. raw_emb = self.embedder.embed_single(query_text)  # [768]
+              2. If self.use_pca:
+                 emb = self.pca_reducer.transform(raw_emb.reshape(1, -1))[0]  # [256]
+              3. Else:
+                 emb = raw_emb  # [768]
+              4. Return emb  # [D]
+
+          - name: retrieve
+            signature: (query_text: str, top_k: int, filters: dict) -> (List[dict], float)
+            pseudocode: |
+              # Returns (results, latency_ms)
+              1. t0 = time.perf_counter()
+              2. cache_key = self.cache.make_key(query_text, top_k, filters)
+              3. cached = self.cache.get(cache_key)
+              4. If cached is not None:
+                 t1 = time.perf_counter()
+                 latency_ms = (t1 - t0) * 1000
+                 self.query_latencies_ms.append(latency_ms)
+                 Return (cached, latency_ms)
+              5. emb = self.prepare_query_embedding(query_text)  # [D]
+              6. results = self.db.query_similar(emb, top_k, filters)
+              7. self.cache.set(cache_key, results)
+              8. t1 = time.perf_counter()
+              9. latency_ms = (t1 - t0) * 1000
+              10. self.query_latencies_ms.append(latency_ms)
+              11. Return (results, latency_ms)
+
+          - name: compute_recall_at_k
+            signature: (queries: List[dict], k: int) -> float
+            pseudocode: |
+              # queries: list of {query_text, relevant_note_ids, icd9_codes}
+              # Returns Recall@k averaged over all queries
+              recalls = []
+              1. For query in queries:
+                 a. results, _ = self.retrieve(query["query_text"], top_k=k, filters={})
+                 b. retrieved_ids = set(r["note_id"] for r in results)
+                 c. relevant_ids  = set(query["relevant_note_ids"])
+                 d. hit = len(retrieved_ids & relevant_ids)
+                 e. recall = float(hit) / max(len(relevant_ids), 1)
+                 f. recalls.append(recall)
+              2. Return float(np.mean(recalls))
+
+          - name: compute_mrr
+            signature: (queries: List[dict], k: int) -> float
+            pseudocode: |
+              # Mean Reciprocal Rank over top-k results
+              rr_list = []
+              1. For query in queries:
+                 a. results, _ = self.retrieve(query["query_text"], top_k=k, filters={})
+                 b. relevant_ids = set(query["relevant_note_ids"])
+                 c. rr = 0.0
+                 d. For rank_idx, result in enumerate(results, start=1):
+                    If result["note_id"] in relevant_ids:
+                      rr = 1.0 / rank_idx
+                      break
+                 e. rr_list.append(rr)
+              2. Return float(np.mean(rr_list))
+
+          - name: compute_ndcg_at_k
+            signature: (queries: List[dict], k: int) -> float
+            pseudocode: |
+              # NDCG@k using binary relevance
+              ndcg_list = []
+              1. For query in queries:
+                 a. results, _ = self.retrieve(query["query_text"], top_k=k, filters={})
+                 b. relevant_ids = set(query["relevant_note_ids"])
+                 c. # DCG
+                    dcg = 0.0
+                    For rank_idx, result in enumerate(results, start=1):
+                      rel = 1.0 if result["note_id"] in relevant_ids else 0.0
+                      dcg += rel / math.log2(rank_idx + 1)
+                 d. # Ideal DCG: all relevant docs at top positions
+                    ideal_hits = min(len(relevant_ids), k)
+                    idcg = sum(1.0 / math.log2(i + 2) for i in range(ideal_hits))
+                 e. ndcg = dcg / max(idcg, 1e-9)
+                 f. ndcg_list.append(ndcg)
+              2. Return float(np.mean(ndcg_list))
+
+          - name: compute_f1_icd9
+            signature: (queries: List[dict], k: int) -> float
+            pseudocode: |
+              # Comorbidity identification F1 vs ICD-9 ground truth
+              f1_list = []
+              1. For query in queries:
+                 a. results, _ = self.retrieve(query["query_text"], top_k=k, filters={})
+                 b. # Predicted ICD-9 codes = union of retrieved notes' codes
+                    pred_codes = set()
+                    For r in results: pred_codes.update(r["icd9_codes"])
+                 c. true_codes = set(query["icd9_codes"])
+                 d. tp = len(pred_codes & true_codes)
+                 e. precision = tp / max(len(pred_codes), 1)
+                 f. recall    = tp / max(len(true_codes), 1)
+                 g. f1 = 2 * precision * recall / max(precision + recall, 1e-9)
+                 h. f1_list.append(f1)
+              2. Return float(np.mean(f1_list))
+
+          - name: get_latency_stats
+            signature: () -> dict
+            pseudocode: |
+              1. If len(self.query_latencies_ms) == 0: Return {}
+              2. arr = np.array(self.query_latencies_ms)
+              3. Return {
+                   "p50_ms":  float(np.percentile(arr, 50)),
+                   "p95_ms":  float(np.percentile(arr, 95)),
+                   "mean_ms": float(np.mean(arr)),
+                   "n_queries": int(len(arr))
+                 }
+
+          - name: run_full_evaluation
+            signature: (queries: List[dict]) -> dict
+            pseudocode: |
+              1. recall_5  = self.compute_recall_at_k(queries, k=5)
+              2. recall_10 = self.compute_recall_at_k(queries, k=10)
+              3. mrr       = self.compute_mrr(queries, k=10)
+              4. ndcg_10   = self.compute_ndcg_at_k(queries, k=10)
+              5. f1        = self.compute_f1_icd9(queries, k=10)
+              6. latency   = self.get_latency_stats()
+              7. qps       = self.db.get_throughput_qps(
+                               self.prepare_query_embedding(queries[0]["query_text"]),
+                               n_queries=50
+                             )
+              8. cache_hr  = self.cache.get_hit_rate()
+              9. Return {
+                   "recall_at_5":   recall_5,
+                   "recall_at_10":  recall_10,
+                   "mrr":           mrr,
+                   "ndcg_at_10":    ndcg_10,
+                   "f1_icd9":       f1,
+                   "p50_ms":        latency.get("p50_ms", 0.0),
+                   "p95_ms":        latency.get("p95_ms", 0.0),
+                   "qps":           qps,
+                   "cache_hit_rate": cache_hr,
+                   "index_type":    self.index_type,
+                   "embedding_dim": self.embedding_dim
+                 }
+
+      - name: HNSWFullDimRetriever(BaseRAGRetriever)
+        differentiator: >
+          Uses HNSW pgvector index with full 768-dimensional ClinicalBERT embeddings.
+          HNSW provides approximate nearest neighbor search with graph-based traversal,
+          offering O(log N) query time with tunable ef_search for recall/speed tradeoff.
+          No PCA reduction — preserves all semantic information from ClinicalBERT.
+        overrides: [build_index]
+        methods:
+          - name: __init__
+            pseudocode: |
+              super().__init__()
+              self.index_type = "hnsw"
+              self.embedding_dim = self.config.EMBEDDING_DIM_FULL  # 768
+              self.use_pca = False
+              self.pca_reducer = None
+              # Create table with 768-dim vectors
+              self.db.create_table(embedding_dim=768)
+
+          - name: build_index
+            signature: (notes: List[dict], embeddings: np.ndarray) -> None
+            pseudocode: |
+              # embeddings: [N, 768] — FULL dimensionality, no PCA
+              # KEY DIFFERENCE: Creates HNSW index with cosine distance metric
+              1. cursor = self.db.conn.cursor()
+              2. # Ingest raw 768-dim embeddings into pgvector table
+                 self.db.ingest_embeddings(notes, embeddings, batch_size=500)
+              3. # Drop any existing index
+                 cursor.execute("DROP INDEX IF EXISTS mimic_emb_idx;")
+              4. # CREATE HNSW INDEX — graph-based ANN with M=16, ef_construction=64
+                 cursor.execute(f"""
+                   CREATE INDEX mimic_emb_idx
+                   ON mimic_embeddings
+                   USING hnsw (embedding vector_cosine_ops)
+                   WITH (m = {self.config.HNSW_M},
+                         ef_construction = {self.config.HNSW_EF_CONSTRUCTION});
+                 """)
+              5. # Set ef_search for query-time recall/speed tradeoff
+                 cursor.execute(f"SET hnsw.ef_search = {self.config.HNSW_EF_SEARCH};")
+              6. self.db.conn.commit()
+              7. self.index_built = True
+              8. # Log: HNSW index built on 768-dim vectors, M=16, ef_construction=64
+
+      - name: IVFFlatFullDimRetriever(BaseRAGRetriever)
+        differentiator: >
+          Uses IVFFlat pgvector index with full 768-dimensional ClinicalBERT embeddings.
+          IVFFlat partitions vectors into lists (Voronoi cells) and probes a subset
+          at query time, giving O(lists/probes * N/lists) search cost. Higher recall
+          requires probing more lists (probes param), trading latency for accuracy.
+          STRATEGICALLY DIFFERENT from HNSW: cluster-based vs graph-based ANN.
+        overrides: [build_index]
+        methods:
+          - name: __init__
+            pseudocode: |
+              super().__init__()
+              self.index_type = "ivfflat"
+              self.embedding_dim = self.config.EMBEDDING_DIM_FULL  # 768
+              self.use_pca = False
+              self.pca_reducer = None
+              self.db.create_table(embedding_dim=768)
+
+          - name: build_index
+            signature: (notes: List[dict], embeddings: np.ndarray) -> None
+            pseudocode: |
+              # embeddings: [N, 

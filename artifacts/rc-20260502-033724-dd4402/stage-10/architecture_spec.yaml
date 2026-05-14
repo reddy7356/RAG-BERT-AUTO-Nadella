@@ -1,0 +1,607 @@
+```yaml
+files:
+  - name: config.py
+    generation_order: 1
+    dependencies: []
+    purpose: >
+      Central hyperparameter and path configuration for all experiment conditions,
+      retrieval settings, model parameters, evaluation thresholds, and HIPAA-safe
+      data handling flags.
+    classes:
+      - name: Config
+        fields:
+          # ── Experiment meta ──────────────────────────────────────────────
+          - experiment_name: "clinical_insight_bot_comorbidity"
+          - seeds: [42, 123, 7]
+          - time_budget_seconds: 7200          # 2h wall-clock guard per condition
+          - results_path: "results.json"
+          - log_dir: "logs/"
+
+          # ── Data paths (de-identified / synthetic for blueprint) ─────────
+          - notes_corpus_path: "data/clinical_notes_chunks.jsonl"
+          - gold_annotations_path: "data/gold_comorbidities.jsonl"
+          - mmlu_path: "data/mmlu_medical.jsonl"
+          - alpaca_path: "data/alpaca_clinical.jsonl"
+          - hellaswag_path: "data/hellaswag_medical.jsonl"
+          - faiss_index_path: "data/faiss_index.bin"
+          - bm25_corpus_path: "data/bm25_corpus.pkl"
+
+          # ── Chunking & retrieval ─────────────────────────────────────────
+          - chunk_size: 256                    # tokens per document chunk
+          - chunk_overlap: 32
+          - top_k_dense: 5                     # FAISS top-k
+          - top_k_sparse: 5                    # BM25 top-k
+          - top_k_hybrid: 5                    # after RRF fusion
+          - rrf_k: 60                          # reciprocal rank fusion constant
+          - embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+          - embedding_dim: 384
+
+          # ── LLM backbone ─────────────────────────────────────────────────
+          - base_llm: "mistralai/Mistral-7B-Instruct-v0.2"
+          - max_input_tokens: 2048
+          - max_new_tokens: 512
+          - temperature: 0.1
+          - do_sample: false
+
+          # ── LoRA fine-tuning ──────────────────────────────────────────────
+          - lora_r: 16
+          - lora_alpha: 32
+          - lora_dropout: 0.05
+          - lora_target_modules: ["q_proj", "v_proj"]
+          - ft_epochs: 3
+          - ft_lr: 2.0e-4
+          - ft_batch_size: 4
+          - ft_grad_accum: 8
+          - ft_warmup_steps: 100
+          - ft_weight_decay: 0.01
+          - ft_max_grad_norm: 1.0
+          - ft_scheduler: "cosine"
+
+          # ── Full fine-tuning overrides ────────────────────────────────────
+          - full_ft_lr: 5.0e-5
+          - full_ft_epochs: 2
+          - full_ft_batch_size: 2
+
+          # ── Evaluation ───────────────────────────────────────────────────
+          - comorbidity_categories:
+              - "hypertension"
+              - "diabetes_mellitus"
+              - "coronary_artery_disease"
+              - "heart_failure"
+              - "chronic_kidney_disease"
+              - "copd"
+              - "obstructive_sleep_apnea"
+              - "obesity"
+              - "atrial_fibrillation"
+              - "peripheral_vascular_disease"
+          - exact_match_threshold: 0.85
+          - hallucination_check: true
+          - latency_budget_seconds: 5.0       # per-query SLA
+          - asa_classification_labels: [1, 2, 3, 4, 5]
+
+          # ── Privacy / compliance ─────────────────────────────────────────
+          - phi_scrub_enabled: true
+          - audit_log_enabled: true
+          - device: "cuda"
+          - fp16: true
+          - num_workers: 4
+
+  - name: data.py
+    generation_order: 2
+    dependencies: [config.py]
+    purpose: >
+      All data loading, preprocessing, FAISS index construction, BM25 index
+      construction, PHI scrubbing, and DataLoader/iterator creation.
+      Provides a single unified interface consumed by all experiment conditions.
+    functions:
+      - name: scrub_phi
+        signature: "(text: str, enabled: bool) -> str"
+        pseudocode: |
+          # HIPAA-safe: replace PHI tokens with placeholders
+          1. If not enabled, return text unchanged.
+          2. Apply regex patterns for:
+             - Patient names  → "[NAME]"
+             - Dates          → "[DATE]"
+             - MRN / ID nums  → "[ID]"
+             - Phone/fax      → "[PHONE]"
+             - Addresses      → "[ADDR]"
+          3. Return scrubbed_text
+
+      - name: load_clinical_notes
+        signature: "(config: Config) -> list[dict]"
+        pseudocode: |
+          # Returns list of {"chunk_id": str, "text": str, "source_doc": str}
+          1. Open config.notes_corpus_path (JSONL)
+          2. For each line: json.loads → record
+          3. Apply scrub_phi(record["text"], config.phi_scrub_enabled)
+          4. Yield / collect records
+          5. Return records  # len ≈ 1M chunks for production index
+
+      - name: load_gold_annotations
+        signature: "(config: Config) -> list[dict]"
+        pseudocode: |
+          # Returns list of {"patient_id": str, "note_text": str,
+          #                   "comorbidities": list[str], "asa_class": int}
+          1. Open config.gold_annotations_path (JSONL)
+          2. Parse each record; scrub PHI on note_text
+          3. Validate comorbidities ⊆ config.comorbidity_categories
+          4. Return records
+
+      - name: build_faiss_index
+        signature: "(chunks: list[dict], config: Config) -> (faiss.Index, list[dict])"
+        pseudocode: |
+          # Builds a flat L2 FAISS index over sentence embeddings
+          1. Load SentenceTransformer(config.embedding_model)
+          2. texts = [c["text"] for c in chunks]
+          3. embeddings = model.encode(texts, batch_size=256,
+                                       show_progress_bar=True,
+                                       convert_to_numpy=True)
+             # embeddings shape: [N_chunks, 384]
+          4. Normalize embeddings: embeddings /= np.linalg.norm(embeddings, axis=1, keepdims=True)
+          5. index = faiss.IndexFlatIP(config.embedding_dim)   # inner-product after L2-norm ≡ cosine
+          6. index.add(embeddings.astype(np.float32))
+          7. If config.faiss_index_path: faiss.write_index(index, path)
+          8. Return index, chunks   # chunks = metadata store aligned with index rows
+
+      - name: build_bm25_index
+        signature: "(chunks: list[dict], config: Config) -> BM25Okapi"
+        pseudocode: |
+          # Builds BM25 index using rank_bm25 library
+          1. tokenized = [chunk["text"].lower().split() for chunk in chunks]
+          2. bm25 = BM25Okapi(tokenized)
+          3. If config.bm25_corpus_path: pickle.dump(bm25, open(path, "wb"))
+          4. Return bm25
+
+      - name: load_auxiliary_datasets
+        signature: "(config: Config) -> dict[str, list[dict]]"
+        pseudocode: |
+          # Loads MMLU-medical, Alpaca-clinical, HellaSwag-medical for fine-tuning
+          1. datasets = {}
+          2. For each (name, path) in [("mmlu", config.mmlu_path),
+                                        ("alpaca", config.alpaca_path),
+                                        ("hellaswag", config.hellaswag_path)]:
+             a. If path exists: load JSONL → list[dict]
+             b. Else: generate_synthetic_fallback(name, n=200) for blueprint testing
+             c. datasets[name] = records
+          3. Return datasets
+
+      - name: generate_synthetic_fallback
+        signature: "(dataset_name: str, n: int) -> list[dict]"
+        pseudocode: |
+          # Produces minimal synthetic records so blueprint runs without real data
+          1. rng = np.random.default_rng(seed=42)
+          2. comorbidities_pool = ["hypertension", "diabetes_mellitus", "copd", ...]
+          3. records = []
+          4. For i in range(n):
+             a. sampled = rng.choice(comorbidities_pool, size=rng.integers(1,5), replace=False)
+             b. note = f"Patient presents with {', '.join(sampled)}. ..."
+             c. records.append({"patient_id": f"P{i:04d}", "note_text": note,
+                                 "comorbidities": list(sampled), "asa_class": int(rng.integers(1,5))})
+          5. Return records
+
+      - name: make_eval_batches
+        signature: "(gold_records: list[dict], batch_size: int) -> list[list[dict]]"
+        pseudocode: |
+          1. Shuffle gold_records with fixed seed
+          2. Split into batches of size batch_size
+          3. Return list of batches
+
+    classes:
+      - name: ClinicalDataStore
+        purpose: >
+          Stateful container holding all loaded indices and corpora;
+          passed to every experiment condition to avoid redundant loading.
+        methods:
+          - name: __init__
+            pseudocode: |
+              1. self.config = config
+              2. self.chunks = load_clinical_notes(config)          # list[dict]
+              3. self.gold_records = load_gold_annotations(config)  # list[dict]
+              4. self.aux_datasets = load_auxiliary_datasets(config)
+              5. self.faiss_index, self.chunk_meta = build_faiss_index(self.chunks, config)
+              6. self.bm25_index = build_bm25_index(self.chunks, config)
+              7. self.embedder = SentenceTransformer(config.embedding_model)
+              8. print(f"[DataStore] {len(self.chunks)} chunks | "
+                       f"{len(self.gold_records)} gold records loaded")
+
+          - name: dense_retrieve
+            signature: "(self, query: str, top_k: int) -> list[dict]"
+            pseudocode: |
+              # Returns top_k chunks by cosine similarity
+              1. q_emb = self.embedder.encode([query], convert_to_numpy=True)
+                 # q_emb shape: [1, 384]
+              2. q_emb /= np.linalg.norm(q_emb, axis=1, keepdims=True)
+              3. scores, indices = self.faiss_index.search(q_emb.astype(np.float32), top_k)
+                 # scores: [1, top_k], indices: [1, top_k]
+              4. results = []
+              5. For rank, (idx, score) in enumerate(zip(indices[0], scores[0])):
+                 a. chunk = dict(self.chunk_meta[idx])
+                 b. chunk["dense_score"] = float(score)
+                 c. chunk["dense_rank"] = rank
+                 d. results.append(chunk)
+              6. Return results
+
+          - name: sparse_retrieve
+            signature: "(self, query: str, top_k: int) -> list[dict]"
+            pseudocode: |
+              # Returns top_k chunks by BM25 score
+              1. tokens = query.lower().split()
+              2. bm25_scores = self.bm25_index.get_scores(tokens)  # shape: [N_chunks]
+              3. top_indices = np.argsort(bm25_scores)[::-1][:top_k]
+              4. results = []
+              5. For rank, idx in enumerate(top_indices):
+                 a. chunk = dict(self.chunk_meta[idx])
+                 b. chunk["bm25_score"] = float(bm25_scores[idx])
+                 c. chunk["sparse_rank"] = rank
+                 d. results.append(chunk)
+              6. Return results
+
+          - name: hybrid_retrieve
+            signature: "(self, query: str, top_k: int, rrf_k: int) -> list[dict]"
+            pseudocode: |
+              # Reciprocal Rank Fusion of dense + sparse results
+              1. dense_res  = self.dense_retrieve(query, top_k=top_k * 2)
+              2. sparse_res = self.sparse_retrieve(query, top_k=top_k * 2)
+              3. rrf_scores = {}   # chunk_id -> float
+              4. For rank, chunk in enumerate(dense_res):
+                 rrf_scores[chunk["chunk_id"]] = rrf_scores.get(chunk["chunk_id"], 0.0) \
+                                                  + 1.0 / (rrf_k + rank + 1)
+              5. For rank, chunk in enumerate(sparse_res):
+                 rrf_scores[chunk["chunk_id"]] = rrf_scores.get(chunk["chunk_id"], 0.0) \
+                                                  + 1.0 / (rrf_k + rank + 1)
+              6. all_chunks = {c["chunk_id"]: c for c in dense_res + sparse_res}
+              7. sorted_ids = sorted(rrf_scores, key=lambda k: rrf_scores[k], reverse=True)
+              8. results = []
+              9. For cid in sorted_ids[:top_k]:
+                 a. chunk = all_chunks[cid]
+                 b. chunk["rrf_score"] = rrf_scores[cid]
+                 c. results.append(chunk)
+              10. Return results
+
+  - name: methods.py
+    generation_order: 3
+    dependencies: [config.py, data.py]
+    purpose: >
+      All five experiment condition classes: RAGHybridMethod (proposed),
+      GenerationOnlyMethod (ablation: no retrieval), BM25OnlyRAGMethod (ablation:
+      sparse retrieval), FullFineTuningMethod (baseline), LoRAFineTuningMethod
+      (baseline). Each class implements a distinct strategy with unique
+      retrieve_and_generate and extract_comorbidities logic.
+    classes:
+      - name: BaseComorbidityMethod
+        purpose: >
+          Abstract base defining the interface and shared utilities.
+          NOT instantiated directly. Subclasses MUST override
+          retrieve_context and build_prompt.
+        methods:
+          - name: __init__
+            pseudocode: |
+              1. self.config = config
+              2. self.data_store = data_store          # ClinicalDataStore
+              3. self.device = config.device
+              4. self.llm_tokenizer = AutoTokenizer.from_pretrained(config.base_llm)
+              5. self.llm_model = None                 # loaded by subclass
+              6. self.condition_name = "base"          # overridden by subclass
+              7. self._latencies = []                  # per-query latency log
+
+          - name: load_llm
+            signature: "(self, use_lora: bool = False, lora_path: str = None) -> None"
+            pseudocode: |
+              1. quantization_config = BitsAndBytesConfig(load_in_4bit=True,
+                                         bnb_4bit_compute_dtype=torch.float16)
+              2. self.llm_model = AutoModelForCausalLM.from_pretrained(
+                     self.config.base_llm,
+                     quantization_config=quantization_config,
+                     device_map="auto")
+              3. If use_lora and lora_path:
+                 a. self.llm_model = PeftModel.from_pretrained(self.llm_model, lora_path)
+              4. self.llm_model.eval()
+
+          - name: retrieve_context
+            signature: "(self, query: str) -> list[dict]"
+            pseudocode: |
+              # ABSTRACT — must be overridden
+              raise NotImplementedError
+
+          - name: build_prompt
+            signature: "(self, note_text: str, context_chunks: list[dict]) -> str"
+            pseudocode: |
+              # ABSTRACT — must be overridden
+              raise NotImplementedError
+
+          - name: generate_response
+            signature: "(self, prompt: str) -> str"
+            pseudocode: |
+              1. inputs = self.llm_tokenizer(prompt,
+                              return_tensors="pt",
+                              truncation=True,
+                              max_length=self.config.max_input_tokens).to(self.device)
+                 # inputs["input_ids"]: [1, seq_len]
+              2. with torch.no_grad():
+                 outputs = self.llm_model.generate(
+                     **inputs,
+                     max_new_tokens=self.config.max_new_tokens,
+                     temperature=self.config.temperature,
+                     do_sample=self.config.do_sample,
+                     pad_token_id=self.llm_tokenizer.eos_token_id)
+                 # outputs: [1, seq_len + max_new_tokens]
+              3. new_tokens = outputs[0][inputs["input_ids"].shape[1]:]
+              4. response = self.llm_tokenizer.decode(new_tokens, skip_special_tokens=True)
+              5. Return response
+
+          - name: parse_comorbidities
+            signature: "(self, response: str) -> list[str]"
+            pseudocode: |
+              # Extracts structured comorbidity list from LLM text output
+              1. lines = response.strip().split("\n")
+              2. found = []
+              3. For line in lines:
+                 a. line_lower = line.lower()
+                 b. For cat in self.config.comorbidity_categories:
+                    - If cat.replace("_", " ") in line_lower or cat in line_lower:
+                         found.append(cat)
+              4. Return list(set(found))    # deduplicate
+
+          - name: run_on_record
+            signature: "(self, record: dict) -> dict"
+            pseudocode: |
+              # Full pipeline for one patient record; returns prediction dict
+              1. t_start = time.perf_counter()
+              2. query = record["note_text"]
+              3. context_chunks = self.retrieve_context(query)       # subclass-specific
+              4. prompt = self.build_prompt(query, context_chunks)   # subclass-specific
+              5. response = self.generate_response(prompt)
+              6. predicted_comorbidities = self.parse_comorbidities(response)
+              7. latency = time.perf_counter() - t_start
+              8. self._latencies.append(latency)
+              9. Return {
+                    "patient_id": record["patient_id"],
+                    "predicted": predicted_comorbidities,
+                    "gold": record["comorbidities"],
+                    "asa_class_gold": record["asa_class"],
+                    "response_text": response,
+                    "context_chunks": [c["chunk_id"] for c in context_chunks],
+                    "latency_s": latency
+                 }
+
+          - name: fine_tune
+            signature: "(self) -> None"
+            pseudocode: |
+              # Default: no-op; overridden by fine-tuning subclasses
+              pass
+
+      - name: RAGHybridMethod(BaseComorbidityMethod)
+        purpose: >
+          PROPOSED METHOD — Hybrid sparse+dense retrieval (BM25 + FAISS via RRF)
+          feeding retrieved context into a chain-of-thought prompt for structured
+          comorbidity extraction. Unique: uses hybrid_retrieve + CoT prompt
+          with explicit evidence citation instructions.
+        differentiator: >
+          Combines BM25 and FAISS via Reciprocal Rank Fusion then injects
+          retrieved passages into a chain-of-thought prompt that asks the LLM
+          to cite each comorbidity to a specific retrieved chunk.
+        overrides: [retrieve_context, build_prompt]
+        methods:
+          - name: __init__
+            pseudocode: |
+              1. super().__init__(config, data_store)
+              2. self.condition_name = "RAG_Hybrid"
+              3. self.load_llm(use_lora=False)
+              4. print(f"[{self.condition_name}] Hybrid RAG initialised")
+
+          - name: retrieve_context
+            signature: "(self, query: str) -> list[dict]"
+            pseudocode: |
+              # STRATEGY: Hybrid RRF fusion — distinct from all other subclasses
+              1. chunks = self.data_store.hybrid_retrieve(
+                              query,
+                              top_k=self.config.top_k_hybrid,
+                              rrf_k=self.config.rrf_k)
+                 # Returns top_k_hybrid chunks sorted by RRF score
+              2. For chunk in chunks:
+                 a. chunk["citation_id"] = f"[SRC-{chunk['chunk_id'][:8]}]"
+              3. Return chunks
+
+          - name: build_prompt
+            signature: "(self, note_text: str, context_chunks: list[dict]) -> str"
+            pseudocode: |
+              # STRATEGY: Chain-of-thought with evidence citation — unique to this class
+              1. context_block = ""
+              2. For chunk in context_chunks:
+                 context_block += f"{chunk['citation_id']}: {chunk['text']}\n\n"
+              3. prompt = f"""<s>[INST]
+              You are a clinical AI assistant specializing in preoperative assessment.
+
+              RETRIEVED EVIDENCE:
+              {context_block}
+
+              PATIENT NOTE:
+              {note_text}
+
+              TASK: Using chain-of-thought reasoning, identify ALL preoperative comorbidities.
+              For EACH comorbidity:
+                1. State the comorbidity name exactly from this list: {self.config.comorbidity_categories}
+                2. Cite the supporting evidence using citation IDs from RETRIEVED EVIDENCE
+                3. Assign an ASA physical status class (1-5) for the overall patient
+
+              Format your answer as:
+              COMORBIDITY: <name> | EVIDENCE: <citation_id> | CONFIDENCE: <high/medium/low>
+              ...
+              ASA_CLASS: <integer>
+
+              Think step by step before listing comorbidities.
+              [/INST]"""
+              4. Return prompt
+
+      - name: GenerationOnlyMethod(BaseComorbidityMethod)
+        purpose: >
+          ABLATION 1 — Removes the retrieval module entirely. The LLM must rely
+          solely on parametric knowledge from pretraining. No context chunks
+          are fetched; the prompt contains only the patient note.
+          Unique: retrieve_context always returns empty list; prompt has no
+          evidence block; measures hallucination rate without grounding.
+        differentiator: >
+          No retrieval at all. Prompt is note-only. This isolates the
+          contribution of retrieval by comparing against the full hybrid system.
+        overrides: [retrieve_context, build_prompt]
+        methods:
+          - name: __init__
+            pseudocode: |
+              1. super().__init__(config, data_store)
+              2. self.condition_name = "Generation_Only_No_Retrieval"
+              3. self.load_llm(use_lora=False)
+              4. print(f"[{self.condition_name}] No-retrieval ablation initialised")
+
+          - name: retrieve_context
+            signature: "(self, query: str) -> list[dict]"
+            pseudocode: |
+              # STRATEGY: Intentionally returns EMPTY list — no retrieval performed
+              # This is the core ablation: zero context injection
+              1. Return []   # empty — LLM must use parametric knowledge only
+
+          - name: build_prompt
+            signature: "(self, note_text: str, context_chunks: list[dict]) -> str"
+            pseudocode: |
+              # STRATEGY: Note-only prompt with no evidence block
+              # context_chunks is always [] for this class; parameter kept for interface
+              1. assert len(context_chunks) == 0, "GenerationOnly must have no context"
+              2. prompt = f"""<s>[INST]
+              You are a clinical AI assistant specializing in preoperative assessment.
+
+              PATIENT NOTE:
+              {note_text}
+
+              TASK: Based solely on the patient note above, identify ALL preoperative
+              comorbidities present. List each comorbidity from:
+              {self.config.comorbidity_categories}
+
+              Format:
+              COMORBIDITY: <name>
+              ...
+              ASA_CLASS: <integer>
+              [/INST]"""
+              3. Return prompt
+
+      - name: BM25OnlyRAGMethod(BaseComorbidityMethod)
+        purpose: >
+          ABLATION 2 — Replaces dense retrieval with BM25 sparse retrieval alone.
+          No FAISS embeddings used. Measures the contribution of semantic/dense
+          retrieval over lexical matching.
+          Unique: retrieve_context calls sparse_retrieve only; prompt includes
+          retrieved passages but no citation IDs (no dense re-ranking).
+        differentiator: >
+          Uses only BM25 lexical matching for retrieval. No embedding model
+          inference at query time. Demonstrates value of dense semantic retrieval.
+        overrides: [retrieve_context, build_prompt]
+        methods:
+          - name: __init__
+            pseudocode: |
+              1. super().__init__(config, data_store)
+              2. self.condition_name = "BM25_Sparse_Only_RAG"
+              3. self.load_llm(use_lora=False)
+              4. print(f"[{self.condition_name}] BM25-only retrieval ablation initialised")
+
+          - name: retrieve_context
+            signature: "(self, query: str) -> list[dict]"
+            pseudocode: |
+              # STRATEGY: Sparse BM25 ONLY — no dense FAISS lookup
+              # Key difference from RAGHybridMethod: skips embedding model entirely
+              1. chunks = self.data_store.sparse_retrieve(
+                              query,
+                              top_k=self.config.top_k_sparse)
+                 # Returns chunks sorted by BM25 score only
+              2. Return chunks
+
+          - name: build_prompt
+            signature: "(self, note_text: str, context_chunks: list[dict]) -> str"
+            pseudocode: |
+              # STRATEGY: Retrieval-augmented but WITHOUT citation IDs or CoT
+              # Simpler prompt than RAGHybridMethod to reflect BM25-only capability
+              1. context_block = ""
+              2. For i, chunk in enumerate(context_chunks):
+                 context_block += f"[Document {i+1}] {chunk['text']}\n\n"
+              3. prompt = f"""<s>[INST]
+              You are a clinical AI assistant specializing in preoperative assessment.
+
+              RELEVANT DOCUMENTS (retrieved by keyword search):
+              {context_block}
+
+              PATIENT NOTE:
+              {note_text}
+
+              TASK: Using the documents above as reference, identify ALL preoperative
+              comorbidities. List each from: {self.config.comorbidity_categories}
+
+              Format:
+              COMORBIDITY: <name>
+              ...
+              ASA_CLASS: <integer>
+              [/INST]"""
+              4. Return prompt
+
+      - name: LoRAFineTuningMethod(BaseComorbidityMethod)
+        purpose: >
+          BASELINE — LoRA parameter-efficient fine-tuning of the LLM on clinical
+          notes + gold comorbidity labels. After fine-tuning, uses hybrid retrieval
+          (same as RAGHybridMethod) but with adapted weights.
+          Unique: fine_tune applies LoRA adapters; retrieve_context uses hybrid
+          retrieval; build_prompt uses post-fine-tuning instruction format.
+        differentiator: >
+          Adds LoRA fine-tuning phase before inference. The model has seen
+          clinical note → comorbidity mapping examples. Retrieval strategy
+          is hybrid (same as proposed) but model weights are adapted.
+        overrides: [retrieve_context, build_prompt, fine_tune]
+        methods:
+          - name: __init__
+            pseudocode: |
+              1. super().__init__(config, data_store)
+              2. self.condition_name = "LoRA_FineTuned_RAG"
+              3. self.lora_adapter_path = f"{config.log_dir}/lora_adapter"
+              4. self.fine_tune()                # trains LoRA before eval
+              5. self.load_llm(use_lora=True, lora_path=self.lora_adapter_path)
+              6. print(f"[{self.condition_name}] LoRA fine-tuned RAG initialised")
+
+          - name: fine_tune
+            signature: "(self) -> None"
+            pseudocode: |
+              # STRATEGY: LoRA adapter training — unique to this and FullFT class
+              1. base_model = AutoModelForCausalLM.from_pretrained(
+                     self.config.base_llm, torch_dtype=torch.float16,
+                     device_map="auto")
+              2. lora_config = LoraConfig(
+                     r=self.config.lora_r,
+                     lora_alpha=self.config.lora_alpha,
+                     lora_dropout=self.config.lora_dropout,
+                     target_modules=self.config.lora_target_modules,
+                     bias="none",
+                     task_type="CAUSAL_LM")
+              3. model = get_peft_model(base_model, lora_config)
+              4. model.print_trainable_parameters()
+              5. # Build fine-tuning dataset from gold_records + aux_datasets
+              6. ft_records = self.data_store.gold_records + \
+                              self.data_store.aux_datasets.get("alpaca", [])
+              7. ft_dataset = ClinicalFTDataset(ft_records, self.llm_tokenizer,
+                                                self.config.max_input_tokens)
+              8. optimizer = AdamW(model.parameters(),
+                                   lr=self.config.ft_lr,
+                                   weight_decay=self.config.ft_weight_decay)
+              9. scheduler = get_cosine_schedule_with_warmup(
+                     optimizer,
+                     num_warmup_steps=self.config.ft_warmup_steps,
+                     num_training_steps=len(ft_dataset) // self.config.ft_batch_size
+                                         * self.config.ft_epochs)
+              10. model.train()
+              11. global_step = 0
+              12. For epoch in range(self.config.ft_epochs):
+                  a. For batch_idx, batch in enumerate(DataLoader(ft_dataset,
+                                                        batch_size=self.config.ft_batch_size,
+                                                        shuffle=True)):
+                     i.  input_ids = batch["input_ids"].to(self.device)
+                         # shape: [B, seq_len]
+                     ii. labels    = batch["labels"].to(self.device)
+                         # shape: [B, seq_len]; padding positions = -100
+                     iii. outputs = model(input_ids=input_ids, labels=labels)
+                          # outputs.loss: scalar (cross-entropy over non-masked tokens)
+                     iv.  loss = outputs.loss / self.config.ft_grad_accum
+                     v.   loss.backward()
+                     vi.

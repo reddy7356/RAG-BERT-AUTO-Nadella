@@ -1,0 +1,11 @@
+{
+  "code_complexity_warnings": [
+    "[config.py] Code has no function definitions \u2014 research experiments should be structured with reusable functions",
+    "[config.py] Class 'Config' has only 0 non-dunder method(s) \u2014 algorithm classes should have at least __init__ + one core method (forward/train_step/predict)",
+    "[config.py] Class 'MetricDef' has only 0 non-dunder method(s) \u2014 algorithm classes should have at least __init__ + one core method (forward/train_step/predict)",
+    "[data.py] Class 'DatasetBuilder' has only 1 non-dunder method(s) \u2014 algorithm classes should have at least __init__ + one core method (forward/train_step/predict)",
+    "[metrics.py] Class 'LatencySimulator' has only 1 non-dunder method(s) \u2014 algorithm classes should have at least __init__ + one core method (forward/train_step/predict)",
+    "[config.py] Filename shadows stdlib/pip package 'config'. Rename to e.g. 'config_config.py' or 'experiment_config.py' to avoid import collisions at runtime.",
+    "[REPAIR] Deep repair fixed 1/1 critical issues"
+  ]
+}

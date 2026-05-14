@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "id": "arxiv",
+      "name": "arXiv",
+      "type": "api",
+      "url": "https://export.arxiv.org/api/query",
+      "status": "available",
+      "query": "clinical insight bot to retrieve preoperative comorbidity",
+      "verified_at": "2026-05-02T03:42:42+00:00"
+    },
+    {
+      "id": "semantic_scholar",
+      "name": "Semantic Scholar",
+      "type": "api",
+      "url": "https://api.semanticscholar.org/graph/v1/paper/search",
+      "status": "available",
+      "query": "clinical insight bot to retrieve preoperative comorbidity",
+      "verified_at": "2026-05-02T03:42:42+00:00"
+    }
+  ],
+  "count": 2,
+  "generated": "2026-05-02T03:42:42+00:00"
+}

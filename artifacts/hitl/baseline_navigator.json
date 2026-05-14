@@ -1,0 +1,33 @@
+{
+  "baselines": [
+    {
+      "name": "Full Fine-Tuning",
+      "description": "",
+      "paper_url": "",
+      "code_url": "",
+      "is_standard": false,
+      "notes": "",
+      "added_by": "ai"
+    },
+    {
+      "name": "LoRA",
+      "description": "",
+      "paper_url": "",
+      "code_url": "",
+      "is_standard": false,
+      "notes": "",
+      "added_by": "ai"
+    },
+    {
+      "name": "QLoRA",
+      "description": "",
+      "paper_url": "",
+      "code_url": "",
+      "is_standard": false,
+      "notes": "",
+      "added_by": "ai"
+    }
+  ],
+  "benchmarks": [],
+  "metrics": []
+}

@@ -1,0 +1,341 @@
+[
+  {
+    "figure_id": "fig_main_results",
+    "passed": true,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Title font size is set to 11pt, which is at the lower boundary for publication readability. Consider increasing to 12pt or higher for better legibility when printed."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Tick label font sizes (9pt) and legend font size (9pt) are slightly below the recommended 10pt minimum for printed figures."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "All four metrics (0.87–0.91) are clustered in a narrow range. The y-axis starts at 0, which visually compresses differences. Consider using a zoomed y-axis (e.g., 0.80–0.95) or adding error bars if variance data is available to better highlight meaningful differences."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure height (3.0 inches) is quite short relative to the long title string, which may cause the title to be truncated or wrapped awkwardly depending on the rendering environment. Consider increasing height to 3.5–4.0 inches."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Using four distinct colors for bars representing a single model's metrics on a single chart may imply categorical differences that do not exist. Consider using a single color or a gradient to emphasize these are all metrics of the same system."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No legend is present. While bar labels on the x-axis serve as identifiers, a brief legend or caption reference clarifying the color encoding (or lack thereof) would improve interpretability for publication."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'science'/'ieee' style is attempted but silently falls back to seaborn or default if unavailable. This may produce inconsistent styling across different environments. Consider bundling required style files or using only built-in matplotlib styles for reproducibility."
+      }
+    ],
+    "issue_count": 7
+  },
+  {
+    "figure_id": "fig_precision_recall_tradeoff",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Script is truncated and incomplete. The final ax.text() call is cut off mid-string (bbox=dict(boxstyle='ro is incomplete), and the figure is never saved or shown. The script will throw a SyntaxError and cannot be executed."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Font sizes are too small for publication: base font 8pt, title 9pt (should be ≥12pt), axis labels 8pt (should be ≥10pt), tick labels 7pt, legend 7pt, and annotations 5.5pt. These will be illegible when printed at standard column widths."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No axes title is set in the script (ax.set_title() is missing). The chart title exists only as a caption/metadata, not rendered in the figure itself."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Axis labels (ax.set_xlabel, ax.set_ylabel) appear to be missing from the truncated script. 'Precision' and 'Recall' labels are not explicitly set, which is required for a standalone publication figure."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'Blues_r' colormap used for scatter points encodes threshold values but may be difficult to distinguish for readers with blue-type color vision deficiency. A perceptually uniform colormap like 'viridis' or 'plasma' would be more accessible."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Threshold annotations use only a fixed offset of (4, 4) points regardless of point position, which may cause label overlap with the connecting line or adjacent points, especially in dense regions of the curve."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "AUC-PR is computed using np.trapz on reversed arrays, but the precision-recall curve is not monotone and the reversal logic should be verified. Standard AUC-PR should integrate precision over recall in increasing recall order, which the [::-1] reversal achieves only if the original arrays are in decreasing recall order — this should be explicitly documented."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Only the 'Ideal point' marker has a legend entry. The connecting line and scatter points have no legend entries, making the colorbar the sole guide for threshold interpretation. A legend call (ax.legend()) is missing from the script."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure size of 3.5 x 3.0 inches is appropriate for a single-column IEEE layout, but combined with the very small font sizes, the figure will be hard to read. Consider increasing font sizes proportionally."
+      }
+    ],
+    "issue_count": 9
+  },
+  {
+    "figure_id": "fig_f1_accuracy_comparison",
+    "passed": true,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "x-tick label font size is 8.5pt and value annotation font size is 7.5pt, both below the recommended 10pt minimum for readability when printed."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend is placed outside the axes (bbox_to_anchor=(1.02, 1)) which may be clipped or cause layout issues depending on the renderer, even with constrained_layout enabled."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure height of 3.0 inches is quite compact for 7 categories with multi-line labels and external legend; value annotations near the top (y~1.0) may be clipped given ylim of 1.05."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Colorblind-safe palette is defined but only two colors are used; the chosen pair (#4477AA blue and #EE6677 red-pink) may be difficult to distinguish for deuteranopia/protanopia viewers. Consider using blue (#4477AA) and orange (#EE7733) for better contrast."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Y-axis starts at 0.0 while all values range from 0.76 to 0.93, compressing visual differences. Consider starting y-axis at 0.6 or 0.7 to better highlight per-category variation, or explicitly note the full scale is intentional."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'science'/'ieee' style is attempted but silently falls back to seaborn or default if unavailable, leading to inconsistent appearance across environments. The fallback style should be explicitly validated."
+      }
+    ],
+    "issue_count": 6
+  },
+  {
+    "figure_id": "fig_metric_radar",
+    "passed": false,
+    "issues": [
+      {
+        "type": "text_correctness",
+        "severity": "warning",
+        "message": "Missing x-axis label"
+      },
+      {
+        "type": "text_correctness",
+        "severity": "warning",
+        "message": "Missing y-axis label"
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Base font size is 8pt and title is 9pt, both below the recommended minimums (title ≥12pt, labels ≥10pt). At print size (3.5in wide), these will be illegible in a publication."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Radial tick labels (ytick) set to 6pt and annotations set to 6.5pt — far too small for readability when printed or in a PDF viewer."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Radar/spider charts with only 4 metrics (N=4) are generally discouraged; a simple bar chart would communicate the same information more clearly and accurately without the perceptual distortions of polar coordinates."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "All four metric values (0.82–0.87) are tightly clustered in a narrow range, making the radar polygon appear nearly square and reducing the chart's discriminative value. The radial axis starting at 0 exaggerates visual differences."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure size of 3.5×3.0 inches is very small for a radar chart with annotations. The annotations at val+0.07 offset may overlap with category labels or fall outside the axes boundary for top/bottom positions."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Value annotations use a fixed radial offset (+0.07) regardless of angle, which can cause them to collide with the xtick category labels (e.g., 'Accuracy' at top, 'Recall' at bottom) since the offset direction is not adjusted per quadrant."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The radial axis lower bound is 0, but all values are between 0.82 and 0.87. Consider setting the lower ylim to 0.6 or 0.7 to better reveal differences, or explicitly note the scale starts at 0 to avoid misleading visual compression."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No legend is present. While there is only one series, a legend or subtitle identifying the model/system being evaluated would improve standalone readability for publication."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Only one color from the colorblind-safe palette is used, which is fine for a single series, but the grey annotation text color is not explicitly set to match the series color consistently — annotation color is set to COLORS[0] which is acceptable, but grey radial labels may be hard to read at 6pt."
+      }
+    ],
+    "issue_count": 11
+  },
+  {
+    "figure_id": "fig_error_analysis_heatmap",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Script is truncated mid-line: 'ax.set_ylabel(\"Actual Comorbidity Label\", fo' is incomplete. The script will fail to execute, meaning no figure is produced."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Figure height of 3.0 inches is far too small for a 7x7 confusion matrix. With 7 rows and cell annotations containing two lines of text, cells will be severely cramped and unreadable when printed."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Cell annotation font size of 6.5pt is below the recommended minimum of 8pt for publication figures and will be illegible when printed at standard column width."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Tick label font sizes (8pt for both axes) and colorbar tick labels (8pt) fall below the recommended 9-10pt minimum for publication readability."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Colorbar label font size is set to 9pt explicitly but the global axes.labelsize is 10pt; minor inconsistency in label hierarchy."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "X-axis tick labels are rotated 35 degrees with ha='right', but given the very small figure height, these labels are likely to be clipped or overlap with the xlabel even with constrained_layout."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The Blues colormap, while perceptually uniform, can be problematic for deuteranopia/protanopia viewers when distinguishing mid-range values. A colorblind-safer alternative such as 'YlOrRd' or 'viridis' would be preferable."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The threshold for switching annotation text color (thresh=0.55) is set too high relative to the data range. Most diagonal values (~0.92-0.97) will use white text, but off-diagonal values near 0.55 may have poor contrast against the mid-blue background."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No axes title is set in the visible code (ax.set_title is absent). The chart title exists only as metadata; adding it directly to the axes would improve standalone readability of the figure."
+      }
+    ],
+    "issue_count": 9
+  },
+  {
+    "figure_id": "fig_precision_recall_per_class",
+    "passed": true,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend is placed outside the axes (bbox_to_anchor=(1.02, 1)), which may be clipped or cut off during savefig despite constrained_layout. Consider placing legend inside the plot (e.g., loc='lower right') given the available whitespace above the bars."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Value annotation font size is 7pt, which may be too small to read comfortably when printed at column width. Recommend increasing to at least 8pt."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure height of 3.0 inches is relatively short for 8 categories with rotated x-axis labels and external legend. Labels may appear cramped; consider increasing height to 3.8–4.5 inches."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Y-axis label 'Score' is generic. A more descriptive label such as 'Precision / Recall Score' would better communicate the metric being plotted."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The fallback style chain (science+ieee → seaborn-v0_8-whitegrid → default) means rendering may differ across environments. The manual rcParams partially compensate, but spine visibility and background color are not explicitly set, risking inconsistency."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Y-axis starts at 0 while all values are in the 0.74–0.91 range, compressing visual differences. For a precision/recall comparison chart, starting the y-axis at 0.6 or 0.65 (with a clear axis break or note) would better highlight inter-class and intra-class disparities described in the caption."
+      }
+    ],
+    "issue_count": 6
+  },
+  {
+    "figure_id": "fig_violin_metric_distribution",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Script is truncated and contains an incomplete/invalid statement 'patch.set_alp' at the end. The code will fail to execute as-is, preventing any figure from being generated."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Tick label font sizes (xtick.labelsize and ytick.labelsize) are set to 9pt, which may be too small when the figure is reduced to column width in print. Recommend 10pt minimum."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend font size is set to 9pt. While no legend is explicitly drawn in the visible code, if one is added it may be too small for print readability."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "axes.titlesize is set to 11pt, which is below the recommended 12pt minimum for publication-quality figures. Consider increasing to 12pt or higher."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure height of 3.0 inches is quite compact for a violin-box plot with four metrics. This may compress the distributions and make outliers hard to distinguish when printed."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No y-axis label is set in the visible code. The y-axis should be labeled (e.g., 'Score' or 'Metric Value') to meet publication standards."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No axis title is explicitly set via ax.set_title() in the visible code. The chart title from the caption should appear on the figure itself."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No x-axis tick labels are explicitly assigned via ax.set_xticks() and ax.set_xticklabels() in the visible code, so metric labels (Accuracy, Precision, Recall, F1) may not appear correctly."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The violin alpha is set to 0.45, which is quite transparent. Combined with the overlaid box plot, the violin shape may be difficult to read clearly in grayscale or when printed."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'science'/'ieee' style is attempted but silently falls back to seaborn or default if unavailable. This creates non-reproducible styling across environments. Consider bundling required style parameters explicitly."
+      }
+    ],
+    "issue_count": 10
+  }
+]

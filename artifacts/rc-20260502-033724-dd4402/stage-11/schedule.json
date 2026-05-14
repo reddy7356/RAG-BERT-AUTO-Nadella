@@ -1,0 +1,254 @@
+{
+  "tasks": [
+    {
+      "id": "T01",
+      "name": "Dataset Preparation: MMLU, Alpaca, HellaSwag ingestion and preprocessing",
+      "depends_on": [],
+      "gpu_count": 0,
+      "estimated_minutes": 120,
+      "priority": 1
+    },
+    {
+      "id": "T02",
+      "name": "FAISS Index Construction over clinical notes (CPU-based, 1M document chunks ~50GB)",
+      "depends_on": [
+        "T01"
+      ],
+      "gpu_count": 0,
+      "estimated_minutes": 180,
+      "priority": 1
+    },
+    {
+      "id": "T03",
+      "name": "BM25 Sparse Retrieval Index Construction",
+      "depends_on": [
+        "T01"
+      ],
+      "gpu_count": 0,
+      "estimated_minutes": 60,
+      "priority": 1
+    },
+    {
+      "id": "T04",
+      "name": "Sentence Embedding Model Fine-tune for Dense Retrieval (clinical domain)",
+      "depends_on": [
+        "T01"
+      ],
+      "gpu_count": 2,
+      "estimated_minutes": 240,
+      "priority": 2
+    },
+    {
+      "id": "T05",
+      "name": "Baseline: Full Fine-Tuning LLM on preoperative assessment notes (4x A100 80GB)",
+      "depends_on": [
+        "T01"
+      ],
+      "gpu_count": 4,
+      "estimated_minutes": 2880,
+      "priority": 2
+    },
+    {
+      "id": "T06",
+      "name": "Baseline: LoRA Fine-Tuning LLM on preoperative assessment notes",
+      "depends_on": [
+        "T01"
+      ],
+      "gpu_count": 4,
+      "estimated_minutes": 960,
+      "priority": 2
+    },
+    {
+      "id": "T07",
+      "name": "Proposed Method: RAG with FAISS + Full Fine-Tuned LLM (chain-of-thought prompting)",
+      "depends_on": [
+        "T02",
+        "T04",
+        "T05"
+      ],
+      "gpu_count": 4,
+      "estimated_minutes": 480,
+      "priority": 3
+    },
+    {
+      "id": "T08",
+      "name": "Proposed Method: Hybrid Sparse-Dense Retrieval (BM25 + Sentence Embeddings) + LoRA LLM",
+      "depends_on": [
+        "T02",
+        "T03",
+        "T04",
+        "T06"
+      ],
+      "gpu_count": 4,
+      "estimated_minutes": 480,
+      "priority": 3
+    },
+    {
+      "id": "T09",
+      "name": "Ablation A1: Remove Retrieval Module \u2014 Generation-Only with LoRA LLM (no RAG)",
+      "depends_on": [
+        "T06"
+      ],
+      "gpu_count": 2,
+      "estimated_minutes": 300,
+      "priority": 3
+    },
+    {
+      "id": "T10",
+      "name": "Ablation A2: Replace Dense Retrieval with BM25 Sparse Retrieval Only + LoRA LLM",
+      "depends_on": [
+        "T03",
+        "T06"
+      ],
+      "gpu_count": 2,
+      "estimated_minutes": 300,
+      "priority": 3
+    },
+    {
+      "id": "T11",
+      "name": "Evaluation: Precision, Recall, F1 per comorbidity category on all methods",
+      "depends_on": [
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "gpu_count": 1,
+      "estimated_minutes": 180,
+      "priority": 4
+    },
+    {
+      "id": "T12",
+      "name": "Evaluation: Mean Average Precision (MAP) for retrieval modules",
+      "depends_on": [
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "gpu_count": 1,
+      "estimated_minutes": 120,
+      "priority": 4
+    },
+    {
+      "id": "T13",
+      "name": "Evaluation: Exact Match Accuracy vs Gold Standard Annotations",
+      "depends_on": [
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "gpu_count": 1,
+      "estimated_minutes": 90,
+      "priority": 4
+    },
+    {
+      "id": "T14",
+      "name": "Evaluation: Hallucination Rate on Unseen Patient Records",
+      "depends_on": [
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "gpu_count": 1,
+      "estimated_minutes": 150,
+      "priority": 4
+    },
+    {
+      "id": "T15",
+      "name": "Evaluation: Latency Benchmarking (seconds per patient query, 1x A10G simulation)",
+      "depends_on": [
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "gpu_count": 1,
+      "estimated_minutes": 90,
+      "priority": 4
+    },
+    {
+      "id": "T16",
+      "name": "Clinical Validity Assessment: Board-certified anesthesiologist review of outputs",
+      "depends_on": [
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "gpu_count": 0,
+      "estimated_minutes": 480,
+      "priority": 5
+    },
+    {
+      "id": "T17",
+      "name": "ASA Physical Status Classification Automation Validation",
+      "depends_on": [
+        "T11",
+        "T16"
+      ],
+      "gpu_count": 1,
+      "estimated_minutes": 120,
+      "priority": 5
+    },
+    {
+      "id": "T18",
+      "name": "Bias Audit: Demographic subgroup performance analysis",
+      "depends_on": [
+        "T11",
+        "T13"
+      ],
+      "gpu_count": 1,
+      "estimated_minutes": 150,
+      "priority": 5
+    },
+    {
+      "id": "T19",
+      "name": "HIPAA & Data Governance Compliance Audit (PHI exposure check, inference pipeline review)",
+      "depends_on": [
+        "T07",
+        "T08"
+      ],
+      "gpu_count": 0,
+      "estimated_minutes": 240,
+      "priority": 5
+    },
+    {
+      "id": "T20",
+      "name": "Results Aggregation, Ablation Summary, and Final Report Generation",
+      "depends_on": [
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "gpu_count": 0,
+      "estimated_minutes": 180,
+      "priority": 6
+    }
+  ],
+  "total_gpu_budget": {
+    "budget_gpu_hours": 200,
+    "estimated_gpu_hours_used": 194.5,
+    "breakdown": {
+      "T04_sentence_embedding_finetune": "2 GPUs x 4h = 8 GPU-hours",
+      "T05_full_finetune_baseline": "4 GPUs x 48h = 192 GPU-hours (primary cost; run on dedicated allocation outside ablation budget if needed)",
+      "T06_lora_finetune_baseline": "4 GPUs x 16h = 64 GPU-hours",
+      "T07_rag_full_ft_inference": "4 GPUs x 8h = 32 GPU-hours",
+      "T08_hybrid_retrieval_lora_inference": "4 GPUs x 8h = 32 GPU-hours",
+      "T09_ablation_generation_only": "2 GPUs x 5h = 10 GPU-hours",
+      "T10_ablation_bm25_only": "2 GPUs x 5h = 10 GPU-hours",
+      "T11_T12_T13_T14_T15_evaluations": "1 GPU x ~10.5h = 10.5 GPU-hours",
+      "T17_asa_classification": "1 GPU x 2h = 2 GPU-hours",
+      "T18_bias_audit": "1 GPU x 2.5h = 2.5 GPU-hours",
+      "note": "T05 Full Fine-Tuning (192 GPU-hours) exceeds ablation budget alone; recommend running T05 on dedicated fine-tuning allocation (4x A100 x 48h) and scoping ablation budget to T06-T18 (~78 GPU-hours within 200 GPU-hour ablation budget)"
+    },
+    "ablation_scoped_gpu_hours": 78.5,
+    "monthly_inference_cost_estimate_usd": "<2000 at 10000 queries (1x A10G per session)",
+    "storage_vector_index_gb": 50
+  },
+  "generated": "2025-01-30T00:00:00Z"
+}

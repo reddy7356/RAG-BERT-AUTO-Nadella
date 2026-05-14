@@ -1,0 +1,165 @@
+[
+  {
+    "figure_id": "fig_main_results",
+    "passed": true,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Y-axis starts at 0.75 instead of 0, which visually exaggerates differences between metrics. While intentional to show variation, this can be misleading in a publication context. Consider adding a broken axis indicator or a note in the caption."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "All bars use a single color (#4477AA), which is fine for a single-series chart, but there is no visual differentiation between metrics. Consider using distinct colorblind-safe colors per bar to improve readability and metric identification."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure size (3.5 x 3.0 inches) is quite small. At 300 DPI this yields 1050x900 pixels, which may cause crowding of annotations and labels when embedded in a two-column paper layout. Consider 5x4 inches for better readability."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No error bars or confidence intervals are shown. For a publication-quality results figure, reporting variance or confidence intervals (e.g., from cross-validation or multiple runs) is strongly recommended to support statistical claims."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No legend is present. While not strictly required for a single-series bar chart, a brief legend or note indicating the model/system being evaluated (e.g., 'Clinical Insight Bot') would improve standalone interpretability of the figure."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The output path is hardcoded to a local absolute path, which reduces reproducibility. Consider using a relative path or a configurable variable."
+      }
+    ],
+    "issue_count": 6
+  },
+  {
+    "figure_id": "fig_precision_recall_tradeoff",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "Script is incomplete and ends with a syntax error: 'ax.set_ylabe' is truncated. The figure cannot be rendered as-is."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Global font sizes are too small for print readability: base font.size=8, axes.titlesize=9, axes.labelsize=8, tick label sizes=7, legend.fontsize=7. Recommended minimums are title≥12pt, labels≥10pt, ticks≥8pt."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Annotation font size of 6.5pt is below the readable threshold for printed figures and may be illegible at standard print sizes."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "axes.titlesize is set to 9pt, which is below the recommended minimum of 12pt for publication-quality figures."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure size is 3.5x3.0 inches (IEEE column width), which is acceptable for single-column layouts but may make annotations and small markers difficult to read without sufficient font scaling."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Legend placement is not explicitly set (no 'loc' argument). With data points clustered in the upper-right region, the auto-placed legend may overlap data or the ideal-point marker."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The ideal point marker at (1.0, 1.0) is placed outside the realistic data range and at the axis boundary (xlim/ylim end at 1.05), which may cause it to appear clipped or misleading without a clear visual separation from actual data."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'science' and 'ieee' styles are attempted but may silently fall back to seaborn-whitegrid or default matplotlib, leading to inconsistent appearance across environments. A more robust style fallback or explicit rcParams should be used."
+      }
+    ],
+    "issue_count": 8
+  },
+  {
+    "figure_id": "fig_error_analysis_heatmap",
+    "passed": true,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The script is truncated at the savefig call (output_path line is incomplete). The figure cannot be saved as written, though all rendering logic appears complete."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The 'viridis' colormap is used for the heatmap. While perceptually uniform and colorblind-safe, a sequential single-hue colormap (e.g., 'Blues' or 'YlOrRd') is often more intuitive for confusion matrices in clinical/NLP papers. This is a minor stylistic concern."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The threshold for switching cell annotation text from black to white is set at 65%. For 'viridis', mid-range values (e.g., 65–80%) may still have poor contrast with white text. A luminance-based threshold or always using a high-contrast outline would improve readability."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Cell annotation font size is 9pt and tick label font size is 9pt. When printed at column width (~3.5 inches), these may be marginally small. Consider 10pt for annotations and tick labels."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The x-axis tick labels are rotated 45° with ha='right', which is correct, but with 7 moderately long labels (e.g., 'Chronic Kidney Dis.'), there is a risk of clipping or overlap at the figure edges even with constrained_layout. Consider rotation=30° or abbreviating further."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The diagonal highlight (correct classifications) is not visually distinguished beyond the colormap value. Adding a thin border or box around diagonal cells would help readers immediately identify the accuracy diagonal, which is standard practice for confusion matrix figures."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "The caption states 'Darker diagonal cells indicate higher correct retrieval rates,' but in 'viridis', higher values are rendered as yellow/bright, not darker. The caption is misleading and should be corrected to match the colormap direction."
+      }
+    ],
+    "issue_count": 7
+  },
+  {
+    "figure_id": "fig_metric_distribution",
+    "passed": false,
+    "issues": [
+      {
+        "type": "visual_quality",
+        "severity": "critical",
+        "message": "The script is truncated mid-statement at the mean markers overlay loop ('m' is incomplete). The figure cannot be rendered or saved as-is, making it non-functional."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No y-axis label is visible in the script (e.g., 'Score' or 'Retrieval Score'). A labeled y-axis is expected for publication-quality figures."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No ax.set_title() call is present in the script. The chart title described in the caption is not programmatically set on the axes."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No legend is added to the figure. While x-tick labels serve as group identifiers, a legend or annotation explaining violin vs. box plot elements would improve clarity for readers."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "Figure height of 3.5 inches may be tight for a violin+box plot combination with overlaid markers, potentially causing cramped vertical spacing when printed at column width."
+      },
+      {
+        "type": "visual_quality",
+        "severity": "warning",
+        "message": "No ax.set_xticks() or ax.set_xticklabels() call is present in the visible script portion. The x-axis may display numeric positions (1, 2, 3) instead of 'Precision', 'Recall', 'F1' labels."
+      }
+    ],
+    "issue_count": 6
+  }
+]

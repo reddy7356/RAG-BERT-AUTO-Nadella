@@ -1,0 +1,52 @@
+{
+  "metrics": {
+    "rule_based_precision": 0.8938730158730159,
+    "rule_based_recall": 1.0,
+    "rule_based_f1": 0.9395587941470295,
+    "bm25_precision": 0.8938730158730159,
+    "bm25_recall": 1.0,
+    "bm25_f1": 0.9395587941470295,
+    "tfidf_precision": 0.8938730158730159,
+    "tfidf_recall": 1.0,
+    "tfidf_f1": 0.9395587941470295,
+    "hybrid_precision": 0.8938730158730159,
+    "hybrid_recall": 1.0,
+    "hybrid_f1": 0.9395587941470295,
+    "primary_metric": 0.9395587941470295,
+    "best_f1": 0.9395587941470295
+  },
+  "elapsed_sec": 1.7,
+  "time_budget_sec": 1800,
+  "steps_completed": 4,
+  "nan_count": 0,
+  "results": [
+    {
+      "condition": "rule_based",
+      "precision": 0.8939,
+      "recall": 1.0,
+      "f1": 0.9396,
+      "elapsed_sec": 0.02
+    },
+    {
+      "condition": "bm25",
+      "precision": 0.8939,
+      "recall": 1.0,
+      "f1": 0.9396,
+      "elapsed_sec": 0.37
+    },
+    {
+      "condition": "tfidf",
+      "precision": 0.8939,
+      "recall": 1.0,
+      "f1": 0.9396,
+      "elapsed_sec": 0.64
+    },
+    {
+      "condition": "hybrid",
+      "precision": 0.8939,
+      "recall": 1.0,
+      "f1": 0.9396,
+      "elapsed_sec": 0.64
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+deduplication:
+  fuzzy_threshold: 0.9
+  method: title_doi_hash
+filters:
+  language:
+  - en
+  min_year: 2020
+  peer_review_preferred: true
+generated: '2026-05-05T16:49:21+00:00'
+search_strategies:
+- max_results_per_query: 60
+  name: keyword_core
+  queries:
+  - Build a production Flask RAG server
+  - GET /api/health
+  - GET /api/system_stats endpoints for preoperative comorbidity
+  - build production
+  - production flask
+  sources:
+  - arxiv
+  - semantic_scholar
+  - openreview
+- depth: 1
+  name: backward_forward_citation
+  queries:
+  - flask server
+  - server port
+  sources:
+  - semantic_scholar
+  - google_scholar
+topic: Build a production Flask RAG server on port 5557 using ClinicalBERT embeddings
+  and Neon PostgreSQL pgvector. Implement POST /api/medical_query, GET /api/health,
+  GET /api/system_stats endpoints for preoperative comorbidity retrieval from MIMIC-III
+  cases.

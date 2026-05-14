@@ -1,0 +1,15 @@
+{
+  "score": 0.3438,
+  "signals": {
+    "component_count": 1.0,
+    "file_count_hint": 0.0,
+    "domain_complexity": 0.0,
+    "condition_count": 0.625,
+    "historical_failure": 0.0,
+    "dependency_depth": 0.0
+  },
+  "recommendation": "beast_mode",
+  "reason": "Complexity 0.34 >= threshold 0.20: top signals: component_count=1.00, condition_count=0.62, file_count_hint=0.00",
+  "threshold": 0.2,
+  "historical_failures": 0
+}
