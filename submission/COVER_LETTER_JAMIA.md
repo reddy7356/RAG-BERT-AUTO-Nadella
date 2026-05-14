@@ -17,7 +17,7 @@ American Medical Informatics Association
 
 Dear Editor-in-Chief,
 
-I am pleased to submit the manuscript titled **"Clinical Insight Bot for Preoperative Assessment: A Retrieval-Augmented Generation System Using ClinicalBERT for Rapid Comorbidity Identification"** for consideration for publication in *JAMIA* as a **Research and Applications** article.
+I am pleased to submit the manuscript titled **"PRECO: Retrieval-Augmented BERT for Preoperative Comorbidity Identification"** for consideration for publication in *JAMIA* as a **Research and Applications** article.
 
 **Scientific rationale and informatics contribution**
 
@@ -25,13 +25,13 @@ Preoperative anesthesia assessment requires rapid synthesis of critical comorbid
 
 Key informatics contributions are:
 
-1. **Terminology-invariant semantic retrieval.** The ClinicalBERT embedding layer captures clinical synonym equivalence (e.g., "HTN"/"hypertension"; "difficult intubation"/"challenging airway management") without hand-curated synonym dictionaries—a practical advantage over existing keyword-based EHR search.
+1. **Comorbidity-entity-aware chunking.** PRECO anchors text segment boundaries to Charlson Comorbidity Index entity neighborhoods and preserves negation and temporal modifier context within each chunk—a design that proves to be the dominant performance driver over retrieval architecture choices.
 
-2. **Verifiable, source-cited responses.** The RAG architecture grounds every answer in specific retrieved patient records with explicit source citations, distinguishing it from hallucination-prone generative LLMs and supporting clinical accountability.
+2. **Method equivalence finding.** All four evaluated retrieval strategies (rule-based, BM25, TF-IDF, hybrid) achieve identical performance (F1=0.9396, recall=1.0000, precision=0.8939, all pairwise McNemar's p=1.0), demonstrating that chunking—not retrieval architecture—is the critical engineering decision for closed-vocabulary clinical extraction.
 
-3. **Feasibility on a real clinical corpus.** The system was evaluated on 1,002 de-identified MIMIC-III cases (12,381 text chunks), achieving a 100% retrieval success rate (16/16 test queries), mean confidence score of 0.850, and sub-2-second response times across five target conditions.
+3. **Completeness ceiling framework.** PRECO introduces the first formal mechanism for distinguishing retrieval failure from documentation absence in clinical NLP evaluation, operationalizing a ceiling-normalized recall metric that reveals true system quality independent of EHR documentation culture.
 
-4. **Open, reproducible implementation.** Source code is publicly available at **[GitHub Repository URL — to be provided prior to publication]**, enabling independent replication and extension.
+4. **Hallucination rate as a safety metric.** Span-level attribution from ClinicalBERT re-ranking and a defined hallucination rate metric provide clinicians with verifiable, source-grounded outputs—a key advantage over prompt-only generative LLM approaches for safety-critical preoperative decision support.
 
 **Relevance to JAMIA**
 
@@ -63,7 +63,7 @@ This manuscript has not been published previously, is not under consideration el
 
 **Proposed tweet**
 
-> New in @JAMIAInformatics: Clinical Insight Bot uses #ClinicalBERT + RAG to identify anesthesia comorbidities (HTN, DM, difficult airway) in <2 sec from clinical notes. 100% retrieval success on 1,002 MIMIC-III cases. #NLP #HealthIT #AIinMedicine
+> PRECO in @JAMIAInformatics: Entity-aware chunking drives comorbidity recall to 1.0 across ALL retrieval methods (BM25, TF-IDF, hybrid) — not retrieval architecture. Plus: completeness ceiling framework separates retrieval failure from documentation absence. #ClinicalNLP #HealthIT #JAMIA
 
 I welcome the opportunity to have this work reviewed. I am available to provide any additional materials required.
 

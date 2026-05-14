@@ -6,7 +6,7 @@
 
 ## Running Head
 
-RAG-CLINICALBERT SYSTEM FOR COMORBIDITY RETRIEVAL
+PRECO: RAG-BERT FOR COMORBIDITY IDENTIFICATION
 
 *(50 characters maximum)*
 
@@ -14,7 +14,7 @@ RAG-CLINICALBERT SYSTEM FOR COMORBIDITY RETRIEVAL
 
 ## Full Manuscript Title
 
-**Clinical Insight Bot for Preoperative Assessment: A Retrieval-Augmented Generation System Using ClinicalBERT for Rapid Comorbidity Identification**
+**PRECO: Retrieval-Augmented BERT for Preoperative Comorbidity Identification**
 
 ---
 

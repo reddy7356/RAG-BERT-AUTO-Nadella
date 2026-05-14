@@ -17,5 +17,12 @@ local_tests
 # macOS
 .DS_Store
 
+# API keys and secrets
+.env
+
+# Runtime caches
+.researchclaw_cache/
+.venv/
+
 # path placeholder folder
 path/
